@@ -1,0 +1,41 @@
+appId: com.livesub.app
+productName: LiveSub
+directories:
+  buildResources: build
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!helpers/*'
+  - '!electron.vite.config.*'
+  - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+extraResources:
+  - from: resources/models
+    to: models
+    filter:
+      - '**/*'
+  - from: resources/bin
+    to: bin
+    filter:
+      - '**/*'
+asarUnpack:
+  - node_modules/audify/**
+  - node_modules/@kutalia/whisper-node-addon/**
+mac:
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSMicrophoneUsageDescription: "LiveSub 需要麦克风权限来采集音频"
+    NSScreenCaptureUsageDescription: "LiveSub 需要屏幕录制权限来采集系统音频（不录制屏幕画面，仅采集声音）"
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LiveSub — 选择音频来源</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: -apple-system, "PingFang SC", sans-serif;
+        background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+        color: #eee;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        text-align: center;
+        padding: 32px;
+        gap: 16px;
+      }
+      .logo { font-size: 28px; font-weight: 700; color: #7af; letter-spacing: 2px; }
+      h2 { font-size: 16px; font-weight: 600; color: #ddd; }
+      .steps {
+        background: rgba(255,255,255,0.06);
+        border-radius: 12px;
+        padding: 20px 28px;
+        text-align: left;
+        max-width: 420px;
+        line-height: 2;
+      }
+      .steps li { font-size: 13px; color: #bbb; list-style: none; }
+      .steps li::before { content: '→ '; color: #7af; }
+      .badge {
+        background: #7af;
+        color: #000;
+        border-radius: 999px;
+        padding: 4px 14px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .tip { font-size: 12px; color: #666; max-width: 360px; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div class="logo">LiveSub</div>
+    <h2>实时字幕 · 系统音频采集</h2>
+    <ul class="steps">
+      <li>在弹出的屏幕共享选择框中选择屏幕</li>
+      <li>勾选 <strong style="color:#ffa">「分享音频」</strong> / <em>Share System Audio</em></li>
+      <li>点击「共享」/ <em>Share</em></li>
+    </ul>
+    <span class="badge">此窗口将自动关闭</span>
+    <p class="tip">若未出现选择框，请检查「系统设置 → 隐私 → 屏幕和系统音频录制」权限</p>
+    <script type="module" src="./capture.ts"></script>
+  </body>
+</html>
