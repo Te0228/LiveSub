@@ -18,9 +18,12 @@ extraResources:
     to: bin
     filter:
       - '**/*'
+  - from: resources/vad
+    to: vad
+    filter:
+      - '**/*'
 asarUnpack:
-  - node_modules/audify/**
-  - node_modules/@kutalia/whisper-node-addon/**
+  - node_modules/onnxruntime-node/**
 mac:
   entitlementsInherit: build/entitlements.mac.plist
   extendInfo:

@@ -51,7 +51,7 @@ export class OllamaTranslator {
         messages: [
           {
             role: 'system',
-            content: `You are a translator. Translate the following text to ${targetLang}. Output ONLY the translation, no explanations, no original text, no quotes. If the input is already in ${targetLang}, output it as-is.`
+            content: `翻译为${targetLang}，只输出译文`
           },
           {
             role: 'user',
@@ -60,8 +60,9 @@ export class OllamaTranslator {
         ],
         stream: true,
         options: {
-          temperature: 0.3,
-          num_predict: 256
+          temperature: 0.1,
+          num_predict: 128,
+          num_ctx: 512
         }
       })
 

@@ -1,169 +1,166 @@
 import { EventEmitter } from 'events'
-import { AudioCaptureManager } from '../audio/AudioCaptureManager'
 import { VoiceActivityDetector } from '../whisper/VoiceActivityDetector'
-import { WhisperManager } from '../whisper/WhisperManager'
+import { WhisperSubprocess, WhisperResult } from '../whisper/WhisperSubprocess'
+import { NLLBTranslator } from '../translation/NLLBTranslator'
 import { OllamaTranslator } from '../translation/OllamaTranslator'
-import { CaptionData, PipelineStatus, TranscriptEntry, AppSettings, DEFAULT_SETTINGS } from '../types'
 
+const NON_SPEECH_RE = /^\s*[\[\(（【\*].*[\]\)）】\*]\s*$/
+const NON_SPEECH_KEYWORDS = [
+  'music', 'applause', 'laughter', 'silence', 'noise', 'cough',
+  'sigh', 'knock', 'click', 'beep', 'ring', 'buzzing', 'static',
+  'inaudible', 'unintelligible', 'indistinct',
+  '音楽', '拍手', '笑', '沈黙', 'ため息', '咳',
+]
+
+function isNonSpeech(text: string): boolean {
+  if (NON_SPEECH_RE.test(text)) return true
+  const lower = text.toLowerCase()
+  if (lower.length < 30 && NON_SPEECH_KEYWORDS.some(kw => lower.includes(kw))) return true
+  if (/^(.{1,8})\1{3,}$/.test(text.replace(/\s/g, ''))) return true
+  return false
+}
+
+export interface CaptionEvent {
+  translated: string
+  isFinal: boolean
+}
+
+export interface PipelineConfig {
+  whisperModel: string
+  ollamaHost?: string
+  ollamaModel?: string
+  useOllama?: boolean
+  vadThreshold?: number
+  vadSilenceDurationMs?: number
+}
+
+/**
+ * Central pipeline: Audio → VAD → Whisper → Translate → Caption events.
+ *
+ * - Whisper runs as a subprocess (crash-safe, proper language detection)
+ * - NLLB translates directly from source language to Chinese (no English intermediate)
+ * - Ollama optionally provides streaming translation for better UX
+ */
 export class CaptionPipeline extends EventEmitter {
-  private audioCapture: AudioCaptureManager
   private vad: VoiceActivityDetector
-  private whisper: WhisperManager
-  private translator: OllamaTranslator
-  private isRunning = false
-  private settings: AppSettings = { ...DEFAULT_SETTINGS }
+  private whisper: WhisperSubprocess
+  private nllb: NLLBTranslator
+  private ollama: OllamaTranslator | null = null
 
-  constructor() {
+  private committedTranslation = ''
+  private processingCount = 0
+  private pendingSilence = false
+
+  constructor(private config: PipelineConfig) {
     super()
-    this.audioCapture = new AudioCaptureManager()
-    this.vad = new VoiceActivityDetector()
-    this.whisper = new WhisperManager()
-    this.translator = new OllamaTranslator()
-
-    this.setupVAD()
-  }
-
-  getAudioCapture(): AudioCaptureManager {
-    return this.audioCapture
-  }
-
-  getWhisper(): WhisperManager {
-    return this.whisper
-  }
-
-  getTranslator(): OllamaTranslator {
-    return this.translator
-  }
-
-  updateSettings(settings: Partial<AppSettings>): void {
-    Object.assign(this.settings, settings)
-
-    if (settings.ollamaModel) {
-      this.translator.setModel(settings.ollamaModel)
-    }
-    if (settings.ollamaHost) {
-      this.translator.setHost(settings.ollamaHost)
-    }
-    if (settings.vadThreshold !== undefined || settings.vadSilenceDurationMs !== undefined) {
-      this.vad.updateOptions({
-        threshold: this.settings.vadThreshold,
-        silenceDurationMs: this.settings.vadSilenceDurationMs
-      })
-    }
-  }
-
-  async start(): Promise<void> {
-    if (this.isRunning) return
-
-    // Load whisper model
-    if (!this.whisper.isModelLoaded()) {
-      this.emitStatus('idle')
-      await this.whisper.loadModel(this.settings.whisperModel)
-    }
-
-    // Start audio capture — auto-select first device if none configured
-    let deviceId = this.settings.audioDeviceId
-    if (deviceId < 0) {
-      const devices = await this.audioCapture.listDevices()
-      deviceId = devices.length > 0 ? devices[0].id : 0
-    }
-
-    this.audioCapture.on('audioData', (pcm: Float32Array) => {
-      this.vad.process(pcm)
+    this.vad = new VoiceActivityDetector({
+      threshold: config.vadThreshold ?? 0.5,
+      silenceDurationMs: config.vadSilenceDurationMs ?? 500,
     })
+    this.whisper = new WhisperSubprocess()
+    this.nllb = new NLLBTranslator()
 
-    await this.audioCapture.startCapture(deviceId)
-    this.isRunning = true
-    this.emitStatus('listening')
-  }
+    if (config.useOllama && config.ollamaHost) {
+      this.ollama = new OllamaTranslator(config.ollamaHost, config.ollamaModel ?? 'qwen2.5:7b')
+    }
 
-  async stop(): Promise<void> {
-    if (!this.isRunning) return
-
-    this.translator.abort()
-    await this.audioCapture.stopCapture()
-    this.audioCapture.removeAllListeners('audioData')
-    this.vad.reset()
-    this.isRunning = false
-    this.emitStatus('idle')
-  }
-
-  getStatus(): PipelineStatus['state'] {
-    if (!this.isRunning) return 'idle'
-    return 'listening'
-  }
-
-  // Callbacks
-  onCaption(callback: (data: CaptionData) => void): void {
-    this.on('caption', callback)
-  }
-
-  onStatus(callback: (status: PipelineStatus) => void): void {
-    this.on('status', callback)
-  }
-
-  onTranscript(callback: (entry: TranscriptEntry) => void): void {
-    this.on('transcript', callback)
-  }
-
-  private setupVAD(): void {
-    this.vad.on('speech', async (pcm: Float32Array) => {
-      await this.processSegment(pcm)
+    this.vad.on('chunk', (pcm: Float32Array) => {
+      console.log(`[pipeline] chunk: ${(pcm.length / 16000).toFixed(1)}s`)
+      this.processChunk(pcm)
     })
+    this.vad.on('silence', () => this.handleSilence())
   }
 
-  private async processSegment(pcm: Float32Array): Promise<void> {
+  async init(): Promise<void> {
+    console.log('[pipeline] Initializing models...')
+    const t0 = Date.now()
+    await Promise.all([
+      this.whisper.init(this.config.whisperModel),
+      this.nllb.init(),
+      this.vad.init(),
+    ])
+    console.log(`[pipeline] All models ready in ${Date.now() - t0}ms`)
+  }
+
+  feedAudio(pcm: Float32Array): void {
+    this.vad.process(pcm)
+  }
+
+  stop(): void {
+    this.whisper.stop()
+  }
+
+  private async processChunk(pcm: Float32Array) {
+    this.processingCount++
+    const duration = (pcm.length / 16000).toFixed(1)
+
     try {
-      // Step 1: Transcribe
-      this.emitStatus('transcribing')
-      const result = await this.whisper.transcribe(pcm, {
-        language: this.settings.sourceLanguage
-      })
-
-      if (!result.text.trim()) {
-        this.emitStatus('listening')
+      // 1. Transcribe (subprocess — crash-safe)
+      let result: WhisperResult
+      try {
+        result = await this.whisper.transcribe(pcm)
+      } catch (err) {
+        console.error(`[pipeline] Whisper error (skipping): ${err}`)
         return
       }
 
-      // Send original text immediately
-      this.emitCaption({ original: result.text, translated: '', isFinal: false })
+      const { text, language } = result
+      if (!text || isNonSpeech(text)) return
+      console.log(`[pipeline] [${language}] (${duration}s): "${text}"`)
 
-      // Step 2: Translate
-      this.emitStatus('translating')
-      const translated = await this.translator.translate(
-        result.text,
-        this.settings.targetLanguage === 'zh' ? 'Chinese' : this.settings.targetLanguage,
-        (partial) => {
-          this.emitCaption({ original: result.text, translated: partial, isFinal: false })
+      // 2. Translate
+      const baseTranslation = this.committedTranslation
+      let translated = ''
+
+      // Try Ollama streaming first
+      if (this.ollama) {
+        try {
+          translated = await this.ollama.translate(text, 'Chinese', (partial) => {
+            this.emitCaption(baseTranslation + partial, false)
+          })
+        } catch {
+          // Ollama unavailable, fall through to NLLB
         }
-      )
+      }
 
-      // Final caption
-      this.emitCaption({ original: result.text, translated, isFinal: true })
+      // Fallback: NLLB direct translation (source lang → Chinese)
+      if (!translated) {
+        translated = await this.nllb.translate(text, language)
+      }
 
-      // Append to transcript history
-      this.emit('transcript', {
-        timestamp: Date.now(),
-        original: result.text,
-        translated
-      } satisfies TranscriptEntry)
+      if (!translated) return
 
-      this.emitStatus('listening')
-    } catch (error) {
-      console.error('Pipeline segment processing error:', error)
-      this.emitStatus('error', (error as Error).message)
-      // Recover back to listening
-      setTimeout(() => {
-        if (this.isRunning) this.emitStatus('listening')
-      }, 2000)
+      this.committedTranslation = baseTranslation + translated
+      this.emitCaption(this.committedTranslation, false)
+      console.log(`[pipeline] display: "${this.committedTranslation}"`)
+    } catch (err) {
+      console.error('[pipeline] error:', err)
+    } finally {
+      this.processingCount--
+      if (this.pendingSilence && this.processingCount === 0) {
+        this.finalizeLine()
+      }
     }
   }
 
-  private emitCaption(data: CaptionData): void {
-    this.emit('caption', data)
+  private handleSilence() {
+    if (this.processingCount > 0) {
+      this.pendingSilence = true
+    } else {
+      this.finalizeLine()
+    }
   }
 
-  private emitStatus(state: PipelineStatus['state'], error?: string): void {
-    this.emit('status', { state, error })
+  private finalizeLine() {
+    this.pendingSilence = false
+    if (this.committedTranslation) {
+      console.log(`[pipeline] finalize: "${this.committedTranslation}"`)
+      this.emitCaption(this.committedTranslation, true)
+    }
+    this.committedTranslation = ''
+  }
+
+  private emitCaption(translated: string, isFinal: boolean) {
+    this.emit('caption', { translated, isFinal } as CaptionEvent)
   }
 }

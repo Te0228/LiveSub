@@ -1,0 +1,73 @@
+/* ── Container ── */
+.overlay-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 24px;
+  pointer-events: none;
+}
+
+.overlay-container.overlay-interactive {
+  pointer-events: auto;
+}
+
+/* ── Caption base ── */
+.caption-item {
+  pointer-events: auto;
+  max-width: 90%;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Hiragino Kaku Gothic Pro", "Microsoft YaHei", sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.3px;
+  text-align: center;
+  user-select: text;
+  color: #f0f0f0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 8px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.8s ease-out;
+}
+
+/* ── History ── */
+.caption-history {
+  background: rgba(15, 15, 15, 0.65);
+  animation: caption-enter 0.3s ease-out both;
+}
+
+/* ── Current (streaming) ── */
+.caption-current {
+  background: rgba(15, 15, 15, 0.82);
+  font-weight: 600;
+  color: #ffffff;
+  animation: caption-enter 0.2s ease-out both;
+}
+
+/* ── Typing dot ── */
+.typing-indicator {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 6px;
+  margin-bottom: 2px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  animation: pulse 1s ease-in-out infinite;
+  vertical-align: middle;
+}
+
+/* ── Animations ── */
+@keyframes caption-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 0.8; }
+}

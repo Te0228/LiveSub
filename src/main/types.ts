@@ -43,8 +43,6 @@ export interface TranscriptEntry {
 export interface AppSettings {
   audioDeviceId: number
   whisperModel: string
-  ollamaModel: string
-  ollamaHost: string
   sourceLanguage: string
   targetLanguage: string
   vadThreshold: number
@@ -56,13 +54,11 @@ export interface AppSettings {
 
 export const DEFAULT_SETTINGS: AppSettings = {
   audioDeviceId: -1,
-  whisperModel: 'base',
-  ollamaModel: 'qwen2.5:7b',
-  ollamaHost: 'http://127.0.0.1:11434',
-  sourceLanguage: 'en',
+  whisperModel: 'medium',
+  sourceLanguage: 'auto',
   targetLanguage: 'zh',
-  vadThreshold: 0.01,
-  vadSilenceDurationMs: 800,
+  vadThreshold: 0.5,
+  vadSilenceDurationMs: 500,
   overlayFontSize: 22,
   overlayOpacity: 0.8,
   showOriginalText: true

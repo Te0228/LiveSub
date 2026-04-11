@@ -6,3 +6,6 @@ dist/
 *.msi
 .DS_Store
 resources/models/*.bin
+resources/bin/whisper-cli
+resources/bin/whisper-server
+resources/vad/*.onnx

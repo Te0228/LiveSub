@@ -1,42 +1,40 @@
 import {
   app, BrowserWindow, ipcMain, screen,
-  Tray, Menu, nativeImage, dialog, desktopCapturer
+  Tray, Menu, nativeImage, dialog
 } from 'electron'
 import { join } from 'path'
-import { VoiceActivityDetector } from './whisper/VoiceActivityDetector'
-import { WhisperManager } from './whisper/WhisperManager'
-import { OllamaTranslator } from './translation/OllamaTranslator'
+import { spawn, ChildProcess } from 'child_process'
+import { existsSync } from 'fs'
+import { CaptionPipeline, CaptionEvent } from './pipeline/CaptionPipeline'
 import { SettingsStore } from './settings/SettingsStore'
 
 const isDev = !app?.isPackaged
 
 let overlayWindow: BrowserWindow | null = null
-let captureWindow: BrowserWindow | null = null
 let tray: Tray | null = null
+let captureProcess: ChildProcess | null = null
+let pipeline: CaptionPipeline
+let settings: SettingsStore
 let isRunning = false
 
-// Core components (initialized after app ready)
-let whisper: WhisperManager
-let translator: OllamaTranslator
-let vad: VoiceActivityDetector
-let settings: SettingsStore
-
-// ── Overlay window (transparent, always-on-top subtitle display) ──────────
+// ── Overlay Window ──────────────────────────────────────────────
 function createOverlayWindow(): BrowserWindow {
   const { width: sw, height: sh } = screen.getPrimaryDisplay().size
+  const overlayWidth = Math.min(sw - 40, 1100)
+  const overlayHeight = 160
 
   const win = new BrowserWindow({
-    width: Math.min(sw - 40, 860),
-    height: 160,
-    x: Math.round((sw - Math.min(sw - 40, 860)) / 2),
-    y: sh - 180,
+    width: overlayWidth,
+    height: overlayHeight,
+    x: Math.round((sw - overlayWidth) / 2),
+    y: sh - overlayHeight - 120,
     transparent: true,
     frame: false,
     alwaysOnTop: true,
     skipTaskbar: true,
-    resizable: true,
+    resizable: false,
     hasShadow: false,
-    focusable: false,
+    focusable: true,
     webPreferences: {
       preload: join(__dirname, '../preload/overlay.js'),
       contextIsolation: true,
@@ -60,225 +58,140 @@ function createOverlayWindow(): BrowserWindow {
   return win
 }
 
-// ── Hidden capture window (runs Web Audio API via getDisplayMedia) ──────────
-function createCaptureWindow(): BrowserWindow {
-  const win = new BrowserWindow({
-    width: 640, height: 480,
-    show: false,
-    skipTaskbar: true,
-    title: 'LiveSub — 选择音频来源',
-    webPreferences: {
-      preload: join(__dirname, '../preload/capture.js'),
-      contextIsolation: true,
-      sandbox: false
-    }
-  })
-
-  // Handle getDisplayMedia() calls from the renderer.
-  // With useSystemPicker:false (default), this handler is ALWAYS called.
-  // Strategy:
-  //   1. Try desktopCapturer.getSources() — succeeds if Screen Recording TCC is granted.
-  //      Auto-select screen[0] + audio:'loopback' → silent system audio, no UI needed.
-  //   2. If TCC denied (getSources throws), still set audio:'loopback' with no video.
-  //      Renderer will get a stream — if it has no audio tracks it falls back to mic.
-  win.webContents.session.setDisplayMediaRequestHandler((_request, callback) => {
-    void (async () => {
-      try {
-        const sources = await desktopCapturer.getSources({ types: ['screen'] })
-        console.log('[main] display: auto-loopback, screen:', sources[0]?.name)
-        callback({ video: sources[0], audio: 'loopback' })
-      } catch {
-        console.log('[main] display: TCC denied — loopback only, no video')
-        callback({ audio: 'loopback' })
-      }
-    })()
-  })
-
-  if (isDev) win.webContents.openDevTools()
-
-  if (isDev && process.env['ELECTRON_RENDERER_URL']) {
-    win.loadURL(`${process.env['ELECTRON_RENDERER_URL']}/capture/`)
-  } else {
-    win.loadFile(join(__dirname, '../renderer/capture/index.html'))
-  }
-
-  return win
+// ── Native Audio Capture (ScreenCaptureKit) ─────────────────────
+function getCaptureBinaryPath(): string {
+  if (app?.isPackaged) return join(process.resourcesPath, 'bin', 'mac-audio-capture')
+  return join(app?.getAppPath() ?? process.cwd(), 'resources', 'bin', 'mac-audio-capture')
 }
 
-// ── Audio pipeline: receives PCM from renderer, runs VAD → Whisper → Translate
-let isProcessing = false
-
-function handleAudioChunk(raw: unknown) {
-  // IPC may deliver typed arrays as Buffer or plain object on some Electron builds
-  let pcm: Float32Array
-  if (raw instanceof Float32Array) {
-    pcm = raw
-  } else if (Buffer.isBuffer(raw)) {
-    pcm = new Float32Array(raw.buffer, raw.byteOffset, raw.byteLength / 4)
-  } else {
-    // Fallback: treat as plain numeric object
-    const vals = Object.values(raw as Record<string, number>)
-    pcm = new Float32Array(vals)
-  }
-  vad.process(pcm)
-}
-
-function sendCaption(data: { original: string; translated: string; isFinal: boolean }) {
-  try {
-    if (overlayWindow && !overlayWindow.isDestroyed() && !overlayWindow.webContents.isDestroyed()) {
-      overlayWindow.webContents.send('caption:update', data)
-    }
-  } catch {
-    // Overlay window may have been destroyed
-  }
-}
-
-async function processSegment(pcm: Float32Array) {
-  if (isProcessing) {
-    console.log('[pipeline] Skipping segment — still processing previous')
+function startCapture() {
+  const binPath = getCaptureBinaryPath()
+  if (!existsSync(binPath)) {
+    console.error('[capture] Binary not found:', binPath)
     return
   }
-  isProcessing = true
-  console.log(`[pipeline] Speech segment received: ${pcm.length} samples (${(pcm.length / 16000).toFixed(2)}s)`)
 
-  try {
-    console.log('[pipeline] Transcribing...')
-    const result = await whisper.transcribe(pcm, {
-      language: settings.get('sourceLanguage')
-    })
-    console.log('[pipeline] Transcription:', JSON.stringify(result.text))
+  console.log('[capture] Starting system audio capture')
+  captureProcess = spawn(binPath, [], { stdio: ['ignore', 'pipe', 'pipe'] })
 
-    if (!result.text.trim()) {
-      console.log('[pipeline] Empty transcription, skipping')
-      return
+  captureProcess.stderr?.on('data', (data: Buffer) => {
+    const msg = data.toString().trim()
+    if (msg) console.log(`[capture] ${msg}`)
+  })
+
+  // stdout: raw Float32 LE, 16kHz, mono
+  const CHUNK_SAMPLES = 1365
+  const CHUNK_BYTES = CHUNK_SAMPLES * 4
+  let remainder = Buffer.alloc(0)
+
+  captureProcess.stdout?.on('data', (data: Buffer) => {
+    const combined = Buffer.concat([remainder, data])
+    let offset = 0
+
+    while (offset + CHUNK_BYTES <= combined.length) {
+      const chunk = combined.subarray(offset, offset + CHUNK_BYTES)
+      const pcm = new Float32Array(chunk.buffer, chunk.byteOffset, CHUNK_SAMPLES)
+      pipeline.feedAudio(pcm)
+      offset += CHUNK_BYTES
     }
 
-    sendCaption({ original: result.text, translated: '', isFinal: false })
+    remainder = offset < combined.length ? combined.subarray(offset) : Buffer.alloc(0)
+  })
 
-    console.log('[pipeline] Translating...')
-    const translated = await translator.translate(
-      result.text,
-      'Chinese',
-      (partial) => sendCaption({ original: result.text, translated: partial, isFinal: false })
-    )
-    console.log('[pipeline] Translation:', JSON.stringify(translated))
-
-    sendCaption({ original: result.text, translated, isFinal: true })
-  } catch (err) {
-    console.error('[pipeline] Error:', err)
-  } finally {
-    isProcessing = false
-  }
+  captureProcess.on('close', (code) => {
+    console.log(`[capture] Exited (code ${code})`)
+    captureProcess = null
+    isRunning = false
+    updateTrayMenu()
+  })
 }
 
-// ── Tray ──────────────────────────────────────────────────────────────────
+function stopCapture() {
+  captureProcess?.kill('SIGTERM')
+  captureProcess = null
+}
+
+// ── Caption → Overlay ───────────────────────────────────────────
+function sendCaption(event: CaptionEvent) {
+  try {
+    if (overlayWindow && !overlayWindow.isDestroyed()) {
+      overlayWindow.webContents.send('caption:update', {
+        original: '',
+        translated: event.translated,
+        isFinal: event.isFinal
+      })
+    }
+  } catch { /* window destroyed */ }
+}
+
+// ── Tray ────────────────────────────────────────────────────────
 function updateTrayMenu() {
   if (!tray) return
-
   tray.setContextMenu(Menu.buildFromTemplate([
     {
       label: isRunning ? '⏸ 暂停字幕' : '▶ 开始字幕',
-      click: async () => {
-        if (isRunning) {
-          captureWindow?.webContents.send('capture:stop')
-          isRunning = false
-        } else {
-          captureWindow?.webContents.send('capture:start')
-          isRunning = true
-        }
+      click: () => {
+        if (isRunning) { stopCapture(); isRunning = false }
+        else { startCapture(); isRunning = true }
         updateTrayMenu()
       }
     },
     { type: 'separator' },
     { label: '退出 LiveSub', click: () => app.quit() }
   ]))
-
   tray.setToolTip(isRunning ? 'LiveSub — 运行中' : 'LiveSub — 已暂停')
 }
 
-function createTray() {
-  tray = new Tray(nativeImage.createEmpty())
-  tray.setTitle('字幕')
-  updateTrayMenu()
-}
-
-// ── App bootstrap ─────────────────────────────────────────────────────────
+// ── App Bootstrap ───────────────────────────────────────────────
 app.whenReady().then(async () => {
   app.setAppUserModelId?.('com.livesub.app')
 
   settings = new SettingsStore()
-  whisper = new WhisperManager()
-  translator = new OllamaTranslator(
-    settings.get('ollamaHost'),
-    settings.get('ollamaModel')
-  )
-  vad = new VoiceActivityDetector({
-    threshold: settings.get('vadThreshold'),
-    silenceDurationMs: settings.get('vadSilenceDurationMs')
+
+  // Create pipeline
+  pipeline = new CaptionPipeline({
+    whisperModel: settings.get('whisperModel'),
+    ollamaHost: 'http://127.0.0.1:11434',
+    ollamaModel: 'qwen2.5:7b',
+    useOllama: true,
+    vadThreshold: settings.get('vadThreshold'),
+    vadSilenceDurationMs: settings.get('vadSilenceDurationMs'),
   })
 
-  // VAD fires when a speech segment is complete
-  vad.on('speech', (pcm: Float32Array) => {
-    console.log(`[vad] segment: ${(pcm.length / 16000).toFixed(1)}s`)
-    processSegment(pcm)
-  })
+  pipeline.on('caption', (event: CaptionEvent) => sendCaption(event))
 
-  // IPC: renderer streams PCM chunks here
-  let chunkCount = 0
-  ipcMain.on('capture:audio-chunk', (_event, chunk: unknown) => {
-    chunkCount++
-    if (chunkCount === 1) {
-      const type = Object.prototype.toString.call(chunk)
-      const len = (chunk as { length?: number }).length ?? (chunk as { byteLength?: number }).byteLength ?? '?'
-      console.log(`[main] First audio chunk! type=${type} length=${len}`)
-    }
-    if (chunkCount % 500 === 0) console.log(`[main] Audio chunks: ${chunkCount}`)
-    handleAudioChunk(chunk)
-  })
-
-  // IPC: overlay click-through toggle
+  // IPC
   ipcMain.on('set-ignore-mouse-events', (event, ignore: boolean, opts?: { forward: boolean }) => {
     BrowserWindow.fromWebContents(event.sender)?.setIgnoreMouseEvents(ignore, opts)
   })
 
-  // Load Whisper model
+  // Initialize models
   try {
-    await whisper.loadModel(settings.get('whisperModel'))
+    await pipeline.init()
   } catch (err) {
-    console.error('Whisper load failed:', err)
-    dialog.showErrorBox('LiveSub', `Whisper 模型加载失败:\n${err}`)
+    console.error('Init failed:', err)
+    dialog.showErrorBox('LiveSub', `初始化失败:\n${err}`)
     app.quit()
     return
   }
 
+  // Create UI
   overlayWindow = createOverlayWindow()
-  captureWindow = createCaptureWindow()
+  tray = new Tray(nativeImage.createEmpty())
+  tray.setTitle('字幕')
 
-  createTray()
-
-  // Start capture after windows are ready
-  captureWindow.webContents.once('did-finish-load', () => {
-    console.log('[main] Capture window loaded, sending capture:start')
-    captureWindow?.webContents.send('capture:start')
-    isRunning = true
-    updateTrayMenu()
-  })
+  // Start
+  startCapture()
+  isRunning = true
+  updateTrayMenu()
 
   overlayWindow.webContents.once('did-finish-load', () => {
-    console.log('[main] Overlay window loaded OK')
-  })
-
-  captureWindow.webContents.on('did-fail-load', (_e, code, desc, url) => {
-    console.error(`[main] Capture window failed to load: ${code} ${desc} ${url}`)
-  })
-
-  captureWindow.webContents.on('console-message', (_e, level, msg, line, src) => {
-    const tag = ['verbose','info','warn','error'][level] ?? 'log'
-    console.log(`[capture:${tag}] ${msg}  (${src}:${line})`)
+    console.log('[main] Overlay ready')
   })
 })
 
 app.on('window-all-closed', () => { /* stay in tray */ })
 app.on('before-quit', () => {
-  captureWindow?.webContents.send('capture:stop')
+  stopCapture()
+  pipeline.stop()
 })

@@ -7,7 +7,7 @@ export default defineConfig({
     plugins: [externalizeDepsPlugin()],
     build: {
       rollupOptions: {
-        external: ['audify', '@kutalia/whisper-node-addon']
+        external: ['onnxruntime-node', '@huggingface/transformers', 'ollama']
       }
     }
   },
