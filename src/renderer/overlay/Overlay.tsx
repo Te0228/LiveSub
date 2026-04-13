@@ -9,7 +9,8 @@ interface Caption {
 
 interface CaptionEntry {
   id: number
-  text: string
+  original: string
+  translated: string
   ts: number
 }
 
@@ -22,39 +23,34 @@ declare global {
   interface Window { api: OverlayAPI }
 }
 
-const REMOVE_AFTER_MS = 8000
-const MAX_TOTAL_CHARS = 60 // keep history within this char budget
+const REMOVE_AFTER_MS = 2000
+const MAX_ENTRIES = 3
 
 export default function Overlay() {
   const [captions, setCaptions] = useState<CaptionEntry[]>([])
-  const [currentText, setCurrentText] = useState('')
+  const [currentOriginal, setCurrentOriginal] = useState('')
+  const [currentTranslated, setCurrentTranslated] = useState('')
   const idRef = useRef(0)
-  const currentTextRef = useRef('')
-
-  currentTextRef.current = currentText
 
   useEffect(() => {
     const cleanup = window.api.onCaptionUpdate((data) => {
       if (data.isFinal) {
-        const text = data.translated || currentTextRef.current
-        if (text) {
+        const original = data.original || currentOriginal
+        const translated = data.translated || ''
+        if (original) {
           const id = ++idRef.current
           setCaptions(prev => {
-            const next = [...prev, { id, text, ts: Date.now() }]
-            // Trim from oldest until total chars fit budget
-            let total = next.reduce((sum, c) => sum + c.text.length, 0)
-            while (next.length > 1 && total > MAX_TOTAL_CHARS) {
-              total -= next[0].text.length
-              next.shift()
-            }
+            const next = [...prev, { id, original, translated, ts: Date.now() }]
+            while (next.length > MAX_ENTRIES) next.shift()
             return next
           })
         }
-        setCurrentText('')
-        currentTextRef.current = ''
-      } else if (data.translated) {
-        setCurrentText(data.translated)
-        currentTextRef.current = data.translated
+        setCurrentOriginal('')
+        setCurrentTranslated('')
+      } else {
+        // Streaming update: original appears first, translation fills in progressively
+        if (data.original) setCurrentOriginal(data.original)
+        if (data.translated) setCurrentTranslated(data.translated)
       }
     })
     return cleanup
@@ -65,7 +61,7 @@ export default function Overlay() {
     const timer = setInterval(() => {
       const now = Date.now()
       setCaptions(prev => prev.filter(c => now - c.ts < REMOVE_AFTER_MS))
-    }, 2000)
+    }, 500)
     return () => clearInterval(timer)
   }, [])
 
@@ -84,7 +80,7 @@ export default function Overlay() {
     window.api.setIgnoreMouseEvents(true, { forward: true })
   }, [])
 
-  const hasContent = captions.length > 0 || currentText
+  const hasContent = captions.length > 0 || currentOriginal || currentTranslated
   if (!hasContent) return null
 
   return (
@@ -95,14 +91,33 @@ export default function Overlay() {
     >
       {captions.map((entry) => (
         <div key={entry.id} className="caption-item caption-history">
-          {entry.text}
+          <div className="caption-translated">
+            {entry.translated || entry.original}
+          </div>
+          {entry.translated && entry.original !== entry.translated && (
+            <div className="caption-original">{entry.original}</div>
+          )}
         </div>
       ))}
 
-      {currentText && (
+      {(currentOriginal || currentTranslated) && (
         <div className="caption-item caption-current">
-          {currentText}
-          <span className="typing-indicator" />
+          {currentTranslated ? (
+            <>
+              <div className="caption-translated">
+                {currentTranslated}
+                <span className="typing-indicator" />
+              </div>
+              {currentOriginal !== currentTranslated && (
+                <div className="caption-original">{currentOriginal}</div>
+              )}
+            </>
+          ) : (
+            <div className="caption-translated">
+              {currentOriginal}
+              <span className="typing-indicator" />
+            </div>
+          )}
         </div>
       )}
     </div>

@@ -116,7 +116,7 @@ function sendCaption(event: CaptionEvent) {
   try {
     if (overlayWindow && !overlayWindow.isDestroyed()) {
       overlayWindow.webContents.send('caption:update', {
-        original: '',
+        original: event.original,
         translated: event.translated,
         isFinal: event.isFinal
       })

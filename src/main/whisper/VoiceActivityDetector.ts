@@ -7,16 +7,18 @@ import { existsSync } from 'fs'
 interface VADOptions {
   threshold: number
   silenceDurationMs: number
-  chunkIntervalMs: number
+  /** Max chunk duration before forced flush (ms) */
+  maxChunkMs: number
+  /** Min chunk duration to emit (ms) */
   minChunkMs: number
   sampleRate: number
 }
 
 const DEFAULT_OPTIONS: VADOptions = {
   threshold: 0.5,
-  silenceDurationMs: 500,
-  chunkIntervalMs: 3000,
-  minChunkMs: 800,
+  silenceDurationMs: 400,
+  maxChunkMs: 2000,
+  minChunkMs: 600,
   sampleRate: 16000
 }
 
@@ -24,10 +26,9 @@ const FRAME_SIZE = 512 // Silero VAD frame size (32ms @ 16kHz)
 
 /**
  * Neural Voice Activity Detector using Silero VAD (ONNX).
- * Emits non-overlapping speech chunks at fixed intervals.
  *
  * Events:
- * - 'chunk' (pcm: Float32Array) — speech audio chunk
+ * - 'chunk' (pcm: Float32Array) — speech audio chunk (after silence or max duration)
  * - 'silence' — speech ended
  */
 export class VoiceActivityDetector extends EventEmitter {
@@ -94,10 +95,8 @@ export class VoiceActivityDetector extends EventEmitter {
     // Process all complete frames — queued sequentially to maintain order
     while (this.frameOffset >= FRAME_SIZE) {
       const frame = this.frameBuffer.slice(0, FRAME_SIZE)
-      // Shift remaining data to front
       this.frameBuffer.copyWithin(0, FRAME_SIZE, this.frameOffset)
       this.frameOffset -= FRAME_SIZE
-
       this.inferQueue = this.inferQueue.then(() => this.inferFrame(frame))
     }
   }
@@ -136,7 +135,7 @@ export class VoiceActivityDetector extends EventEmitter {
       this.bufferSamples += frame.length
 
       const bufferMs = (this.bufferSamples / this.options.sampleRate) * 1000
-      if (bufferMs >= this.options.chunkIntervalMs) {
+      if (bufferMs >= this.options.maxChunkMs) {
         this.flushBuffer()
       }
     } else if (this.isSpeaking) {
@@ -171,7 +170,7 @@ export class VoiceActivityDetector extends EventEmitter {
       this.bufferSamples += pcm.length
 
       const bufferMs = (this.bufferSamples / this.options.sampleRate) * 1000
-      if (bufferMs >= this.options.chunkIntervalMs) {
+      if (bufferMs >= this.options.maxChunkMs) {
         this.flushBuffer()
       }
     } else if (this.isSpeaking) {

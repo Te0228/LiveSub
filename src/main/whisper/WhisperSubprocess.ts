@@ -1,8 +1,7 @@
 import { spawn, ChildProcess } from 'child_process'
 import { join } from 'path'
-import { existsSync, mkdirSync, writeFileSync, unlinkSync } from 'fs'
+import { existsSync, mkdirSync } from 'fs'
 import { app } from 'electron'
-import { tmpdir } from 'os'
 
 export interface WhisperResult {
   text: string
@@ -18,14 +17,16 @@ const WHISPER_PORT = 8178
  * - Crash-safe: server crash doesn't kill Electron; it auto-restarts.
  * - Proper language detection: whisper.cpp `-l auto` with confidence scores.
  * - Original text output: no auto-translation to English.
+ * - In-memory WAV: no disk I/O for each chunk.
  */
 export class WhisperSubprocess {
   private serverProcess: ChildProcess | null = null
   private modelPath = ''
   private binaryPath = ''
-  private tmpDir = ''
-  private chunkId = 0
   private ready = false
+  private restartPromise: Promise<void> | null = null
+  /** Serialize requests — whisper-server is single-threaded */
+  private requestQueue: Promise<WhisperResult> = Promise.resolve({ text: '', language: 'en' })
 
   private getBinDir(): string {
     if (app?.isPackaged) return join(process.resourcesPath, 'bin')
@@ -40,16 +41,12 @@ export class WhisperSubprocess {
   async init(modelName: string): Promise<void> {
     this.binaryPath = join(this.getBinDir(), 'whisper-server')
     this.modelPath = join(this.getModelsDir(), `ggml-${modelName}.bin`)
-    this.tmpDir = join(tmpdir(), 'livesub-whisper')
 
     if (!existsSync(this.binaryPath)) {
       throw new Error(`whisper-server not found: ${this.binaryPath}`)
     }
     if (!existsSync(this.modelPath)) {
       throw new Error(`Whisper model not found: ${this.modelPath}`)
-    }
-    if (!existsSync(this.tmpDir)) {
-      mkdirSync(this.tmpDir, { recursive: true })
     }
 
     await this.startServer()
@@ -70,7 +67,6 @@ export class WhisperSubprocess {
 
       this.serverProcess.stderr?.on('data', (data: Buffer) => {
         const msg = data.toString()
-        // Server prints model loading progress to stderr
         if (!resolved && (msg.includes('http://') || msg.includes('listening'))) {
           resolved = true
           this.ready = true
@@ -83,6 +79,13 @@ export class WhisperSubprocess {
         console.log(`[whisper] Server exited (code ${code})`)
         this.ready = false
         this.serverProcess = null
+        // Auto-restart if not intentionally stopped
+        if (code !== null && code !== 0 && this.modelPath) {
+          console.log('[whisper] Auto-restarting server...')
+          this.restartPromise = this.startServer().catch(err => {
+            console.error('[whisper] Restart failed:', err)
+          })
+        }
       })
 
       this.serverProcess.on('error', (err) => {
@@ -107,25 +110,37 @@ export class WhisperSubprocess {
     })
   }
 
+  /**
+   * Transcribe audio. Requests are serialized — whisper-server
+   * is single-threaded so concurrent requests would queue/fail.
+   */
   async transcribe(pcm: Float32Array): Promise<WhisperResult> {
+    const job = this.requestQueue.catch(() => {}).then(() => this._doTranscribe(pcm))
+    this.requestQueue = job
+    return job
+  }
+
+  private async _doTranscribe(pcm: Float32Array): Promise<WhisperResult> {
+    // Wait for restart if server crashed
+    if (!this.ready && this.restartPromise) {
+      await this.restartPromise
+      this.restartPromise = null
+    }
     if (!this.ready) throw new Error('Whisper server not ready')
 
-    const chunkFile = join(this.tmpDir, `chunk_${++this.chunkId}.wav`)
+    // Create WAV in memory (no disk I/O)
+    const wavBuffer = this.createWavBuffer(pcm, 16000)
+
+    // Send to server via HTTP multipart
+    const formData = new FormData()
+    formData.append('file', new Blob([wavBuffer], { type: 'audio/wav' }), 'chunk.wav')
+    formData.append('response_format', 'json')
+    formData.append('language', 'auto')
+
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 15000)
 
     try {
-      // Write WAV
-      this.writeWav(chunkFile, pcm, 16000)
-
-      // Send to server via HTTP multipart
-      const formData = new FormData()
-      const wavBuffer = await (await import('fs')).promises.readFile(chunkFile)
-      formData.append('file', new Blob([wavBuffer], { type: 'audio/wav' }), 'chunk.wav')
-      formData.append('response_format', 'json')
-      formData.append('language', 'auto')
-
-      const controller = new AbortController()
-      const timeout = setTimeout(() => controller.abort(), 10000)
-
       const resp = await fetch(`http://127.0.0.1:${WHISPER_PORT}/inference`, {
         method: 'POST',
         body: formData,
@@ -140,23 +155,37 @@ export class WhisperSubprocess {
       const json = await resp.json() as { text?: string }
       const text = (json.text ?? '').trim()
 
-      // Parse detected language from server stderr (captured during request)
-      // Fallback: detect from text characters
+      // Detect language from text characters
       const language = this.detectLangFromText(text)
 
       return { text, language }
-    } finally {
-      try { unlinkSync(chunkFile) } catch { /* ignore */ }
+    } catch (err) {
+      clearTimeout(timeout)
+      throw err
     }
   }
 
   private detectLangFromText(text: string): string {
-    if (/[\u3040-\u309F\u30A0-\u30FF]/.test(text)) return 'ja'
-    if (/[\uAC00-\uD7AF]/.test(text)) return 'ko'
-    if (/[\u4E00-\u9FFF]/.test(text)) return 'zh'
+    // Count character types to determine predominant language
+    let cjk = 0, ja = 0, ko = 0
+    for (const ch of text) {
+      const code = ch.codePointAt(0) ?? 0
+      if (code >= 0x3040 && code <= 0x309F) ja++ // Hiragana
+      else if (code >= 0x30A0 && code <= 0x30FF) ja++ // Katakana
+      else if (code >= 0xAC00 && code <= 0xD7AF) ko++
+      else if (code >= 0x4E00 && code <= 0x9FFF) cjk++
+    }
+    if (ja > 0) return 'ja'
+    if (ko > 0) return 'ko'
+    if (cjk > 2) return 'zh'
     if (/[\u0E00-\u0E7F]/.test(text)) return 'th'
     if (/[\u0400-\u04FF]/.test(text)) return 'ru'
     if (/[\u0600-\u06FF]/.test(text)) return 'ar'
+    // European language detection: check for accented chars
+    if (/[àâéèêëïôùûüÿçæœ]/i.test(text)) return 'fr'
+    if (/[äöüß]/i.test(text)) return 'de'
+    if (/[ñ¿¡áéíóú]/i.test(text)) return 'es'
+    if (/[ãõçâêô]/i.test(text)) return 'pt'
     return 'en'
   }
 
@@ -165,10 +194,12 @@ export class WhisperSubprocess {
       this.serverProcess.kill('SIGTERM')
       this.serverProcess = null
       this.ready = false
+      this.modelPath = '' // Prevent auto-restart
     }
   }
 
-  private writeWav(filePath: string, pcm: Float32Array, sampleRate: number): void {
+  /** Create a 16-bit PCM WAV in memory — no file I/O needed */
+  private createWavBuffer(pcm: Float32Array, sampleRate: number): Buffer {
     const numSamples = pcm.length
     const bytesPerSample = 2
     const dataSize = numSamples * bytesPerSample
@@ -193,6 +224,6 @@ export class WhisperSubprocess {
       buffer.writeInt16LE(Math.round(s * 32767), 44 + i * 2)
     }
 
-    writeFileSync(filePath, buffer)
+    return buffer
   }
 }

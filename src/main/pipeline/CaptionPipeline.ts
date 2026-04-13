@@ -21,6 +21,7 @@ function isNonSpeech(text: string): boolean {
 }
 
 export interface CaptionEvent {
+  original: string
   translated: string
   isFinal: boolean
 }
@@ -35,11 +36,13 @@ export interface PipelineConfig {
 }
 
 /**
- * Central pipeline: Audio → VAD → Whisper → Translate → Caption events.
+ * Caption pipeline: Audio -> VAD -> Whisper -> Display original -> Translate -> Display translation.
  *
- * - Whisper runs as a subprocess (crash-safe, proper language detection)
- * - NLLB translates directly from source language to Chinese (no English intermediate)
- * - Ollama optionally provides streaming translation for better UX
+ * Design:
+ * 1. VAD emits speech chunks (max 2s, or on silence).
+ * 2. Whisper transcribes — original text is shown immediately.
+ * 3. Translation runs async — streaming tokens update the display progressively.
+ * 4. On silence, the current line is finalized.
  */
 export class CaptionPipeline extends EventEmitter {
   private vad: VoiceActivityDetector
@@ -47,7 +50,6 @@ export class CaptionPipeline extends EventEmitter {
   private nllb: NLLBTranslator
   private ollama: OllamaTranslator | null = null
 
-  private committedTranslation = ''
   private processingCount = 0
   private pendingSilence = false
 
@@ -55,7 +57,7 @@ export class CaptionPipeline extends EventEmitter {
     super()
     this.vad = new VoiceActivityDetector({
       threshold: config.vadThreshold ?? 0.5,
-      silenceDurationMs: config.vadSilenceDurationMs ?? 500,
+      silenceDurationMs: config.vadSilenceDurationMs ?? 400,
     })
     this.whisper = new WhisperSubprocess()
     this.nllb = new NLLBTranslator()
@@ -65,9 +67,11 @@ export class CaptionPipeline extends EventEmitter {
     }
 
     this.vad.on('chunk', (pcm: Float32Array) => {
-      console.log(`[pipeline] chunk: ${(pcm.length / 16000).toFixed(1)}s`)
+      const duration = (pcm.length / 16000).toFixed(1)
+      console.log(`[pipeline] chunk: ${duration}s`)
       this.processChunk(pcm)
     })
+
     this.vad.on('silence', () => this.handleSilence())
   }
 
@@ -88,6 +92,7 @@ export class CaptionPipeline extends EventEmitter {
 
   stop(): void {
     this.whisper.stop()
+    this.ollama?.abort()
   }
 
   private async processChunk(pcm: Float32Array) {
@@ -95,7 +100,7 @@ export class CaptionPipeline extends EventEmitter {
     const duration = (pcm.length / 16000).toFixed(1)
 
     try {
-      // 1. Transcribe (subprocess — crash-safe)
+      // 1. Transcribe
       let result: WhisperResult
       try {
         result = await this.whisper.transcribe(pcm)
@@ -108,31 +113,38 @@ export class CaptionPipeline extends EventEmitter {
       if (!text || isNonSpeech(text)) return
       console.log(`[pipeline] [${language}] (${duration}s): "${text}"`)
 
-      // 2. Translate
-      const baseTranslation = this.committedTranslation
+      // 2. If source is already Chinese, emit directly — no translation needed
+      if (language === 'zh') {
+        this.emitCaption(text, text, true)
+        return
+      }
+
+      // 3. Show original text immediately while translation runs
+      this.emitCaption(text, '', false)
+
+      // 4. Translate — Ollama streaming first, NLLB fallback
       let translated = ''
 
-      // Try Ollama streaming first
       if (this.ollama) {
+        this.ollama.abort() // Cancel any stale in-flight translation
         try {
-          translated = await this.ollama.translate(text, 'Chinese', (partial) => {
-            this.emitCaption(baseTranslation + partial, false)
+          translated = await this.ollama.translate(text, language, (partial) => {
+            this.emitCaption(text, partial, false)
           })
         } catch {
           // Ollama unavailable, fall through to NLLB
         }
       }
 
-      // Fallback: NLLB direct translation (source lang → Chinese)
       if (!translated) {
         translated = await this.nllb.translate(text, language)
       }
 
       if (!translated) return
 
-      this.committedTranslation = baseTranslation + translated
-      this.emitCaption(this.committedTranslation, false)
-      console.log(`[pipeline] display: "${this.committedTranslation}"`)
+      // 5. Emit final with complete translation
+      this.emitCaption(text, translated, true)
+      console.log(`[pipeline] translated: "${translated}"`)
     } catch (err) {
       console.error('[pipeline] error:', err)
     } finally {
@@ -153,14 +165,9 @@ export class CaptionPipeline extends EventEmitter {
 
   private finalizeLine() {
     this.pendingSilence = false
-    if (this.committedTranslation) {
-      console.log(`[pipeline] finalize: "${this.committedTranslation}"`)
-      this.emitCaption(this.committedTranslation, true)
-    }
-    this.committedTranslation = ''
   }
 
-  private emitCaption(translated: string, isFinal: boolean) {
-    this.emit('caption', { translated, isFinal } as CaptionEvent)
+  private emitCaption(original: string, translated: string, isFinal: boolean) {
+    this.emit('caption', { original, translated, isFinal } as CaptionEvent)
   }
 }
