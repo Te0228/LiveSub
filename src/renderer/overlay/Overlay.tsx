@@ -30,15 +30,16 @@ export default function Overlay() {
   const [captions, setCaptions] = useState<CaptionEntry[]>([])
   const [currentOriginal, setCurrentOriginal] = useState('')
   const [currentTranslated, setCurrentTranslated] = useState('')
-  const idRef = useRef(0)
+  const lastTranslatedRef = useRef('')
 
   useEffect(() => {
     const cleanup = window.api.onCaptionUpdate((data) => {
       if (data.isFinal) {
+        // Finalize: move to history with whatever translation we have
         const original = data.original || currentOriginal
-        const translated = data.translated || ''
+        const translated = data.translated || lastTranslatedRef.current || ''
         if (original) {
-          const id = ++idRef.current
+          const id = Date.now()
           setCaptions(prev => {
             const next = [...prev, { id, original, translated, ts: Date.now() }]
             while (next.length > MAX_ENTRIES) next.shift()
@@ -47,10 +48,14 @@ export default function Overlay() {
         }
         setCurrentOriginal('')
         setCurrentTranslated('')
+        lastTranslatedRef.current = ''
       } else {
-        // Streaming update: original appears first, translation fills in progressively
+        // Streaming: original builds up, translation updates progressively
         if (data.original) setCurrentOriginal(data.original)
-        if (data.translated) setCurrentTranslated(data.translated)
+        if (data.translated) {
+          setCurrentTranslated(data.translated)
+          lastTranslatedRef.current = data.translated
+        }
       }
     })
     return cleanup

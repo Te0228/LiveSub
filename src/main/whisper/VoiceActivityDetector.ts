@@ -17,8 +17,8 @@ interface VADOptions {
 const DEFAULT_OPTIONS: VADOptions = {
   threshold: 0.5,
   silenceDurationMs: 400,
-  maxChunkMs: 2000,
-  minChunkMs: 600,
+  maxChunkMs: 1500,
+  minChunkMs: 500,
   sampleRate: 16000
 }
 

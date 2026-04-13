@@ -1,24 +1,7 @@
 import { EventEmitter } from 'events'
-import { VoiceActivityDetector } from '../whisper/VoiceActivityDetector'
-import { WhisperSubprocess, WhisperResult } from '../whisper/WhisperSubprocess'
+import { SherpaStreamingRecognizer } from '../asr/SherpaStreamingRecognizer'
 import { NLLBTranslator } from '../translation/NLLBTranslator'
 import { OllamaTranslator } from '../translation/OllamaTranslator'
-
-const NON_SPEECH_RE = /^\s*[\[\(（【\*].*[\]\)）】\*]\s*$/
-const NON_SPEECH_KEYWORDS = [
-  'music', 'applause', 'laughter', 'silence', 'noise', 'cough',
-  'sigh', 'knock', 'click', 'beep', 'ring', 'buzzing', 'static',
-  'inaudible', 'unintelligible', 'indistinct',
-  '音楽', '拍手', '笑', '沈黙', 'ため息', '咳',
-]
-
-function isNonSpeech(text: string): boolean {
-  if (NON_SPEECH_RE.test(text)) return true
-  const lower = text.toLowerCase()
-  if (lower.length < 30 && NON_SPEECH_KEYWORDS.some(kw => lower.includes(kw))) return true
-  if (/^(.{1,8})\1{3,}$/.test(text.replace(/\s/g, ''))) return true
-  return false
-}
 
 export interface CaptionEvent {
   original: string
@@ -27,7 +10,7 @@ export interface CaptionEvent {
 }
 
 export interface PipelineConfig {
-  whisperModel: string
+  whisperModel: string  // kept for compatibility, not used by sherpa
   ollamaHost?: string
   ollamaModel?: string
   useOllama?: boolean
@@ -36,135 +19,122 @@ export interface PipelineConfig {
 }
 
 /**
- * Caption pipeline: Audio -> VAD -> Whisper -> Display original -> Translate -> Display translation.
+ * Real-time caption pipeline using streaming ASR.
  *
- * Design:
- * 1. VAD emits speech chunks (max 2s, or on silence).
- * 2. Whisper transcribes — original text is shown immediately.
- * 3. Translation runs async — streaming tokens update the display progressively.
- * 4. On silence, the current line is finalized.
+ * Flow:
+ * 1. Audio frames → sherpa-onnx streaming recognizer (token-level output)
+ * 2. Partial text → display original immediately
+ * 3. Endpoint (sentence done) → translate → display translation
+ * 4. Translation runs async with streaming display
+ *
+ * No more VAD → chunk → whisper HTTP. Audio goes directly to recognizer.
  */
 export class CaptionPipeline extends EventEmitter {
-  private vad: VoiceActivityDetector
-  private whisper: WhisperSubprocess
+  private recognizer: SherpaStreamingRecognizer
   private nllb: NLLBTranslator
   private ollama: OllamaTranslator | null = null
 
-  private processingCount = 0
-  private pendingSilence = false
-
   constructor(private config: PipelineConfig) {
     super()
-    this.vad = new VoiceActivityDetector({
-      threshold: config.vadThreshold ?? 0.5,
-      silenceDurationMs: config.vadSilenceDurationMs ?? 400,
-    })
-    this.whisper = new WhisperSubprocess()
+    this.recognizer = new SherpaStreamingRecognizer()
     this.nllb = new NLLBTranslator()
 
     if (config.useOllama && config.ollamaHost) {
       this.ollama = new OllamaTranslator(config.ollamaHost, config.ollamaModel ?? 'qwen2.5:7b')
     }
 
-    this.vad.on('chunk', (pcm: Float32Array) => {
-      const duration = (pcm.length / 16000).toFixed(1)
-      console.log(`[pipeline] chunk: ${duration}s`)
-      this.processChunk(pcm)
+    // Partial result — show original text as it streams in token by token
+    this.recognizer.on('partial', (text: string) => {
+      this.emitCaption(text, '', false)
     })
 
-    this.vad.on('silence', () => this.handleSilence())
+    // Final result — sentence complete, translate it
+    this.recognizer.on('final', (text: string) => {
+      console.log(`[pipeline] final: "${text}"`)
+      this.translateAndEmit(text)
+    })
   }
 
   async init(): Promise<void> {
     console.log('[pipeline] Initializing models...')
     const t0 = Date.now()
     await Promise.all([
-      this.whisper.init(this.config.whisperModel),
+      this.recognizer.init(),
       this.nllb.init(),
-      this.vad.init(),
     ])
     console.log(`[pipeline] All models ready in ${Date.now() - t0}ms`)
   }
 
   feedAudio(pcm: Float32Array): void {
-    this.vad.process(pcm)
+    this.recognizer.feedAudio(pcm)
   }
 
   stop(): void {
-    this.whisper.stop()
+    this.recognizer.stop()
     this.ollama?.abort()
   }
 
-  private async processChunk(pcm: Float32Array) {
-    this.processingCount++
-    const duration = (pcm.length / 16000).toFixed(1)
+  private async translateAndEmit(text: string) {
+    // Detect if already Chinese — skip translation
+    if (this.isChinese(text)) {
+      this.emitCaption(text, text, true)
+      return
+    }
 
-    try {
-      // 1. Transcribe
-      let result: WhisperResult
+    // Show original as final while translation runs
+    this.emitCaption(text, '', false)
+
+    const lang = this.detectLang(text)
+    let translated = ''
+
+    // Ollama streaming translation
+    if (this.ollama) {
+      this.ollama.abort()
       try {
-        result = await this.whisper.transcribe(pcm)
-      } catch (err) {
-        console.error(`[pipeline] Whisper error (skipping): ${err}`)
-        return
+        translated = await this.ollama.translate(text, lang, (partial) => {
+          this.emitCaption(text, partial, false)
+        })
+      } catch {
+        // Fall through to NLLB
       }
+    }
 
-      const { text, language } = result
-      if (!text || isNonSpeech(text)) return
-      console.log(`[pipeline] [${language}] (${duration}s): "${text}"`)
+    // NLLB fallback
+    if (!translated) {
+      translated = await this.nllb.translate(text, lang)
+    }
 
-      // 2. If source is already Chinese, emit directly — no translation needed
-      if (language === 'zh') {
-        this.emitCaption(text, text, true)
-        return
-      }
-
-      // 3. Show original text immediately while translation runs
-      this.emitCaption(text, '', false)
-
-      // 4. Translate — Ollama streaming first, NLLB fallback
-      let translated = ''
-
-      if (this.ollama) {
-        this.ollama.abort() // Cancel any stale in-flight translation
-        try {
-          translated = await this.ollama.translate(text, language, (partial) => {
-            this.emitCaption(text, partial, false)
-          })
-        } catch {
-          // Ollama unavailable, fall through to NLLB
-        }
-      }
-
-      if (!translated) {
-        translated = await this.nllb.translate(text, language)
-      }
-
-      if (!translated) return
-
-      // 5. Emit final with complete translation
+    if (translated) {
       this.emitCaption(text, translated, true)
       console.log(`[pipeline] translated: "${translated}"`)
-    } catch (err) {
-      console.error('[pipeline] error:', err)
-    } finally {
-      this.processingCount--
-      if (this.pendingSilence && this.processingCount === 0) {
-        this.finalizeLine()
-      }
-    }
-  }
-
-  private handleSilence() {
-    if (this.processingCount > 0) {
-      this.pendingSilence = true
     } else {
-      this.finalizeLine()
+      // No translation available, finalize with original
+      this.emitCaption(text, text, true)
     }
   }
 
-  private finalizeLine() {
-    this.pendingSilence = false
+  private isChinese(text: string): boolean {
+    let cjk = 0
+    for (const ch of text) {
+      const code = ch.codePointAt(0) ?? 0
+      if (code >= 0x4E00 && code <= 0x9FFF) cjk++
+    }
+    return cjk > text.length * 0.3
+  }
+
+  private detectLang(text: string): string {
+    for (const ch of text) {
+      const code = ch.codePointAt(0) ?? 0
+      if (code >= 0x3040 && code <= 0x309F) return 'ja'
+      if (code >= 0x30A0 && code <= 0x30FF) return 'ja'
+      if (code >= 0xAC00 && code <= 0xD7AF) return 'ko'
+      if (code >= 0x4E00 && code <= 0x9FFF) return 'zh'
+    }
+    if (/[àâéèêëïôùûüÿçæœ]/i.test(text)) return 'fr'
+    if (/[äöüß]/i.test(text)) return 'de'
+    if (/[ñ¿¡]/i.test(text)) return 'es'
+    if (/[\u0400-\u04FF]/.test(text)) return 'ru'
+    return 'en'
   }
 
   private emitCaption(original: string, translated: string, isFinal: boolean) {
