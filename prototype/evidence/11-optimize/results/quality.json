@@ -1,0 +1,281 @@
+{
+  "n": 349,
+  "scores": {
+    "0.8B agc": {
+      "empty": 0,
+      "chrF++": 14.1768,
+      "spBLEU": 14.3979,
+      "length_ratio": 0.9352,
+      "BLEU-zh": 20.0902
+    },
+    "0.8B app": {
+      "empty": 0,
+      "chrF++": 17.3442,
+      "spBLEU": 19.5111,
+      "length_ratio": 0.9334,
+      "BLEU-zh": 25.5772
+    },
+    "2B agc": {
+      "empty": 0,
+      "chrF++": 15.1002,
+      "spBLEU": 15.3377,
+      "length_ratio": 0.9236,
+      "BLEU-zh": 21.2412
+    },
+    "2B app": {
+      "empty": 0,
+      "chrF++": 18.4364,
+      "spBLEU": 20.8672,
+      "length_ratio": 0.9282,
+      "BLEU-zh": 26.7017
+    }
+  },
+  "paired_95": {
+    "0.8B app minus 0.8B agc": {
+      "chrF++": {
+        "diff": 3.1674,
+        "CI": [
+          2.4536,
+          3.9088
+        ]
+      },
+      "spBLEU": {
+        "diff": 5.1132,
+        "CI": [
+          4.034,
+          6.1501
+        ]
+      },
+      "BLEU-zh": {
+        "diff": 5.487,
+        "CI": [
+          4.3632,
+          6.6018
+        ]
+      }
+    },
+    "2B app minus 2B agc": {
+      "chrF++": {
+        "diff": 3.3362,
+        "CI": [
+          2.4658,
+          4.1739
+        ]
+      },
+      "spBLEU": {
+        "diff": 5.5295,
+        "CI": [
+          4.2146,
+          6.8772
+        ]
+      },
+      "BLEU-zh": {
+        "diff": 5.4605,
+        "CI": [
+          4.1354,
+          6.7884
+        ]
+      }
+    }
+  },
+  "signatures": {
+    "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+    "spBLEU": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.5.1",
+    "BLEU-zh": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+  },
+  "detail": {
+    "0.8B agc": {
+      "segments": 644,
+      "retries": 1,
+      "finish": {
+        "stop": 644
+      },
+      "missing_segments": 0,
+      "missing_recordings": 0,
+      "hypothesis_sha256": "7579b62e38a3b6c27b331bd613851332ceff0e32761d3796acff58253ce28c38"
+    },
+    "0.8B app": {
+      "segments": 521,
+      "retries": 1,
+      "finish": {
+        "stop": 521
+      },
+      "missing_segments": 0,
+      "missing_recordings": 0,
+      "hypothesis_sha256": "2c7d16fe238ef7c8878c47cef1c24e7689a36fce9324cf9bfddf29a25820241b"
+    },
+    "2B agc": {
+      "segments": 644,
+      "retries": 1,
+      "finish": {
+        "stop": 643,
+        "length": 1
+      },
+      "missing_segments": 1,
+      "missing_recordings": 0,
+      "hypothesis_sha256": "d9b0c7d208871e8be17c46d93c60f98a3426db17417766b875d40c72d26f63db"
+    },
+    "2B app": {
+      "segments": 521,
+      "retries": 1,
+      "finish": {
+        "stop": 521
+      },
+      "missing_segments": 0,
+      "missing_recordings": 0,
+      "hypothesis_sha256": "6ad0c093306fb36cfd2c1ef6402758162adbca398b3be10157429eb103ba3123"
+    }
+  },
+  "asr": {
+    "agc": {
+      "wer_pct": 25.2069,
+      "S": 1153,
+      "D": 447,
+      "I": 349,
+      "N": 7732,
+      "seconds": 3461.12,
+      "missing": 0,
+      "final_count_histogram": {
+        "1": 183,
+        "2": 106,
+        "3": 27,
+        "4": 18,
+        "5": 8,
+        "6": 2,
+        "7": 2,
+        "8": 1,
+        "11": 2
+      },
+      "first_partial_audio_ms": {
+        "n": 349,
+        "p50": 1540,
+        "p95": 2820
+      },
+      "first_final_audio_ms": {
+        "n": 349,
+        "p50": 6660,
+        "p95": 10820
+      },
+      "segment_sha256": "80b5b3c271053e748dd0d5cc8a3a583a6bdbb37e111c84c3a3599584e5872a5e",
+      "wer_after_first_50": 25.1506
+    },
+    "app": {
+      "wer_pct": 11.2519,
+      "S": 484,
+      "D": 89,
+      "I": 297,
+      "N": 7732,
+      "seconds": 3461.12,
+      "missing": 0,
+      "final_count_histogram": {
+        "1": 245,
+        "2": 63,
+        "3": 25,
+        "4": 11,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "8": 1
+      },
+      "first_partial_audio_ms": {
+        "n": 349,
+        "p50": 1540,
+        "p95": 2180
+      },
+      "first_final_audio_ms": {
+        "n": 349,
+        "p50": 7620,
+        "p95": 12760
+      },
+      "segment_sha256": "e820e50255efd8f5ac6d92ba4e4e27abdc045aa9e7a1083b9fb5f3f7328e7a5e",
+      "wer_after_first_50": 11.3855
+    }
+  },
+  "manifest_sha256": "827da775d04d0ac2f9e6af4f00c51b3b29afc42a152d083075de5fc2a8f316d8",
+  "after_first_50": {
+    "n": 299,
+    "scores": {
+      "0.8B agc": {
+        "empty": 0,
+        "chrF++": 14.2988,
+        "spBLEU": 14.4434,
+        "length_ratio": 0.9377,
+        "BLEU-zh": 20.3053
+      },
+      "0.8B app": {
+        "empty": 0,
+        "chrF++": 17.4361,
+        "spBLEU": 19.3447,
+        "length_ratio": 0.9366,
+        "BLEU-zh": 25.5764
+      },
+      "2B agc": {
+        "empty": 0,
+        "chrF++": 15.312,
+        "spBLEU": 15.5303,
+        "length_ratio": 0.9257,
+        "BLEU-zh": 21.4232
+      },
+      "2B app": {
+        "empty": 0,
+        "chrF++": 18.6037,
+        "spBLEU": 20.8306,
+        "length_ratio": 0.9249,
+        "BLEU-zh": 26.6976
+      }
+    },
+    "paired_95": {
+      "0.8B app minus 0.8B agc": {
+        "chrF++": {
+          "diff": 3.1373,
+          "CI": [
+            2.3672,
+            3.9691
+          ]
+        },
+        "spBLEU": {
+          "diff": 4.9013,
+          "CI": [
+            3.8166,
+            6.0389
+          ]
+        },
+        "BLEU-zh": {
+          "diff": 5.2711,
+          "CI": [
+            4.1299,
+            6.491
+          ]
+        }
+      },
+      "2B app minus 2B agc": {
+        "chrF++": {
+          "diff": 3.2917,
+          "CI": [
+            2.3895,
+            4.2844
+          ]
+        },
+        "spBLEU": {
+          "diff": 5.3003,
+          "CI": [
+            3.8533,
+            6.7298
+          ]
+        },
+        "BLEU-zh": {
+          "diff": 5.2744,
+          "CI": [
+            3.8606,
+            6.7385
+          ]
+        }
+      }
+    },
+    "signatures": {
+      "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+      "spBLEU": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.5.1",
+      "BLEU-zh": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+    }
+  }
+}

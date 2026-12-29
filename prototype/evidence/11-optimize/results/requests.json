@@ -1,0 +1,17 @@
+{
+  "n": 349,
+  "baseline_final_audio_ms": {
+    "n": 349,
+    "p50": 6660,
+    "p95": 10820
+  },
+  "first_request_audio_ms": {
+    "n": 349,
+    "p50": 2820,
+    "p95": 4420
+  },
+  "prior_to_app_final": 329,
+  "prior_to_baseline": 298,
+  "character_prefix": 348,
+  "word_prefix": 344
+}

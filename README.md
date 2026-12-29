@@ -1,166 +1,98 @@
-<p align="center">
-  <h1 align="center">LiveSub</h1>
-  <p align="center"><strong>Real-time System Audio Transcription & Chinese Subtitle Overlay</strong></p>
-</p>
+# LiveSub
 
----
+Mac 上的本地英译中实时字幕。系统播放英语时，浮窗先显示听到的原文，短语意思逐渐清楚后显示中文草稿，再根据后文修订。菜单栏可以暂停或恢复。
 
-LiveSub captures system audio in real-time, transcribes speech using [whisper.cpp](https://github.com/ggerganov/whisper.cpp) with Metal GPU acceleration, translates it into Chinese, and renders live subtitles as a transparent always-on-top overlay. All processing runs **100% offline** on your machine.
+[交互原型](prototype/LiveSub.html) · [实测字幕回放](prototype/LiveSub-实测回放.html) · [评测方法和数据](prototype/evidence/11-optimize/README.md)
 
-## Features
+两个 HTML 文件下载后可直接在浏览器打开。原型使用预设旁白，演示拖动、样式和字幕记录。实测页展示 18 条本地推理记录。两者都不采集系统声音。桌面端目前提供双语浮窗和菜单栏控制。
 
-- **Real-time system audio capture** — ScreenCaptureKit (macOS), no virtual audio driver needed
-- **Multi-language speech recognition** — auto-detects Japanese, Korean, English, Chinese, Thai, European languages and more (99 languages supported)
-- **Direct translation** — source language → Chinese via NLLB-200 (no English intermediate), with optional Ollama streaming for higher quality
-- **Neural voice activity detection** — Silero VAD (ONNX) for precise speech boundary detection
-- **Crash-safe architecture** — Whisper runs as a separate server process; crashes don't affect the app
-- **GPU accelerated** — whisper.cpp with Apple Metal for fast inference on Apple Silicon
-- **Beautiful subtitle overlay** — transparent, click-through, auto-hiding subtitles with smooth animations
+## 怎样赶在下一句之前
 
-## Architecture
+听到 *We did not* 时先等动词，听到 *We did not approve* 后就可以显示“我们未批准”。等到 *the new budget* 说完，再把同一行更新为“我们未批准新预算”。在这个例子里，不能为了早几个字把否定漏掉。
 
-```
-System Audio (ScreenCaptureKit)
-       │  Float32 PCM @ 16kHz
-       ▼
-  Silero VAD (ONNX)         ← Neural speech detection
-       │  3s speech chunks
-       ▼
-  whisper.cpp Server         ← Separate process, Metal GPU, model stays loaded
-       │  { text, language }
-       ▼
-  NLLB-200 / Ollama          ← Direct source→Chinese translation
-       │  translated text
-       ▼
-  Overlay Window             ← Transparent, always-on-top
+```mermaid
+flowchart LR
+  Audio["ScreenCaptureKit"] --> PCM["16 kHz 单声道 · 每帧 20 ms"]
+  PCM --> Gain["流式增益"]
+  Gain --> Main["sherpa-onnx 英语识别"]
+  Gain --> Probe["句首音频副本"]
+  Probe --> Check["两次识别一致且与主识别结果相符"]
+  Main -->|临时文本| Prefix["短语检查"]
+  Check --> Prefix
+  Prefix -->|只留最新草稿| Queue["翻译队列"]
+  Main -->|定稿优先| Queue
+  Queue --> Model["llama.cpp · Qwen3.5"]
+  Model --> IPC["按段号更新浮窗"]
+  Main -->|原文| IPC
 ```
 
-### Tech Stack
+- **识别**　每 320 个采样组成一帧。只用当前帧和过去的峰值调节音量。英语模型不存在时可回退到已安装的中英识别器。
+- **预译**　句首最多保留 2 秒音频。用临时识别流给已收到的短片段补静音，最多尝试 3 次。两次短语一致、主识别文本与之相符时可提前翻译。普通中间结果会等下一个词出现，避免把 football 译成“脚”。过滤未说完的数字、否定和部分残词。临时译文仍可能改写。
+- **定稿**　至少 3 个词且连续 160 ms 接近静音时，提前读出识别器尾部。其余情况沿用识别器的端点判断。相同草稿直接复用，过期草稿可取消。定稿优先，后一段不会被晚到的上一段覆盖。
+- **翻译**　一次只处理一个请求，关闭思考。每个短语经 SSE 收全并检查后再显示。连续重复短语时，在同一 4.5 秒期限内使用更高的重复惩罚重试一次。超时、输出截断或服务不可用时保留英文。
 
-| Layer | Technology |
-|---|---|
-| Framework | Electron 33 + electron-vite |
-| Language | TypeScript |
-| Frontend | React 19 + Tailwind CSS |
-| Speech Recognition | whisper.cpp (server mode, Metal GPU) |
-| Translation | NLLB-200 via @huggingface/transformers + Ollama (optional) |
-| Voice Detection | Silero VAD (ONNX Runtime) |
-| Audio Capture | ScreenCaptureKit (Swift binary) |
-| Packaging | electron-builder (DMG / NSIS) |
+## 在 Mac 上运行
 
-## Prerequisites
+已验证环境为 Apple M4、32 GiB、macOS 15.7.3、Node.js 24、Python 3.12。仓库中的采音程序面向 macOS 15+ arm64。准备支持 Qwen3.5、`--reasoning off` 和 `--chat-template-kwargs` 的 [llama-server](https://github.com/ggml-org/llama.cpp/releases)，本次使用构建 `f74e2fa`。
 
-- **macOS 12.3+** (Apple Silicon recommended)
-- **cmake** — `brew install cmake`
-- **Ollama** (optional, for streaming translation) — [ollama.com](https://ollama.com)
-
-## Setup
-
-```bash
-# 1. Install dependencies
-npm install
-
-# 2. Compile whisper.cpp with Metal support
-git clone --depth 1 https://github.com/ggerganov/whisper.cpp.git /tmp/whisper.cpp
-cd /tmp/whisper.cpp
-cmake -B build -DGGML_METAL=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build -j$(sysctl -n hw.ncpu) --target whisper-cli whisper-server
-cp build/bin/whisper-cli build/bin/whisper-server /path/to/LiveSub/resources/bin/
-
-# 3. Download Whisper model (medium recommended for multi-language)
-curl -L -o resources/models/ggml-medium.bin \
-  https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-medium.bin
-
-# 4. Download Silero VAD model
-mkdir -p resources/vad
-curl -L -o resources/vad/silero_vad.onnx \
-  https://huggingface.co/onnx-community/silero-vad/resolve/main/onnx/model.onnx
-
-# 5. (Optional) Start Ollama for streaming translation
-ollama pull qwen2.5:7b
-ollama serve
-
-# 6. NLLB translation model downloads automatically on first launch (~600MB)
+```sh
+npm ci
+python3 scripts/download-english-model.py
+mkdir -p resources/models/qwen
 ```
 
-## Usage
+按需下载下面任一 GGUF 到 `resources/models/qwen/`，保留下表的文件名。下载脚本仅安装英语识别器，支持设置 `HF_ENDPOINT`，并校验固定版本的 SHA-256。
 
-```bash
-# Development
-npm run dev
+| 用途 | GGUF 文件 | 启动命令 |
+| --- | --- | --- |
+| 较快出字 | [Qwen3.5-0.8B-Q8_0.gguf](https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/blob/807dfd9a6fadbf703207aac3bfb0b2b3040d077c/Qwen3.5-0.8B-Q8_0.gguf) | `npm run dev:local -- 0.8B` |
+| 较高翻译分数 | [Qwen3.5-2B.Q3_K_M.gguf](https://huggingface.co/mradermacher/Qwen3.5-2B-GGUF/blob/064259e76b8b1f0ab1b0f5d948f58cf911507933/Qwen3.5-2B.Q3_K_M.gguf) | `npm run dev:local -- 2B` |
 
-# Build
+启动器依次查找 `LLAMA_SERVER`、`resources/bin/llama-server`、PATH。已有权重可用 `QWEN_0_8B` 或 `QWEN_2B` 指定路径，`LIVESUB_ASR_DIR` 可指定识别目录。开发启动时服务只监听本机随机端口，健康检查通过后启动 Electron。退出时清理启动器创建的进程。
+
+首次启动需在 macOS 的「隐私与安全性 → 屏幕与系统录音」中允许系统音频采集。应用启动后会开始采音。若已有兼容的本机服务，可用 `LIVESUB_LLAMA_URL=http://127.0.0.1:8080 npm run dev`。本地服务端口没有鉴权，勿向网络转发。打包不附带 GGUF 和 llama-server。
+
+## 实测
+
+### 真人录音的识别与翻译
+
+FLEURS 测试集英语与简体中文共有的 349 个 ID，每个 ID 取首条英语录音，共 3,461.12 秒。两边都启用相同的流式增益。对照用旧中英识别器和原端点设置，新版用英语识别器和新断句。每个系统按自己的实际定稿逐段翻译，再按录音拼接打分。两边同档模型、同一提示、相同重试规则。这里衡量整条语音翻译链路，不能把增益全部归给 Qwen。
+
+英语词错率（WER）从 **25.21% 降到 11.25%**，相对下降 55.4%。两边均无空识别。
+
+| 指标 | 0.8B 对照 → 新版 | 2B 对照 → 新版 |
+| --- | --- | --- |
+| chrF++ ↑ | 14.18 → 17.34（+22.3%） | 15.10 → 18.44（+22.1%） |
+| spBLEU ↑ | 14.40 → 19.51（+35.5%） | 15.34 → 20.87（+36.1%） |
+| BLEU-zh ↑ | 20.09 → 25.58（+27.3%） | 21.24 → 26.70（+25.7%） |
+
+WER 越低越好。后三项是语料级翻译分数，越高越好，括号内为相对变化，不等于人工正确率。前 50 条曾用于筛选识别方案，另附其余 299 条的结果和按句配对抽样区间。质量批测没有模拟排队、超时和屏幕绘制。
+
+真人录音从文件开头到首个可送译请求的音频时间 P50 为 **2.82 秒**，P95 为 **4.42 秒**。329/349 条在首个定稿前已发起翻译。首次送译满足完整单词前缀的录音从 257 条增加至 344 条。该时间包含录音自身的前导静音，未计模型生成耗时。识别首个中间结果的 P50 仍为 1.54 秒，首个定稿的 P50 从 6.66 秒增加到 7.62 秒。详见[分段和延迟说明](prototype/evidence/11-optimize/README.md)。
+
+### 说话时何时能看到第一段中文
+
+同机、同档模型，3 组合成双句，每组重复 3 次，句间停顿 180 ms，以原速逐帧输入。首段时间从第一句起音到可读中文事件。对照为上一轮已有的短语预译实验，旧版等后继词确认，新版允许可修订草稿。尾延迟从第二句说完到最后一段定稿，对照为旧版整段定稿。两种基线分开统计。
+
+| 指标 | 0.8B 上轮 → 新版 | 2B 上轮 → 新版 |
+| --- | --- | --- |
+| 首段中文 P50 | 1668 → 1189 ms（−28.7%） | 1706 → 1230 ms（−27.9%） |
+| 首段中文 P95 | 1999 → 1530 ms（−23.5%） | 2041 → 1571 ms（−23.0%） |
+| 末句尾延迟 P50 | 1005 → 351 ms（−65.1%） | 1115 → 424 ms（−62.0%） |
+| 末句尾延迟 P95 | 1215 → 358 ms（−70.6%） | 1263 → 441 ms（−65.1%） |
+
+两档均有 9/9 次在下一句起音前返回首段中文，上轮预译也为 9/9。若等识别定稿后才开始翻译，则为 0/9。P95 在这组小样本中就是最大值。这些结果截至主进程字幕事件，尚未测量真实系统采音至屏幕显示的延迟，也不能代表多人对话、背景音乐或长视频。
+
+## 开发检查
+
+```sh
+npm test
 npm run build
-
-# Package for distribution
-npm run package:mac   # macOS DMG
-npm run package:win   # Windows NSIS
+npm run test:overlay
 ```
 
-Launch the app → subtitles appear automatically when system audio contains speech. Control via the tray icon menu (start/stop/quit).
-
-### Supported Languages
-
-Whisper auto-detects the source language. Tested with:
-- 🇯🇵 Japanese → Chinese
-- 🇰🇷 Korean → Chinese
-- 🇺🇸 English → Chinese
-- 🇹🇭 Thai, 🇫🇷 French, 🇩🇪 German, 🇪🇸 Spanish, 🇷🇺 Russian, and 90+ more
-
-## Configuration
-
-Settings are stored in `~/.config/LiveSub/settings.json`:
-
-| Setting | Default | Description |
-|---|---|---|
-| `whisperModel` | `medium` | Whisper model (`tiny`, `base`, `small`, `medium`, `large`) |
-| `sourceLanguage` | `auto` | Source language (`auto` for detection, or ISO code) |
-| `targetLanguage` | `zh` | Target language |
-| `vadThreshold` | `0.5` | Speech detection sensitivity (0–1) |
-| `vadSilenceDurationMs` | `500` | Silence before ending a segment (ms) |
-| `overlayFontSize` | `22` | Subtitle font size |
-| `overlayOpacity` | `0.8` | Subtitle background opacity |
-
-## Project Structure
-
-```
-src/
-├── main/
-│   ├── index.ts                  # App bootstrap, tray, audio capture
-│   ├── pipeline/
-│   │   └── CaptionPipeline.ts    # VAD → Whisper → Translate → Caption
-│   ├── whisper/
-│   │   ├── WhisperSubprocess.ts  # whisper.cpp server management
-│   │   └── VoiceActivityDetector.ts  # Silero VAD (ONNX)
-│   ├── translation/
-│   │   ├── NLLBTranslator.ts     # NLLB-200 direct translation
-│   │   └── OllamaTranslator.ts   # Ollama streaming (optional)
-│   └── settings/
-│       └── SettingsStore.ts      # Persistent settings
-├── preload/
-│   └── overlay.ts                # IPC bridge for overlay
-└── renderer/
-    └── overlay/
-        ├── Overlay.tsx           # Subtitle overlay component
-        └── overlay.css           # Overlay styles + animations
-helpers/
-└── mac-audio-capture/
-    └── main.swift                # ScreenCaptureKit audio capture
-resources/
-├── bin/                          # whisper-cli, whisper-server, mac-audio-capture
-├── models/                       # Whisper GGML models (.bin)
-└── vad/                          # Silero VAD ONNX model
-```
-
-## Troubleshooting
-
-| Issue | Solution |
-|---|---|
-| No audio captured | Grant **Screen Recording** permission in System Preferences → Privacy & Security |
-| Whisper model not found | Download a `.bin` model to `resources/models/` |
-| Ollama connection failed | Run `ollama serve` or disable Ollama in settings (NLLB fallback is automatic) |
-| Slow first launch | NLLB model downloads on first run (~600MB). Subsequent launches load from cache (~3s) |
+`test:overlay` 在隐藏的 Electron 窗口回放字幕事件，检查预加载、IPC、草稿、定稿、换行和清屏，不访问系统音频。详细操作见[复现说明](prototype/evidence/11-optimize/README.md)。
 
 ## License
 
-MIT
+MIT。模型和数据集遵循各自的许可。

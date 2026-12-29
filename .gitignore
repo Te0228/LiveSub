@@ -9,3 +9,4 @@ resources/models/
 resources/bin/whisper-cli
 resources/bin/whisper-server
 resources/vad/*.onnx
+resources/bin/llama-server

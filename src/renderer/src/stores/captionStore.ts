@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-interface CaptionState {
+export interface CaptionState {
   // Status
   status: 'idle' | 'listening' | 'transcribing' | 'translating' | 'error'
   error: string | null

@@ -1,0 +1,80 @@
+import os
+import re
+import socket
+import subprocess
+import sys
+import time
+
+import local_config as cfg
+
+
+def measure(name, tag, reps):
+    assert name in ["0.8B", "2B"] and re.fullmatch(r"[a-zA-Z0-9_-]+", tag)
+    root, pattern = cfg.choices[name]
+    path = os.getenv("QWEN_" + name.replace(".", "_")) or str(next(root.glob(pattern)))
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    url = "http://127.0.0.1:" + str(port)
+    with open("logs/" + tag + "-" + name + ".server.log", "w") as log:
+        proc = subprocess.Popen(
+            [
+                str(cfg.exe),
+                "-m",
+                path,
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(port),
+                "-ngl",
+                "99",
+                "-c",
+                "2048",
+                "-np",
+                "1",
+                "--jinja",
+                "--no-webui",
+                "--reasoning",
+                "off",
+                "--chat-template-kwargs",
+                '{"enable_thinking":false}',
+                "--cache-ram",
+                "0",
+            ],
+            stdout=log,
+            stderr=subprocess.STDOUT,
+        )
+        try:
+            start = time.monotonic()
+            while proc.poll() is None and time.monotonic() - start < 90:
+                try:
+                    with cfg.http.open(url + "/health", timeout=2) as response:
+                        if response.status == 200:
+                            break
+                except OSError:
+                    time.sleep(0.1)
+            else:
+                raise RuntimeError("backend startup failed")
+            subprocess.run(
+                [
+                    "node",
+                    "timed.cjs",
+                    "results/" + tag + "-" + name + ".jsonl",
+                    str(reps),
+                ],
+                check=True,
+                env=dict(os.environ, LIVESUB_LLAMA_URL=url),
+            )
+        finally:
+            if proc.poll() is None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait()
+
+
+if __name__ == "__main__":
+    for model in ["0.8B", "2B"]:
+        measure(model, sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 3)

@@ -1,0 +1,8 @@
+data/
+**/data/
+*.gguf
+*.onnx
+.venv/
+*server.log
+logs/
+__pycache__/

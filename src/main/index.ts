@@ -6,7 +6,7 @@ import { join } from 'path'
 import { spawn, ChildProcess } from 'child_process'
 import { existsSync } from 'fs'
 import { CaptionPipeline, CaptionEvent } from './pipeline/CaptionPipeline'
-import { SettingsStore } from './settings/SettingsStore'
+import { PcmFrames } from './asr/PcmFrames'
 
 const isDev = !app?.isPackaged
 
@@ -14,8 +14,8 @@ let overlayWindow: BrowserWindow | null = null
 let tray: Tray | null = null
 let captureProcess: ChildProcess | null = null
 let pipeline: CaptionPipeline
-let settings: SettingsStore
 let isRunning = false
+let translationUnavailable = false
 
 // ── Overlay Window ──────────────────────────────────────────────
 function createOverlayWindow(): BrowserWindow {
@@ -72,7 +72,9 @@ function startCapture() {
   }
 
   console.log('[capture] Starting system audio capture')
-  captureProcess = spawn(binPath, [], { stdio: ['ignore', 'pipe', 'pipe'] })
+  const child = spawn(binPath, [], { stdio: ['ignore', 'pipe', 'pipe'] })
+  captureProcess = child
+  child.on('error', err => console.error('[capture] Start failed:', err.message))
 
   captureProcess.stderr?.on('data', (data: Buffer) => {
     const msg = data.toString().trim()
@@ -80,25 +82,14 @@ function startCapture() {
   })
 
   // stdout: raw Float32 LE, 16kHz, mono
-  const CHUNK_SAMPLES = 1365
-  const CHUNK_BYTES = CHUNK_SAMPLES * 4
-  let remainder = Buffer.alloc(0)
-
-  captureProcess.stdout?.on('data', (data: Buffer) => {
-    const combined = Buffer.concat([remainder, data])
-    let offset = 0
-
-    while (offset + CHUNK_BYTES <= combined.length) {
-      const chunk = combined.subarray(offset, offset + CHUNK_BYTES)
-      const pcm = new Float32Array(chunk.buffer, chunk.byteOffset, CHUNK_SAMPLES)
-      pipeline.feedAudio(pcm)
-      offset += CHUNK_BYTES
-    }
-
-    remainder = offset < combined.length ? combined.subarray(offset) : Buffer.alloc(0)
+  const frames = new PcmFrames()
+  child.stdout?.on('data', (data: Buffer) => {
+    if (child === captureProcess) frames.push(data, pcm => pipeline.feedAudio(pcm))
   })
 
-  captureProcess.on('close', (code) => {
+  child.on('close', (code) => {
+    if (child !== captureProcess) return
+    pipeline.reset()
     console.log(`[capture] Exited (code ${code})`)
     captureProcess = null
     isRunning = false
@@ -109,17 +100,15 @@ function startCapture() {
 function stopCapture() {
   captureProcess?.kill('SIGTERM')
   captureProcess = null
+  translationUnavailable = false
+  pipeline?.reset()
 }
 
 // ── Caption → Overlay ───────────────────────────────────────────
 function sendCaption(event: CaptionEvent) {
   try {
     if (overlayWindow && !overlayWindow.isDestroyed()) {
-      overlayWindow.webContents.send('caption:update', {
-        original: event.original,
-        translated: event.translated,
-        isFinal: event.isFinal
-      })
+      overlayWindow.webContents.send('caption:update', event)
     }
   } catch { /* window destroyed */ }
 }
@@ -132,7 +121,7 @@ function updateTrayMenu() {
       label: isRunning ? '⏸ 暂停字幕' : '▶ 开始字幕',
       click: () => {
         if (isRunning) { stopCapture(); isRunning = false }
-        else { startCapture(); isRunning = true }
+        else { startCapture(); isRunning = captureProcess !== null }
         updateTrayMenu()
       }
     },
@@ -146,19 +135,29 @@ function updateTrayMenu() {
 app.whenReady().then(async () => {
   app.setAppUserModelId?.('com.livesub.app')
 
-  settings = new SettingsStore()
-
-  // Create pipeline
-  pipeline = new CaptionPipeline({
-    whisperModel: settings.get('whisperModel'),
-    ollamaHost: 'http://127.0.0.1:11434',
-    ollamaModel: 'qwen2.5:7b',
-    useOllama: true,
-    vadThreshold: settings.get('vadThreshold'),
-    vadSilenceDurationMs: settings.get('vadSilenceDurationMs'),
+  try {
+    pipeline = new CaptionPipeline({
+      llamaUrl: process.env.LIVESUB_LLAMA_URL ?? 'http://127.0.0.1:8080',
+      modelDir: process.env.LIVESUB_ASR_DIR
+    })
+  } catch (error) {
+    dialog.showErrorBox('LiveSub', String(error))
+    app.quit()
+    return
+  }
+  pipeline.on('unavailable', () => {
+    translationUnavailable = true
+    console.warn('[translation] Local llama-server unavailable. Showing source subtitles.')
+    tray?.setToolTip('LiveSub — 翻译不可用，暂时显示原文')
   })
 
-  pipeline.on('caption', (event: CaptionEvent) => sendCaption(event))
+  pipeline.on('caption', (event: CaptionEvent) => {
+    if (translationUnavailable && event.translated) {
+      translationUnavailable = false
+      updateTrayMenu()
+    }
+    sendCaption(event)
+  })
 
   // IPC
   ipcMain.on('set-ignore-mouse-events', (event, ignore: boolean, opts?: { forward: boolean }) => {
@@ -182,7 +181,7 @@ app.whenReady().then(async () => {
 
   // Start
   startCapture()
-  isRunning = true
+  isRunning = captureProcess !== null
   updateTrayMenu()
 
   overlayWindow.webContents.once('did-finish-load', () => {
@@ -193,5 +192,5 @@ app.whenReady().then(async () => {
 app.on('window-all-closed', () => { /* stay in tray */ })
 app.on('before-quit', () => {
   stopCapture()
-  pipeline.stop()
+  pipeline?.stop()
 })
