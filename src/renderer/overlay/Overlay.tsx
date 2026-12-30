@@ -18,7 +18,7 @@ interface OverlayAPI {
 const api = (window as unknown as { api: OverlayAPI }).api
 
 export default function Overlay() {
-  const [row, setRow] = useState<Caption & { text: string }>()
+  const [row, setRow] = useState<Caption & { text: string; page: number }>()
   const [english, setEnglish] = useState(false)
   const drag = useRef<number | undefined>(undefined)
   useEffect(() => {
@@ -54,7 +54,7 @@ export default function Overlay() {
       if (!active) return
       window.clearTimeout(timer)
       const text = lines[page]
-      setRow({ ...active, text })
+      setRow({ ...active, text, page })
       const more = page + 1 < lines.length
       const dwell = Math.max(900, Math.min(2000, text.length * 125))
       timer = window.setTimeout(
@@ -120,6 +120,7 @@ export default function Overlay() {
       <div
         className="caption-item caption-current"
         data-segment={row.segment}
+        data-page={row.page}
         data-final={row.isFinal}
         onMouseEnter={() => api.control('enter')}
         onMouseLeave={() => api.control('leave')}

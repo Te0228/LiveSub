@@ -1,0 +1,20 @@
+{
+  "pair-1": {
+    "token": "year",
+    "endMs": 1860,
+    "secondMs": 2122.3125,
+    "sha256": "ce73b2689eb8f4d1c210a2e573e08dd762be5e3c56f4c787f945c6e8e424c677"
+  },
+  "pair-2": {
+    "token": "budget",
+    "endMs": 1520,
+    "secondMs": 1826.1875,
+    "sha256": "4ecc2b3b194ff241c564d45d96dd98a0d0d7ae53913d5cb7e2ffc915e0d46f71"
+  },
+  "pair-3": {
+    "token": "%",
+    "endMs": 1860,
+    "secondMs": 2891.5625,
+    "sha256": "1cd7f68d9ce648d478ac633672e78dbc7e085684dcd051ec7bb602747530f2de"
+  }
+}

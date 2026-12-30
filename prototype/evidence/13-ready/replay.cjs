@@ -36,13 +36,16 @@ function voice(index) {
   return { id: row.id, audio, end: size / 16 }
 }
 let win
-async function replay({ id, audio, end, second }) {
+const tracing = process.env.LIVESUB_TRACE === '1'
+async function replay({ id, audio, end, second, layout, resetSample }) {
   pipe.reset()
   win.webContents.send('caption:update', { reset: true })
   await sleep(75)
   const events = [],
+    finals = [],
     requests = [],
     draws = []
+  const finishTrace = tracing ? await require('../14-metrics/trace.cjs').prepare(win.webContents) : null
   const start = performance.now() + 160
   const ms = () => +(performance.now() - start).toFixed(2)
   const translate = llm.translate.bind(llm)
@@ -57,7 +60,11 @@ async function replay({ id, audio, end, second }) {
     worst = 0,
     firstSource
   const onCaption = (e) => {
-    if (e.reset) return
+    if (e.reset) {
+      if (layout) win.webContents.send('caption:update', e)
+      return
+    }
+    if (tracing && e.isFinal) finals.push([e.segment, e.original, e.translated])
     firstSource ??= ms()
     win.webContents.send('caption:update', e)
     if (!e.translated || (!e.isFinal && last === e.translated)) return
@@ -86,14 +93,21 @@ async function replay({ id, audio, end, second }) {
     const lag = ms() - want
     if (lag > 20) framesLate++
     worst = Math.max(worst, lag)
+    if (j === resetSample) pipe.reset()
     pipe.feedAudio(audio.subarray(j, j + 320))
-    if (!second && !process.env.FULL && events.some((x) => x.draw && /[一-鿿].*[一-鿿]/.test(x.shown))) break
+    if (!tracing && !second && !process.env.FULL && events.some((x) => x.draw && /[一-鿿].*[一-鿿]/.test(x.shown))) break
   }
-  if (second || process.env.FULL)
+  if (second || process.env.FULL || tracing)
     for (let k = 0; k < 500 && (pipe.active || pipe.finals.length || pipe.draft); k++) await sleep(10)
+  if (tracing && (pipe.active || pipe.finals.length || pipe.draft)) throw Error('Pipeline did not drain')
   await Promise.all(draws)
   pipe.off('caption', onCaption)
   const row = { id, end, second, firstSource, events, requests, framesLate, worst }
+  if (finishTrace) {
+    row.trace = await finishTrace(start)
+    row.finals = finals
+    if (layout) row.layout = layout
+  }
   fs.appendFileSync(dest, JSON.stringify(row) + '\n')
   console.log(id, events[0]?.draw, events[0]?.original, events[0]?.translated)
 }
@@ -115,12 +129,14 @@ app
       }
     })
     await win.loadFile(path.join(out, 'renderer/overlay/index.html'))
+    const player = tracing ? await require('../14-metrics/player.cjs').player(voice, manifest) : null
     await pipe.init()
     await llm.translate('The show will start soon.')
     fs.writeFileSync(dest, '', { flag: 'wx' })
     const n = Number(process.argv[3] || 24)
     for (let i = 0; i < n; i++) await replay(voice(process.env.EXTRA ? i : 50 + i * 12))
     if (!process.env.SKIP_PAIRS) for (let i = 1; i <= 3; i++) await replay({ id: 'pair-' + i, ...pair(i) })
+    if (player) await replay(player)
     pipe.stop()
     win.destroy()
     app.quit()

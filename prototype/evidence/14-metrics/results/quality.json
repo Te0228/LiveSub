@@ -1,0 +1,50 @@
+{
+  "da95b021f529e351b89db32cd1e07f085c9595fe858775fc827150e22bc20726": {
+    "scorerSha256": "fe1f3f71c83d8982d080a92bf89c41f4044aca3056df57397806947a62f33eaa",
+    "n": 3,
+    "werPct": 4.4776,
+    "errors": {
+      "S": 3,
+      "D": 0,
+      "I": 0,
+      "N": 67
+    },
+    "emptyASR": 0,
+    "emptyMT": 0,
+    "versions": {
+      "sacrebleu": "2.5.1",
+      "jiwer": "4.0.0",
+      "whisper-normalizer": "0.1.12"
+    },
+    "signatures": {
+      "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+      "BLEU-zh": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+    },
+    "chrF++": 24.2832,
+    "BLEU-zh": 33.4306
+  },
+  "54208c4541804dde43f27ad5b40228eeb24f5c052bc392050576dbc458ca8a54": {
+    "scorerSha256": "fe1f3f71c83d8982d080a92bf89c41f4044aca3056df57397806947a62f33eaa",
+    "n": 3,
+    "werPct": 4.4776,
+    "errors": {
+      "S": 3,
+      "D": 0,
+      "I": 0,
+      "N": 67
+    },
+    "emptyASR": 0,
+    "emptyMT": 0,
+    "versions": {
+      "sacrebleu": "2.5.1",
+      "jiwer": "4.0.0",
+      "whisper-normalizer": "0.1.12"
+    },
+    "signatures": {
+      "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+      "BLEU-zh": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+    },
+    "chrF++": 27.3973,
+    "BLEU-zh": 37.7375
+  }
+}
