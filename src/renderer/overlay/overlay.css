@@ -1,85 +1,44 @@
-/* ── Container ── */
 .overlay-container {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 6px 24px;
+  justify-content: center;
   pointer-events: none;
+  padding: 0 10px;
 }
-
-.overlay-container.overlay-interactive {
-  pointer-events: auto;
-}
-
-/* ── Caption base ── */
 .caption-item {
   pointer-events: auto;
-  max-width: 90%;
-  padding: 6px 20px;
-  overflow-wrap: anywhere;
-  min-width: 0;
-  border-radius: 6px;
-  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Hiragino Kaku Gothic Pro", "Microsoft YaHei", sans-serif;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  padding: 9px 18px 10px;
+  max-width: 100%;
+  border-radius: 11px;
+  font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   text-align: center;
-  user-select: text;
-  transition: opacity 0.8s ease-out;
+  color: #fff;
+  background: rgba(12, 14, 18, 0.86);
+  box-shadow:
+    0 2px 8px #0003,
+    inset 0 0 0 1px #ffffff17;
 }
-
-/* ── Translated text (primary) ── */
+.caption-item:active {
+  cursor: grabbing;
+}
 .caption-translated {
-  font-size: 18px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: 0.3px;
-  color: #f0f0f0;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7), 0 0 8px rgba(0, 0, 0, 0.3);
-}
-
-/* ── Original text (secondary, smaller) ── */
-.caption-original {
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.4;
-  color: rgba(200, 200, 200, 0.7);
-  margin-top: 2px;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
-}
-
-/* ── History ── */
-.caption-history {
-  background: rgba(15, 15, 15, 0.65);
-}
-
-/* ── Current (streaming) ── */
-.caption-current {
-  background: rgba(15, 15, 15, 0.82);
-}
-
-.caption-current .caption-translated {
+  font-size: clamp(18px, 4.3vw, 23px);
   font-weight: 600;
-  color: #ffffff;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
-
-/* ── Typing dot ── */
-.typing-indicator {
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-left: 6px;
-  margin-bottom: 2px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
-  animation: pulse 1s ease-in-out infinite;
-  vertical-align: middle;
-}
-
-/* ── Animations ── */
-@keyframes pulse {
-  0%, 100% { opacity: 0.2; }
-  50%      { opacity: 0.8; }
+.caption-original {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #d3d6db;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }

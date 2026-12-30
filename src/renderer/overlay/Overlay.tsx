@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { pages } from './pages'
 import './overlay.css'
 
 interface Caption {
@@ -8,109 +9,132 @@ interface Caption {
   isFinal: boolean
   reset?: boolean
 }
-
-interface Entry extends Caption {
-  updated: number
-}
-
+type Action = 'ready' | 'enter' | 'leave' | 'start' | 'move' | 'end'
 interface OverlayAPI {
   onCaptionUpdate: (cb: (data: Caption) => void) => () => void
-  setIgnoreMouseEvents: (ignore: boolean, options?: { forward: boolean }) => void
+  onEnglish: (cb: (enabled: boolean) => void) => () => void
+  control: (action: Action, x?: number, y?: number) => void
 }
-
-// The overlay uses a dedicated preload, separate from the settings window.
 const api = (window as unknown as { api: OverlayAPI }).api
 
-// Keep the most recent words when the text outgrows the transparent window.
-// Measure actual wrapped lines, including the space taken by the typing dot.
-function CaptionText({
-  text,
-  secondary = false,
-  typing = false,
-  lines = 1
-}: {
-  text: string
-  secondary?: boolean
-  typing?: boolean
-  lines?: number
-}) {
-  const content = useRef<HTMLSpanElement>(null)
-  useLayoutEffect(() => {
-    const node = content.current!
-    const box = node.parentElement!
-    const limit = Math.ceil(parseFloat(getComputedStyle(box).lineHeight) * lines)
-    node.textContent = text
-    if (box.scrollHeight <= limit) return
-    const chars = Array.from(text)
-    let lo = 0
-    let hi = chars.length
-    while (lo < hi) {
-      const mid = (lo + hi) >>> 1
-      node.textContent = '…' + chars.slice(mid).join('')
-      if (box.scrollHeight > limit) lo = mid + 1
-      else hi = mid
-    }
-    node.textContent = '…' + chars.slice(lo).join('')
-  }, [text, lines, typing])
-  return (
-    <div className={secondary ? 'caption-original' : 'caption-translated'} title={text}>
-      <span ref={content} />
-      {typing && <span className="typing-indicator" />}
-    </div>
-  )
-}
-
 export default function Overlay() {
-  const [rows, setRows] = useState<Entry[]>([])
-
+  const [row, setRow] = useState<Caption & { text: string }>()
+  const [english, setEnglish] = useState(false)
+  const drag = useRef<number | undefined>(undefined)
   useEffect(() => {
+    function move(e: PointerEvent) {
+      if (drag.current === e.pointerId)
+        api.control('move', Math.round(window.screenX + e.clientX), Math.round(window.screenY + e.clientY))
+    }
+    function end(e: PointerEvent) {
+      if (drag.current !== e.pointerId) return
+      drag.current = undefined
+      api.control('end')
+      if (document.querySelector('.caption-item:hover')) api.control('enter')
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', end)
+    window.addEventListener('pointercancel', end)
+    window.addEventListener('lostpointercapture', end)
+    const off = api.onEnglish(setEnglish)
+    api.control('ready')
+    let active: Caption | undefined,
+      page = 0,
+      shownAt = 0,
+      lines: string[] = []
+    let timer: number
+    const clear = () => {
+      window.clearTimeout(timer)
+      setRow(undefined)
+      drag.current = undefined
+      api.control('end')
+      api.control('leave')
+    }
+    function show() {
+      if (!active) return
+      window.clearTimeout(timer)
+      const text = lines[page]
+      setRow({ ...active, text })
+      const more = page + 1 < lines.length
+      const dwell = Math.max(900, Math.min(2000, text.length * 125))
+      timer = window.setTimeout(
+        () => {
+          if (more) {
+            page++
+            shownAt = performance.now()
+            show()
+          } else clear()
+        },
+        more ? Math.max(0, shownAt + dwell - performance.now()) : active.isFinal ? 4000 : 6500
+      )
+    }
     const unsubscribe = api.onCaptionUpdate((event) => {
-      const updated = performance.now()
-      setRows((previous) => {
-        if (event.reset) return []
-        if (!event.original || (previous.length === 2 && event.segment < previous[0].segment)) return previous
-        if (previous.some((row) => row.segment === event.segment && row.isFinal)) return previous
-        const rest = previous.filter((row) => row.segment !== event.segment)
-        return [...rest, { ...event, updated }].sort((a, b) => a.segment - b.segment).slice(-2)
-      })
+      if (event.reset) {
+        active = undefined
+        clear()
+        return
+      }
+      if (!event.original || (!event.translated && !event.isFinal)) return
+      const same = event.segment === active?.segment
+      if (
+        active &&
+        (event.segment < active.segment ||
+          (same && (active.isFinal || (event.translated === active.translated && !event.isFinal))))
+      )
+        return
+      const prior = lines[page]
+      lines = pages(event.translated || event.original)
+      if (!lines.length) return
+      if (!same) {
+        page = 0
+        shownAt = performance.now()
+      }
+      // A correction can move a clause boundary. Give newly revealed words time
+      // to be read without restarting the clock on every appended syllable.
+      if (
+        same &&
+        prior &&
+        lines[page] &&
+        lines[page + 1] &&
+        !prior.startsWith(lines[page].replace(/[，。！？,!.?]$/, ''))
+      ) {
+        shownAt = Math.max(shownAt, performance.now() - Math.max(0, lines[page].length * 125 - 600))
+      }
+      page = Math.min(page, lines.length - 1)
+      active = event
+      show()
     })
-    const timer = setInterval(() => {
-      const now = performance.now()
-      setRows((previous) => {
-        const retained = previous.filter((row) => now - row.updated < (row.isFinal ? 4000 : 12000))
-        return retained.length === previous.length ? previous : retained
-      })
-    }, 250)
     return () => {
-      clearInterval(timer)
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', end)
+      window.removeEventListener('pointercancel', end)
+      window.removeEventListener('lostpointercapture', end)
       unsubscribe()
+      off()
+      clear()
     }
   }, [])
-
-  if (!rows.length) return null
+  if (!row) return null
   return (
-    <div
-      className="overlay-container"
-      onMouseEnter={() => api.setIgnoreMouseEvents(false)}
-      onMouseLeave={() => api.setIgnoreMouseEvents(true, { forward: true })}
-    >
-      {rows.map((row, i) => (
-        <div
-          key={row.segment}
-          data-segment={row.segment}
-          data-final={row.isFinal}
-          className={'caption-item ' + (i === rows.length - 1 ? 'caption-current' : 'caption-history')}
-        >
-          <CaptionText
-            text={row.translated || row.original}
-            typing={!row.isFinal}
-            lines={i === rows.length - 1 ? 2 : 1}
-          />
-          {row.translated && row.translated !== row.original && i === rows.length - 1 && (
-            <CaptionText text={row.original} secondary />
-          )}
-        </div>
-      ))}
+    <div className="overlay-container">
+      <div
+        className="caption-item caption-current"
+        data-segment={row.segment}
+        data-final={row.isFinal}
+        onMouseEnter={() => api.control('enter')}
+        onMouseLeave={() => api.control('leave')}
+        onPointerDown={(e) => {
+          if (e.button !== 0 || drag.current !== undefined) return
+          e.currentTarget.setPointerCapture(e.pointerId)
+          drag.current = e.pointerId
+          api.control('start', Math.round(window.screenX + e.clientX), Math.round(window.screenY + e.clientY))
+        }}
+      >
+        <div className="caption-translated">{row.text}</div>
+        {english && row.translated && row.original !== row.translated && (
+          <div className="caption-original">{row.original}</div>
+        )}
+      </div>
     </div>
   )
 }

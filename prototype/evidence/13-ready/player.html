@@ -1,0 +1,78 @@
+<style>
+  #recording {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 18% 138%, #147979 0%, transparent 52%),
+      radial-gradient(ellipse at 98% -35%, #565a9d 0%, transparent 62%),
+      linear-gradient(155deg, #091925, #102139 54%, #0f2531);
+    font:
+      14px -apple-system,
+      'PingFang SC',
+      sans-serif;
+    color: white;
+  }
+  #recording header,
+  #recording footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  #recording header {
+    margin: 27px 34px;
+  }
+  #recording b {
+    font-size: 20px;
+    letter-spacing: -0.6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  #recording small {
+    font-size: 12px;
+    letter-spacing: 0.3px;
+    color: #e4ebff;
+  }
+  #recording small::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #7ef8cf;
+    margin-right: 7px;
+  }
+  #recording footer {
+    position: absolute;
+    inset: auto 34px 23px;
+    color: #dce7f0;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.25px;
+  }
+  #recording canvas {
+    position: absolute;
+    bottom: 51px;
+    left: 34px;
+    width: 652px;
+    height: 52px;
+  }
+  #recording svg {
+    display: block;
+  }
+</style>
+<div id="recording">
+  <header>
+    <b
+      ><svg width="27" height="27" viewBox="0 0 28 28">
+        <g stroke="#75f1ce" stroke-linecap="round" stroke-width="3.5">
+          <path d="M3 12v4M9 5v18M15 9v11M21 3v18M27 12v4" />
+        </g></svg
+      >LiveSub</b
+    ><small>本机推理　/　Qwen3.5 0.8B</small>
+  </header>
+  <canvas width="1304" height="104"></canvas>
+  <footer><span>FLEURS　/　英语原声</span><time></time></footer>
+</div>

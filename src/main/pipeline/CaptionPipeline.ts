@@ -1,3 +1,4 @@
+import { leadingPhrase } from './Phrases'
 import { EventEmitter } from 'events'
 import { SherpaStreamingRecognizer } from '../asr/SherpaStreamingRecognizer'
 import { StreamingAudio } from '../asr/StreamingAudio'
@@ -35,7 +36,7 @@ export interface PipelineConfig {
 
 const unfinished = /^(a|the|with|of|in|at|from|and|or|by|for|to|if|as|on|new|an|this|that|every)$/i
 const auxiliary =
-  /^(not|no|do|does|did|can|could|may|might|has|had|have|is|are|was|were|be|will|would|should|must|getting|but)$/i
+  /^(not|no|do|does|did|can|could|may|might|has|had|have|is|are|was|were|be|will|would|should|must|getting|going|also|they|without|never|but)$/i
 
 const numberWords = (
   'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen ' +
@@ -53,7 +54,7 @@ export function draftPrefix(source: string): string {
   const tail = words[words.length - 1].toLowerCase()
   if (tail.length < 4 || /[0-9]/.test(tail) || numberWords.some((w) => w.startsWith(tail))) return ''
   const end = words[words.length - 1]
-  if (auxiliary.test(end)) return ''
+  if (auxiliary.test(end) || /n['’]t$/i.test(end)) return ''
   if (words.length === 3 && !/ed$/i.test(end)) return ''
   return words.join(' ')
 }
@@ -72,10 +73,15 @@ export class CaptionPipeline extends EventEmitter {
   private finals: Work[] = []
   private active?: { work: Work; controller: AbortController }
   private readonly pauseMs: number
-  private readonly prefix = new Float32Array(16000 * 2)
+  private readonly prefix = new Float32Array(16000 * 3)
   private used = 0
+  private voiced = 0
+  private lead = new Float32Array(2560)
+  private pendingPhrase = ''
+  private sourceWords = 0
   private probe?: Generator<void, string>
   private previous = ''
+  private earlier = ''
   private attempts = 0
   private nextTry = 0
 
@@ -93,12 +99,27 @@ export class CaptionPipeline extends EventEmitter {
 
   feedAudio(frame: Float32Array): void {
     const { pcm, quietMs } = this.audio.process(frame)
-    if (this.used < this.prefix.length) {
+    // A long quiet or noisy lead-in can outlast the first probe window.
+    if (!this.current && this.used === this.prefix.length) this.resetPreview()
+    if (!this.used) {
+      // Keep 160 ms of left context. Silence before the speaker starts must not
+      // consume the only window in which speculative decoding is allowed.
+      let energy = 0
+      for (const v of frame) energy += v * v
+      this.voiced = energy / 320 > 4e-8 ? this.voiced + 1 : 0
+      if (this.voiced >= 3) {
+        this.prefix.set(this.lead)
+        this.used = this.lead.length
+      }
+      this.lead.copyWithin(0, 320)
+      this.lead.set(pcm, this.lead.length - 320)
+    }
+    if (this.used && this.used < this.prefix.length) {
       this.prefix.set(pcm, this.used)
       this.used += pcm.length
     }
     this.recognizer.feedAudio(pcm)
-    if (quietMs >= this.pauseMs && this.current && this.current.source.split(' ').length >= 3) {
+    if (quietMs >= this.pauseMs && this.sourceWords >= 3) {
       this.recognizer.flush()
     } else {
       this.tryPreview()
@@ -107,41 +128,47 @@ export class CaptionPipeline extends EventEmitter {
 
   private resetPreview(): void {
     this.probe = undefined
-    this.used = this.nextTry = this.attempts = 0
-    this.previous = ''
+    this.used = this.nextTry = this.attempts = this.voiced = this.sourceWords = 0
+    this.lead.fill(0)
+    this.pendingPhrase = ''
+    this.previous = this.earlier = ''
   }
 
   // Speculate only at the beginning of speech and never hold up a final.
   // Two distinct cuts must agree on a phrase compatible with live ASR.
   private tryPreview(): void {
     const seg = this.current
-    if (
-      !seg ||
-      seg.translated ||
-      seg.probe ||
-      this.active ||
-      this.finals.length ||
-      this.used >= this.prefix.length ||
-      !seg.source.includes(' ')
-    )
-      return
-    if (!this.probe) {
-      if (this.used < 16 * 1040 || this.used < this.nextTry || this.attempts >= 3) return
+    if (this.active || this.finals.length || this.used < 16 * 440 || this.used >= this.prefix.length) return
+    if (!this.probe && this.attempts < 15 && this.used >= this.nextTry) {
       this.attempts++
-      this.nextTry = this.used + 16 * 320
+      this.nextTry = this.used + 16 * 100
       this.probe = this.recognizer.preview(this.prefix.subarray(0, this.used))
     }
-    const step = this.probe.next()
-    if (!step.done) return
-    this.probe = undefined
-    const phrase = draftPrefix(step.value)
-    if (phrase && phrase === this.previous && phrase.startsWith(seg.source)) {
-      seg.probe = phrase
-      this.draft = { segment: seg, text: phrase, final: false }
-      this.pump()
+    const step = this.probe?.next()
+    if (step?.done) {
+      this.probe = undefined
+      const words = step.value.split(' ')
+      const prior = this.previous.split(' ')
+      let i = 0
+      while (i < words.length && words[i] === prior[i]) i++
+      const value = leadingPhrase(words.slice(0, i).join(' '), words[i])
+      // A growing token needs one more confirmation unless the next word is audible.
+      const boundary =
+        i < words.length ||
+        (this.earlier + ' ').startsWith(value + ' ') ||
+        (value.length >= 8 && /(?:ed|ing|s|ly)$/i.test(value))
+      this.pendingPhrase = value && boundary && !/^(?:not|no|never)$/i.test(words[i] ?? '') ? value : ''
+      this.earlier = this.previous
+      this.previous = step.value
     }
-    this.previous = phrase
-    if (phrase) this.nextTry = this.used + 320
+    if (!seg || !this.pendingPhrase) return
+    const phrase = this.pendingPhrase
+    this.pendingPhrase = ''
+    if (phrase.length <= seg.requested.length || phrase === seg.probe) return
+    if (!phrase.startsWith(seg.source) && !(seg.source + ' ').startsWith(phrase + ' ')) return
+    seg.probe = phrase
+    this.draft = { segment: seg, text: phrase, final: false }
+    this.pump()
   }
 
   reset(): void {
@@ -168,14 +195,13 @@ export class CaptionPipeline extends EventEmitter {
   }
 
   private publish(segment: Segment, isFinal: boolean): void {
-    const original =
-      !isFinal && segment.translated && segment.requested.startsWith(segment.source)
-        ? segment.requested
-        : segment.source
+    const original = !isFinal && segment.translated ? segment.requested : segment.source
     this.emit('caption', { segment: segment.id, original, translated: segment.translated, isFinal })
   }
 
   private accept(source: string, final: boolean): void {
+    this.sourceWords = source.trim().split(/\s+/).length
+    if (final) this.resetPreview()
     const seg = (this.current ??= {
       id: ++this.sequence,
       source,
@@ -195,7 +221,6 @@ export class CaptionPipeline extends EventEmitter {
     seg.source = source
     this.publish(seg, false)
     if (final) {
-      this.resetPreview()
       seg.done = true
       this.current = undefined
       this.draft = undefined
@@ -223,10 +248,15 @@ export class CaptionPipeline extends EventEmitter {
       // A live token can still grow ("foot" → "football"). Only the
       // independent, agreeing probes may use a word without a right boundary.
       const boundary = source.lastIndexOf(' ')
-      const text = boundary < 0 ? '' : draftPrefix(source.slice(0, boundary))
+      const confirmed = boundary < 0 ? '' : source.slice(0, boundary)
+      const text = draftPrefix(confirmed) || leadingPhrase(confirmed, source.slice(boundary + 1))
+      if (text && /^(not|no|never|without)$/i.test(source.slice(boundary + 1))) {
+        this.draft = undefined
+        return
+      }
       if (
         !text ||
-        text === seg.requested ||
+        (seg.requested.startsWith(text) && !!seg.translated) ||
         (this.active?.work.segment === seg && this.active.work.text === text)
       ) {
         this.draft = undefined
@@ -256,7 +286,15 @@ export class CaptionPipeline extends EventEmitter {
       .translate(work.text, undefined, controller.signal)
       .then((text) => {
         if (!eligible()) return
-        if (!work.final && /(?:\.{3}|…|[被将把与和])。?$/.test(text)) return
+        // Short fragments occasionally trigger a request for more context.
+        // Never show a model's commentary as if it came from the speaker.
+        if (
+          !work.final &&
+          (!/[一-鿿]/.test(text) ||
+            /^(?:很抱歉|抱歉|无法提供该信息|请提供(?:更多|完整)|请补充)/.test(text) ||
+            /(?:\.{3}|…|[被将把与和])。?$/.test(text))
+        )
+          return
         seg.requested = work.text
         seg.translated = text
         this.publish(seg, work.final)

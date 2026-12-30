@@ -1,0 +1,91 @@
+{
+  "n": 50,
+  "scores": {
+    "0.8B previous": {
+      "empty": 0,
+      "chrF++": 16.7511,
+      "spBLEU": 20.4545,
+      "length_ratio": 0.9146,
+      "BLEU-zh": 25.5725
+    },
+    "0.8B current": {
+      "empty": 0,
+      "chrF++": 14.267,
+      "spBLEU": 17.0354,
+      "length_ratio": 0.9711,
+      "BLEU-zh": 21.6802
+    },
+    "2B previous": {
+      "empty": 0,
+      "chrF++": 17.3094,
+      "spBLEU": 21.0777,
+      "length_ratio": 0.9477,
+      "BLEU-zh": 26.7182
+    },
+    "2B current": {
+      "empty": 0,
+      "chrF++": 14.8514,
+      "spBLEU": 16.3476,
+      "length_ratio": 0.9976,
+      "BLEU-zh": 21.3691
+    }
+  },
+  "paired_95": {
+    "0.8B current minus 0.8B previous": {
+      "chrF++": {
+        "diff": -2.4841,
+        "CI": [
+          -3.7753,
+          -0.7384
+        ]
+      },
+      "spBLEU": {
+        "diff": -3.4191,
+        "CI": [
+          -5.5568,
+          -1.4057
+        ]
+      },
+      "BLEU-zh": {
+        "diff": -3.8923,
+        "CI": [
+          -6.0308,
+          -1.9135
+        ]
+      }
+    },
+    "2B current minus 2B previous": {
+      "chrF++": {
+        "diff": -2.458,
+        "CI": [
+          -5.0627,
+          -0.4255
+        ]
+      },
+      "spBLEU": {
+        "diff": -4.7301,
+        "CI": [
+          -7.6893,
+          -2.6654
+        ]
+      },
+      "BLEU-zh": {
+        "diff": -5.3491,
+        "CI": [
+          -8.6952,
+          -2.605
+        ]
+      }
+    }
+  },
+  "signatures": {
+    "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+    "spBLEU": "nrefs:1|case:mixed|eff:no|tok:flores200|smooth:exp|version:2.5.1",
+    "BLEU-zh": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+  },
+  "segments": 163,
+  "missing_segments": {
+    "0.8B": 0,
+    "2B": 0
+  }
+}

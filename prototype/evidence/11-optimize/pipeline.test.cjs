@@ -139,9 +139,10 @@ test('two compatible cuts can start a draft, a revision cancels it', async () =>
     return hypotheses.shift()
   }
   partial('We did not')
-  for (let i = 0; i < 52; i++) p.feedAudio(new Float32Array(320).fill(0.1))
+  for (let i = 0; i < 16; i++) p.feedAudio(new Float32Array(320).fill(0.1))
+  assert.equal(hypotheses.length, 1)
   assert.equal(calls.length, 0)
-  p.feedAudio(new Float32Array(320).fill(0.1))
+  for (let i = 0; i < 5; i++) p.feedAudio(new Float32Array(320).fill(0.1))
   assert.equal(calls[0].s, 'We did not approve')
   partial('We did not agree')
   calls[0].resolve('错误草稿')
@@ -152,7 +153,7 @@ test('two compatible cuts can start a draft, a revision cancels it', async () =>
 
 test('disagreeing prefix probes never produce a draft', () => {
   const { p, partial, calls } = fake()
-  const hypotheses = ['We did not approve', 'We did not agree', 'We did not allow']
+  const hypotheses = Array.from({ length: 15 }, (_, i) => (i % 2 ? 'We did not approve' : 'We did not agree'))
   p.recognizer.preview = function* () {
     return hypotheses.shift()
   }
@@ -163,12 +164,76 @@ test('disagreeing prefix probes never produce a draft', () => {
   p.stop()
 })
 
-test('a partial word is held until ASR supplies its right boundary', () => {
+test('a partial word is held until ASR supplies its right boundary', async () => {
   const { p, partial, calls } = fake()
   partial('Popular sports include foot')
   partial('Popular sports include football')
-  assert.equal(calls.length, 0)
+  assert.deepEqual(
+    calls.map((c) => c.s),
+    ['Popular sports']
+  )
+  calls[0].resolve('热门运动')
+  await tick()
   partial('Popular sports include football bask')
-  assert.equal(calls[0].s, 'Popular sports include football')
+  assert.equal(calls[1].s, 'Popular sports include football')
   p.stop()
+})
+
+test('short captions can grow and be revised, without splitting the final translation', async () => {
+  const { partial, final, calls, events } = fake()
+  partial('Our sales i')
+  assert.equal(calls[0].s, 'Our sales')
+  calls[0].resolve('我们的销售额')
+  await tick()
+  partial('Our sales increased by')
+  assert.equal(calls[1].s, 'Our sales increased')
+  calls[1].resolve('销售额增长了')
+  await tick()
+  partial('Our sales increased by fifteen per')
+  assert.equal(calls.length, 2)
+  const complete = 'Our sales increased by fifteen percent last year and we expect slower growth this year'
+  final(complete)
+  assert.equal(calls[2].s, complete)
+  calls[2].resolve('去年销售额增长了15%，今年预计增长放缓。')
+  await tick()
+  assert.equal(new Set(events.map((e) => e.segment)).size, 1)
+  assert.equal(events.at(-1).original, complete)
+  assert.ok(events.at(-1).isFinal)
+})
+
+test('hold open negations, future tense and numbers until the next content word', () => {
+  const { leadingPhrase } = load('pipeline/Phrases')
+  for (const s of [
+    'We did not',
+    'We never',
+    'I cannot',
+    'This is not going',
+    'They are going',
+    'It may also',
+    'Sales rose by fifteen',
+    'The next',
+    'The most readily',
+    'A price of 20',
+    'The first fif'
+  ]) {
+    assert.equal(leadingPhrase(s), '', s)
+    assert.equal(draftPrefix(s), '', s)
+  }
+  assert.equal(leadingPhrase('Field', 'trips'), '')
+  assert.equal(leadingPhrase('Field trips', 'are'), 'Field trips')
+})
+
+test('a model clarification cannot masquerade as speech, and the final still arrives', async () => {
+  const { partial, final, calls, events } = fake()
+  partial('The village i')
+  calls[0].resolve('无法提供该信息。')
+  await tick()
+  assert.equal(
+    events.some((e) => e.translated),
+    false
+  )
+  final('The village is near a lake')
+  calls[1].resolve('村庄靠近湖泊。')
+  await tick()
+  assert.equal(events.at(-1).translated, '村庄靠近湖泊。')
 })

@@ -1,0 +1,885 @@
+{
+  "0.8B": {
+    "previous": [
+      {
+        "id": "pair-1",
+        "first": 1575.87,
+        "predicate": 1575.87,
+        "second_start": 2122.3125,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 398.94,
+        "frames_late": 2,
+        "cues": [
+          {
+            "ms": 1575.87,
+            "text": "海洋正在变暖。",
+            "final": false
+          },
+          {
+            "ms": 2342.41,
+            "text": "每年海洋温度都在上升。",
+            "final": true
+          },
+          {
+            "ms": 3509.19,
+            "text": "许多鲸鱼正在移动。",
+            "final": false
+          },
+          {
+            "ms": 4041.88,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 1197.09,
+        "predicate": 1197.09,
+        "second_start": 1826.1875,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 379.43,
+        "frames_late": 2,
+        "cues": [
+          {
+            "ms": 1197.09,
+            "text": "我们没有批准。",
+            "final": false
+          },
+          {
+            "ms": 2013.72,
+            "text": "我们没有批准新的预算。",
+            "final": true
+          },
+          {
+            "ms": 3830.37,
+            "text": "下一次的会议定于星期五举行。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 1216.83,
+        "predicate": 1216.83,
+        "second_start": 2891.5625,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 364.51,
+        "frames_late": 2,
+        "cues": [
+          {
+            "ms": 1216.83,
+            "text": "我们的销售增长了。",
+            "final": false
+          },
+          {
+            "ms": 3084.01,
+            "text": "去年我们的销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 4233.47,
+            "text": "今年我们预计",
+            "final": false
+          },
+          {
+            "ms": 5083.45,
+            "text": "今年预计增长将放缓。",
+            "final": true
+          }
+        ]
+      }
+    ],
+    "current": [
+      {
+        "id": "pair-1",
+        "first": 691.07,
+        "predicate": 1672.32,
+        "second_start": 2122.3125,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 262.77,
+        "frames_late": 1,
+        "cues": [
+          {
+            "ms": 691.07,
+            "text": "海洋",
+            "final": false
+          },
+          {
+            "ms": 1672.32,
+            "text": "海洋正在变暖。",
+            "final": false
+          },
+          {
+            "ms": 2255.66,
+            "text": "每年海洋温度都在上升。",
+            "final": true
+          },
+          {
+            "ms": 2911.54,
+            "text": "许多鲸鱼",
+            "final": false
+          },
+          {
+            "ms": 3232.88,
+            "text": "许多鲸鱼正在移动。",
+            "final": false
+          },
+          {
+            "ms": 3905.71,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 1134.68,
+        "predicate": 1134.68,
+        "second_start": 1826.1875,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 329.47,
+        "frames_late": 2,
+        "cues": [
+          {
+            "ms": 1134.68,
+            "text": "我们没有批准。",
+            "final": false
+          },
+          {
+            "ms": 1997.05,
+            "text": "我们没有批准新的预算。",
+            "final": true
+          },
+          {
+            "ms": 2898.09,
+            "text": "下一次会议",
+            "final": false
+          },
+          {
+            "ms": 3780.41,
+            "text": "下一次的会议定于星期五举行。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 723.07,
+        "predicate": 1139.67,
+        "second_start": 2891.5625,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 370.77,
+        "frames_late": 4,
+        "cues": [
+          {
+            "ms": 723.07,
+            "text": "我们的销售情况",
+            "final": false
+          },
+          {
+            "ms": 1139.67,
+            "text": "我们的销售增长了。",
+            "final": false
+          },
+          {
+            "ms": 2497.75,
+            "text": "我们的销售额增长了百分之十五。",
+            "final": false
+          },
+          {
+            "ms": 3089.67,
+            "text": "去年我们的销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 3595.69,
+            "text": "今年",
+            "final": false
+          },
+          {
+            "ms": 4153.8,
+            "text": "今年我们预计",
+            "final": false
+          },
+          {
+            "ms": 4714.98,
+            "text": "今年预计增速放缓。",
+            "final": false
+          },
+          {
+            "ms": 5089.71,
+            "text": "今年预计增长将放缓。",
+            "final": true
+          }
+        ]
+      }
+    ],
+    "contended": [
+      {
+        "id": "pair-1",
+        "first": 2493.64,
+        "predicate": 2915.35,
+        "second_start": 2122.3125,
+        "before_next": false,
+        "both_finals_pass": true,
+        "tail": 888.0,
+        "frames_late": 139,
+        "cues": [
+          {
+            "ms": 2493.64,
+            "text": "海洋",
+            "final": false
+          },
+          {
+            "ms": 2915.35,
+            "text": "每年海洋温度都在上升。",
+            "final": true
+          },
+          {
+            "ms": 3372.51,
+            "text": "许多鲸鱼",
+            "final": false
+          },
+          {
+            "ms": 4352.78,
+            "text": "许多鲸鱼正在移动。",
+            "final": false
+          },
+          {
+            "ms": 4530.94,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 2111.99,
+        "predicate": 2111.99,
+        "second_start": 1826.1875,
+        "before_next": false,
+        "both_finals_pass": false,
+        "tail": null,
+        "frames_late": 128,
+        "cues": [
+          {
+            "ms": 2111.99,
+            "text": "我们没有批准。",
+            "final": false
+          },
+          {
+            "ms": 2376.86,
+            "text": "我们没有批准新的预算。",
+            "final": true
+          },
+          {
+            "ms": 4090.6,
+            "text": "下一次会议",
+            "final": false
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 779.47,
+        "predicate": 3397.27,
+        "second_start": 2891.5625,
+        "before_next": false,
+        "both_finals_pass": true,
+        "tail": 677.14,
+        "frames_late": 189,
+        "cues": [
+          {
+            "ms": 779.47,
+            "text": "我们的销售情况",
+            "final": false
+          },
+          {
+            "ms": 3397.27,
+            "text": "我们的销售增长了。",
+            "final": false
+          },
+          {
+            "ms": 4282.95,
+            "text": "去年我们的销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 5190.7,
+            "text": "今年我们预计",
+            "final": false
+          },
+          {
+            "ms": 5396.08,
+            "text": "今年预计增长将放缓。",
+            "final": true
+          }
+        ]
+      }
+    ]
+  },
+  "2B": {
+    "previous": [
+      {
+        "id": "pair-1",
+        "first": 1644.41,
+        "predicate": 1644.41,
+        "second_start": 2122.3125,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 501.44,
+        "frames_late": 2,
+        "cues": [
+          {
+            "ms": 1644.41,
+            "text": "海洋正在变暖",
+            "final": false
+          },
+          {
+            "ms": 2461.09,
+            "text": "每年海水都在变暖。",
+            "final": true
+          },
+          {
+            "ms": 3627.73,
+            "text": "许多鲸鱼正在移动。",
+            "final": false
+          },
+          {
+            "ms": 4144.38,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 1265.77,
+        "predicate": 1265.77,
+        "second_start": 1826.1875,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 498.1,
+        "frames_late": 2,
+        "cues": [
+          {
+            "ms": 1265.77,
+            "text": "我们未批准",
+            "final": false
+          },
+          {
+            "ms": 2149.06,
+            "text": "我们未批准新预算。",
+            "final": true
+          },
+          {
+            "ms": 3949.04,
+            "text": "下一次的会议将在周五举行。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 1306.51,
+        "predicate": 1306.51,
+        "second_start": 2891.5625,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 470.82,
+        "frames_late": 2,
+        "cues": [
+          {
+            "ms": 1306.51,
+            "text": "我们的销售额增加了。",
+            "final": false
+          },
+          {
+            "ms": 3223.08,
+            "text": "去年销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 4306.48,
+            "text": "今年我们预计",
+            "final": false
+          },
+          {
+            "ms": 5189.76,
+            "text": "今年我们预计增长放缓。",
+            "final": true
+          }
+        ]
+      }
+    ],
+    "current": [
+      {
+        "id": "pair-1",
+        "first": 2108.97,
+        "predicate": 3064.31,
+        "second_start": 2122.3125,
+        "before_next": false,
+        "both_finals_pass": true,
+        "tail": 736.19,
+        "frames_late": 134,
+        "cues": [
+          {
+            "ms": 2108.97,
+            "text": "海洋",
+            "final": false
+          },
+          {
+            "ms": 3064.31,
+            "text": "每年海水都在变暖。",
+            "final": true
+          },
+          {
+            "ms": 3654.46,
+            "text": "许多鲸鱼",
+            "final": false
+          },
+          {
+            "ms": 4379.13,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 2120.04,
+        "predicate": 2120.04,
+        "second_start": 1826.1875,
+        "before_next": false,
+        "both_finals_pass": true,
+        "tail": 1204.81,
+        "frames_late": 142,
+        "cues": [
+          {
+            "ms": 2120.04,
+            "text": "我们未批准",
+            "final": false
+          },
+          {
+            "ms": 2934.1,
+            "text": "我们未批准新预算。",
+            "final": true
+          },
+          {
+            "ms": 4335.1,
+            "text": "下一次会议",
+            "final": false
+          },
+          {
+            "ms": 4655.75,
+            "text": "下一次的会议将在周五举行。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 792.17,
+        "predicate": 1275.55,
+        "second_start": 2891.5625,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 790.2,
+        "frames_late": 160,
+        "cues": [
+          {
+            "ms": 792.17,
+            "text": "我们的销售",
+            "final": false
+          },
+          {
+            "ms": 1275.55,
+            "text": "我们的销售额增加了。",
+            "final": false
+          },
+          {
+            "ms": 3637.06,
+            "text": "去年销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 4557.01,
+            "text": "今年",
+            "final": false
+          },
+          {
+            "ms": 5234.31,
+            "text": "今年我们预计",
+            "final": false
+          },
+          {
+            "ms": 5509.14,
+            "text": "今年我们预计增长放缓。",
+            "final": true
+          }
+        ]
+      }
+    ],
+    "repeat": [
+      {
+        "id": "pair-1",
+        "first": 2361.93,
+        "predicate": 2639.65,
+        "second_start": 2122.3125,
+        "before_next": false,
+        "both_finals_pass": true,
+        "tail": 696.73,
+        "frames_late": 130,
+        "cues": [
+          {
+            "ms": 2361.93,
+            "text": "海洋",
+            "final": false
+          },
+          {
+            "ms": 2639.65,
+            "text": "每年海水都在变暖。",
+            "final": true
+          },
+          {
+            "ms": 3122.99,
+            "text": "许多鲸鱼",
+            "final": false
+          },
+          {
+            "ms": 4339.67,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 2252.7,
+        "predicate": 2252.7,
+        "second_start": 1826.1875,
+        "before_next": false,
+        "both_finals_pass": false,
+        "tail": null,
+        "frames_late": 138,
+        "cues": [
+          {
+            "ms": 2252.7,
+            "text": "我们未批准",
+            "final": false
+          },
+          {
+            "ms": 2573.99,
+            "text": "我们未批准新预算。",
+            "final": true
+          },
+          {
+            "ms": 4167.09,
+            "text": "下一次会议",
+            "final": false
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 1047.25,
+        "predicate": 1217.46,
+        "second_start": 2891.5625,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 498.81,
+        "frames_late": 156,
+        "cues": [
+          {
+            "ms": 1047.25,
+            "text": "我们的销售",
+            "final": false
+          },
+          {
+            "ms": 1217.46,
+            "text": "我们的销售额增加了。",
+            "final": false
+          },
+          {
+            "ms": 3843.51,
+            "text": "去年销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 4646.61,
+            "text": "今年",
+            "final": false
+          },
+          {
+            "ms": 5217.75,
+            "text": "今年我们预计增长放缓。",
+            "final": true
+          }
+        ]
+      }
+    ],
+    "confirm": [
+      {
+        "id": "pair-1",
+        "first": 697.5,
+        "predicate": 1614.11,
+        "second_start": 2122.3125,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 437.77,
+        "frames_late": 0,
+        "cues": [
+          {
+            "ms": 697.5,
+            "text": "海洋",
+            "final": false
+          },
+          {
+            "ms": 1614.11,
+            "text": "海洋正在变暖",
+            "final": false
+          },
+          {
+            "ms": 2247.09,
+            "text": "每年海水都在变暖。",
+            "final": true
+          },
+          {
+            "ms": 2949.34,
+            "text": "许多鲸鱼",
+            "final": false
+          },
+          {
+            "ms": 3553.56,
+            "text": "许多鲸鱼正在移动。",
+            "final": false
+          },
+          {
+            "ms": 4080.71,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 1152.48,
+        "predicate": 1152.48,
+        "second_start": 1826.1875,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 347.16,
+        "frames_late": 0,
+        "cues": [
+          {
+            "ms": 1152.48,
+            "text": "我们未批准",
+            "final": false
+          },
+          {
+            "ms": 2064.7,
+            "text": "我们未批准新预算。",
+            "final": true
+          },
+          {
+            "ms": 2850.35,
+            "text": "下一次会议",
+            "final": false
+          },
+          {
+            "ms": 3798.1,
+            "text": "下一次的会议将在周五举行。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 729.2,
+        "predicate": 1157.57,
+        "second_start": 2891.5625,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 405.23,
+        "frames_late": 0,
+        "cues": [
+          {
+            "ms": 729.2,
+            "text": "我们的销售",
+            "final": false
+          },
+          {
+            "ms": 1157.57,
+            "text": "我们的销售额增加了。",
+            "final": false
+          },
+          {
+            "ms": 2457.64,
+            "text": "销售额增长了百分之十五。",
+            "final": false
+          },
+          {
+            "ms": 3157.66,
+            "text": "去年销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 3574.21,
+            "text": "今年",
+            "final": false
+          },
+          {
+            "ms": 4135.38,
+            "text": "今年我们预计",
+            "final": false
+          },
+          {
+            "ms": 4710.19,
+            "text": "今年我们预计增长放缓。",
+            "final": false
+          },
+          {
+            "ms": 5124.17,
+            "text": "今年我们预计增长放缓。",
+            "final": true
+          }
+        ]
+      }
+    ],
+    "lower_load_pairs": [
+      {
+        "id": "pair-1",
+        "first": 700.39,
+        "predicate": 1732.6,
+        "second_start": 2122.3125,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 540.72,
+        "frames_late": 0,
+        "cues": [
+          {
+            "ms": 700.39,
+            "text": "海洋",
+            "final": false
+          },
+          {
+            "ms": 1732.6,
+            "text": "海洋正在变暖",
+            "final": false
+          },
+          {
+            "ms": 2332.85,
+            "text": "每年海水都在变暖。",
+            "final": true
+          },
+          {
+            "ms": 2950.18,
+            "text": "许多鲸鱼",
+            "final": false
+          },
+          {
+            "ms": 3574.41,
+            "text": "许多鲸鱼正在移动。",
+            "final": false
+          },
+          {
+            "ms": 4183.66,
+            "text": "许多鲸鱼正在向北移动。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-2",
+        "first": 1215.79,
+        "predicate": 1215.79,
+        "second_start": 1826.1875,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 372.5,
+        "frames_late": 0,
+        "cues": [
+          {
+            "ms": 1215.79,
+            "text": "我们未批准",
+            "final": false
+          },
+          {
+            "ms": 2074.34,
+            "text": "我们未批准新预算。",
+            "final": true
+          },
+          {
+            "ms": 2856.82,
+            "text": "下一次会议",
+            "final": false
+          },
+          {
+            "ms": 3823.44,
+            "text": "下一次的会议将在周五举行。",
+            "final": true
+          }
+        ]
+      },
+      {
+        "id": "pair-3",
+        "first": 717.68,
+        "predicate": 1151.69,
+        "second_start": 2891.5625,
+        "before_next": true,
+        "both_finals_pass": true,
+        "tail": 398.54,
+        "frames_late": 1,
+        "cues": [
+          {
+            "ms": 717.68,
+            "text": "我们的销售",
+            "final": false
+          },
+          {
+            "ms": 1151.69,
+            "text": "我们的销售额增加了。",
+            "final": false
+          },
+          {
+            "ms": 2471.84,
+            "text": "销售额增长了百分之十五。",
+            "final": false
+          },
+          {
+            "ms": 3150.9,
+            "text": "去年销售额增长了百分之十五。",
+            "final": true
+          },
+          {
+            "ms": 3570.34,
+            "text": "今年",
+            "final": false
+          },
+          {
+            "ms": 4116.84,
+            "text": "今年我们预计",
+            "final": false
+          },
+          {
+            "ms": 4652.45,
+            "text": "今年我们预计增长放缓。",
+            "final": false
+          },
+          {
+            "ms": 5117.48,
+            "text": "今年我们预计增长放缓。",
+            "final": true
+          }
+        ]
+      }
+    ]
+  }
+}
