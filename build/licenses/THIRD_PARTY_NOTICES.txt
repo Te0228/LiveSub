@@ -1,0 +1,29 @@
+LiveSub for Apple Silicon
+
+This package includes one locally executed Qwen3.5 quantization. The model
+profile is recorded in the adjacent profile.txt file. The bytes of the chosen
+GGUF are unchanged and the packaged filename is translator.gguf.
+  Qwen3.5-0.8B, Qwen team, Apache License 2.0
+  https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/tree/807dfd9a6fadbf703207aac3bfb0b2b3040d077c
+  Qwen3.5-2B, Qwen team, Apache License 2.0
+  https://huggingface.co/mradermacher/Qwen3.5-2B-GGUF/tree/064259e76b8b1f0ab1b0f5d948f58cf911507933
+
+sherpa-onnx and its Node.js bindings, Next-gen Kaldi team, Apache License 2.0
+https://github.com/k2-fsa/sherpa-onnx/tree/v1.12.38
+English streaming Zipformer (2023-06-21), Apache License 2.0
+https://huggingface.co/csukuangfj/sherpa-onnx-streaming-zipformer-en-2023-06-21/tree/9a65b6ea94c311ca770c2bf895b30f456a22d703
+The INT8 encoder and joiner have been renamed without changing their contents.
+The original model is credited to Marco Yang and the icefall project.
+See Apache-2.0.txt for these components.
+
+llama.cpp, ggml authors, MIT. See llama.cpp.txt.
+https://github.com/ggml-org/llama.cpp/tree/f74e2fa6a31cc33ab4ee4ae516641cfe62df3924
+
+ONNX Runtime 1.24.4, Microsoft, MIT. See onnxruntime.txt and onnxruntime-notices.txt.
+Electron, Chromium and React notices are included in this directory.
+
+English example, FLEURS by Alexis Conneau et al., Google. ID 1746, en_us test,
+14855926442890309286.wav, unchanged, distributed as example.wav.
+https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
