@@ -4,6 +4,7 @@ import socket
 import subprocess
 import sys
 import time
+from pathlib import Path
 
 sys.path.insert(0, "../11-optimize")
 import local_config as cfg
@@ -17,7 +18,11 @@ def measure(name, tag, reps):
         s.bind(("127.0.0.1", 0))
         port = s.getsockname()[1]
     url = "http://127.0.0.1:" + str(port)
-    with open("logs/" + tag + "-" + name + ".server.log", "w") as log:
+    target = Path("../14-metrics/runs") if os.getenv("LIVESUB_TRACE") == "1" else Path(".")
+    for subdir in ("logs", "results"):
+        (target / subdir).mkdir(parents=True, exist_ok=True)
+    mode = "x" if os.getenv("LIVESUB_TRACE") == "1" else "w"
+    with open(target / "logs" / (tag + "-" + name + ".server.log"), mode) as log:
         proc = subprocess.Popen(
             [
                 str(cfg.exe),
@@ -62,7 +67,7 @@ def measure(name, tag, reps):
                     "record.cjs" if os.getenv("DEMO") else "replay.cjs",
                     ("data/" + tag)
                     if os.getenv("DEMO")
-                    else "results/" + tag + "-" + name + ".jsonl",
+                    else str(target / "results" / (tag + "-" + name + ".jsonl")),
                     str(reps),
                 ],
                 check=True,

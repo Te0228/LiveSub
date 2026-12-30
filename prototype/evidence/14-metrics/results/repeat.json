@@ -1,0 +1,1319 @@
+{
+  "0.8B": {
+    "groups": {
+      "recordings": {
+        "clips": 3,
+        "emptyClips": 0,
+        "pages": 8,
+        "peakP95": 17,
+        "finalChars": 106,
+        "erased": 191,
+        "erasedPer100": 180.19,
+        "prefixShifts": 18,
+        "shortPages": {
+          "5": 5,
+          "7": 3,
+          "9": 3
+        },
+        "visibleMs": 38800.8,
+        "addedPerSecond": 5.39,
+        "removedPerSecond": 2.65,
+        "readingGapMs": {
+          "5": {
+            "mean": 846.06,
+            "p95": 2599.9
+          },
+          "7": {
+            "mean": 432.24,
+            "p95": 1685.614
+          },
+          "9": {
+            "mean": 269.54,
+            "p95": 1177.678
+          }
+        },
+        "anchors": {
+          "hits": 7,
+          "total": 9
+        },
+        "pairs": null,
+        "framesLate": 0,
+        "worstFeedMs": 18.07,
+        "maxFrameGapMs": 18.8,
+        "maxSyncRttMs": 0.28
+      },
+      "pairs": {
+        "clips": 3,
+        "emptyClips": 0,
+        "pages": 6,
+        "peakP95": 17,
+        "finalChars": 74,
+        "erased": 42,
+        "erasedPer100": 56.76,
+        "prefixShifts": 10,
+        "shortPages": {
+          "5": 3,
+          "7": 2,
+          "9": 2
+        },
+        "visibleMs": 22251.2,
+        "addedPerSecond": 3.69,
+        "removedPerSecond": 0.36,
+        "readingGapMs": {
+          "5": {
+            "mean": 827.75,
+            "p95": 2917.8
+          },
+          "7": {
+            "mean": 480.73,
+            "p95": 1946.371
+          },
+          "9": {
+            "mean": 332.59,
+            "p95": 1406.689
+          }
+        },
+        "anchors": null,
+        "pairs": {
+          "n": 3,
+          "base": {
+            "meanLateMs": 0,
+            "stableHits": 3,
+            "beforeNext": 3,
+            "readableBeforeNext": {
+              "5": 1,
+              "7": 1,
+              "9": 3
+            },
+            "alertClips": 0,
+            "lag": null
+          },
+          "detail": {
+            "meanLateMs": 103.218,
+            "stableHits": 3,
+            "beforeNext": 1,
+            "readableBeforeNext": {
+              "5": 0,
+              "7": 0,
+              "9": 0
+            },
+            "alertClips": 0,
+            "lag": {
+              "labeled": 3,
+              "n": 3,
+              "within500": 3,
+              "p50": 461.683,
+              "p95": 497.446
+            }
+          },
+          "full": {
+            "meanLateMs": 158.879,
+            "stableHits": 3,
+            "beforeNext": 0,
+            "readableBeforeNext": {
+              "5": 0,
+              "7": 0,
+              "9": 0
+            },
+            "alertClips": 0,
+            "lag": null
+          }
+        },
+        "framesLate": 1,
+        "worstFeedMs": 21.5,
+        "maxFrameGapMs": 18.9,
+        "maxSyncRttMs": 0.307
+      }
+    },
+    "rows": [
+      {
+        "id": 1783,
+        "pages": 2,
+        "peaks": [
+          15,
+          12
+        ],
+        "finalChars": 27,
+        "erased": 22,
+        "shifts": 8,
+        "added": 33,
+        "removed": 6,
+        "visibleMs": 10000.2,
+        "gapMs": {
+          "5": [
+            416.7,
+            0
+          ],
+          "7": [
+            0,
+            0
+          ],
+          "9": [
+            0,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 0,
+          "9": 0
+        },
+        "anchors": [
+          true,
+          false,
+          true
+        ],
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.7,
+        "syncRttMs": 0.063,
+        "framesLate": 0,
+        "worstFeedMs": 16
+      },
+      {
+        "id": 1752,
+        "pages": 2,
+        "peaks": [
+          13,
+          15
+        ],
+        "finalChars": 27,
+        "erased": 48,
+        "shifts": 7,
+        "added": 50,
+        "removed": 23,
+        "visibleMs": 13484.6,
+        "gapMs": {
+          "5": [
+            2000.8,
+            0
+          ],
+          "7": [
+            1257.943,
+            0
+          ],
+          "9": [
+            845.244,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "anchors": [
+          true,
+          true,
+          true
+        ],
+        "overlap": null,
+        "review": [
+          {
+            "from": 8194.239,
+            "to": 8860.839,
+            "text": "另有两种物种已灭绝。"
+          }
+        ],
+        "maxGapMs": 18.6,
+        "syncRttMs": 0.28,
+        "framesLate": 0,
+        "worstFeedMs": 14.98
+      },
+      {
+        "id": 1711,
+        "pages": 4,
+        "peaks": [
+          17,
+          10,
+          17,
+          12
+        ],
+        "finalChars": 52,
+        "erased": 121,
+        "shifts": 3,
+        "added": 126,
+        "removed": 74,
+        "visibleMs": 15316,
+        "gapMs": {
+          "5": [
+            1200.1,
+            551,
+            2599.9,
+            0
+          ],
+          "7": [
+            514.386,
+            0,
+            1685.614,
+            0
+          ],
+          "9": [
+            133.433,
+            0,
+            1177.678,
+            0
+          ]
+        },
+        "short": {
+          "5": 3,
+          "7": 2,
+          "9": 2
+        },
+        "anchors": [
+          false,
+          true,
+          true
+        ],
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.8,
+        "syncRttMs": 0.092,
+        "framesLate": 0,
+        "worstFeedMs": 18.07
+      },
+      {
+        "id": "pair-1",
+        "pages": 2,
+        "peaks": [
+          11,
+          11
+        ],
+        "finalChars": 22,
+        "erased": 10,
+        "shifts": 3,
+        "added": 25,
+        "removed": 3,
+        "visibleMs": 7183.5,
+        "gapMs": {
+          "5": [
+            1566.6,
+            0
+          ],
+          "7": [
+            938.029,
+            0
+          ],
+          "9": [
+            588.822,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.5,
+        "syncRttMs": 0.21,
+        "framesLate": 0,
+        "worstFeedMs": 16,
+        "nextMs": 2122.3125,
+        "base": {
+          "at": 1676.371,
+          "read": {
+            "5": null,
+            "7": 2247.799571428571,
+            "9": 2120.8154444444444
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": 445.941,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": true
+          }
+        },
+        "detail": {
+          "at": 2276.471,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": 1860,
+          "lagMs": 416.471,
+          "marginMs": -154.159,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "full": {
+          "at": 2276.471,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": -154.159,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "sentenceEndLagMs": 334.159
+      },
+      {
+        "id": "pair-2",
+        "pages": 2,
+        "peaks": [
+          11,
+          14
+        ],
+        "finalChars": 25,
+        "erased": 3,
+        "shifts": 2,
+        "added": 25,
+        "removed": 0,
+        "visibleMs": 6700.2,
+        "gapMs": {
+          "5": [
+            482.1,
+            0
+          ],
+          "7": [
+            0,
+            0
+          ],
+          "9": [
+            0,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 0,
+          "9": 0
+        },
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.9,
+        "syncRttMs": 0.239,
+        "framesLate": 0,
+        "worstFeedMs": 14.79,
+        "nextMs": 1826.1875,
+        "base": {
+          "at": 1115.083,
+          "read": {
+            "5": 2315.083,
+            "7": 1972.2258571428574,
+            "9": 1781.7496666666666
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": 711.104,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": true
+          }
+        },
+        "detail": {
+          "at": 1981.683,
+          "read": {
+            "5": null,
+            "7": 2553.1115714285706,
+            "9": 2426.1274444444452
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": 1520,
+          "lagMs": 461.683,
+          "marginMs": -155.495,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "full": {
+          "at": 1981.683,
+          "read": {
+            "5": null,
+            "7": 2553.1115714285706,
+            "9": 2426.1274444444452
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": -155.495,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "sentenceEndLagMs": 335.495
+      },
+      {
+        "id": "pair-3",
+        "pages": 2,
+        "peaks": [
+          17,
+          10
+        ],
+        "finalChars": 27,
+        "erased": 29,
+        "shifts": 5,
+        "added": 32,
+        "removed": 5,
+        "visibleMs": 8367.5,
+        "gapMs": {
+          "5": [
+            2917.8,
+            0
+          ],
+          "7": [
+            1946.371,
+            0
+          ],
+          "9": [
+            1406.689,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.6,
+        "syncRttMs": 0.307,
+        "framesLate": 1,
+        "worstFeedMs": 21.5,
+        "nextMs": 2891.5625,
+        "base": {
+          "at": 1107.446,
+          "read": {
+            "5": 2107.5460000000003,
+            "7": 1707.5460000000003,
+            "9": 1485.3237777777777
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": 1784.117,
+          "readable": {
+            "5": true,
+            "7": true,
+            "9": true
+          }
+        },
+        "detail": {
+          "at": 2357.446,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": 1860,
+          "lagMs": 497.446,
+          "marginMs": 534.117,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "full": {
+          "at": 3058.546,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": -166.983,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "sentenceEndLagMs": 346.983
+      },
+      {
+        "id": "player",
+        "pages": 4,
+        "peaks": [
+          16,
+          8,
+          16,
+          15
+        ],
+        "finalChars": 55,
+        "erased": 32,
+        "shifts": 5,
+        "added": 65,
+        "removed": 10,
+        "visibleMs": 14699.6,
+        "gapMs": {
+          "5": [
+            0,
+            0,
+            1683.3,
+            0
+          ],
+          "7": [
+            0,
+            0,
+            842.757,
+            0
+          ],
+          "9": [
+            0,
+            0,
+            588.789,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "overlap": {
+          "intersectionMs": 13303.612,
+          "regionMs": 17740,
+          "riskPct": 74.99
+        },
+        "review": [],
+        "maxGapMs": 18.7,
+        "syncRttMs": 0.254,
+        "framesLate": 1,
+        "worstFeedMs": 24.7,
+        "movedUp": {
+          "intersectionMs": 0,
+          "regionMs": 17740,
+          "riskPct": 0
+        }
+      }
+    ],
+    "quality": {
+      "inputSha256": "da95b021f529e351b89db32cd1e07f085c9595fe858775fc827150e22bc20726",
+      "scorerSha256": "fe1f3f71c83d8982d080a92bf89c41f4044aca3056df57397806947a62f33eaa",
+      "n": 3,
+      "werPct": 4.4776,
+      "errors": {
+        "S": 3,
+        "D": 0,
+        "I": 0,
+        "N": 67
+      },
+      "emptyASR": 0,
+      "emptyMT": 0,
+      "versions": {
+        "sacrebleu": "2.5.1",
+        "jiwer": "4.0.0",
+        "whisper-normalizer": "0.1.12"
+      },
+      "signatures": {
+        "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+        "BLEU-zh": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+      },
+      "chrF++": 24.2832,
+      "BLEU-zh": 33.4306
+    }
+  },
+  "2B": {
+    "groups": {
+      "recordings": {
+        "clips": 3,
+        "emptyClips": 0,
+        "pages": 10,
+        "peakP95": 16,
+        "finalChars": 117,
+        "erased": 148,
+        "erasedPer100": 126.5,
+        "prefixShifts": 17,
+        "shortPages": {
+          "5": 6,
+          "7": 4,
+          "9": 4
+        },
+        "visibleMs": 39666.7,
+        "addedPerSecond": 5.09,
+        "removedPerSecond": 2.14,
+        "readingGapMs": {
+          "5": {
+            "mean": 593.42,
+            "p95": 2000
+          },
+          "7": {
+            "mean": 266.65,
+            "p95": 1257.143
+          },
+          "9": {
+            "mean": 133.32,
+            "p95": 844.444
+          }
+        },
+        "anchors": {
+          "hits": 7,
+          "total": 9
+        },
+        "pairs": null,
+        "framesLate": 0,
+        "worstFeedMs": 17.14,
+        "maxFrameGapMs": 18.7,
+        "maxSyncRttMs": 0.203
+      },
+      "pairs": {
+        "clips": 3,
+        "emptyClips": 0,
+        "pages": 6,
+        "peakP95": 14,
+        "finalChars": 67,
+        "erased": 33,
+        "erasedPer100": 49.25,
+        "prefixShifts": 8,
+        "shortPages": {
+          "5": 3,
+          "7": 2,
+          "9": 2
+        },
+        "visibleMs": 22415.8,
+        "addedPerSecond": 3.26,
+        "removedPerSecond": 0.27,
+        "readingGapMs": {
+          "5": {
+            "mean": 588.9,
+            "p95": 2350.1
+          },
+          "7": {
+            "mean": 355.97,
+            "p95": 1550.1
+          },
+          "9": {
+            "mean": 234.28,
+            "p95": 1105.656
+          }
+        },
+        "anchors": null,
+        "pairs": {
+          "n": 3,
+          "base": {
+            "meanLateMs": 0,
+            "stableHits": 3,
+            "beforeNext": 3,
+            "readableBeforeNext": {
+              "5": 1,
+              "7": 1,
+              "9": 3
+            },
+            "alertClips": 0,
+            "lag": null
+          },
+          "detail": {
+            "meanLateMs": 131.67633333333333,
+            "stableHits": 3,
+            "beforeNext": 1,
+            "readableBeforeNext": {
+              "5": 0,
+              "7": 0,
+              "9": 0
+            },
+            "alertClips": 0,
+            "lag": {
+              "labeled": 3,
+              "n": 3,
+              "within500": 1,
+              "p50": 584.609,
+              "p95": 665.439
+            }
+          },
+          "full": {
+            "meanLateMs": 209.46833333333333,
+            "stableHits": 3,
+            "beforeNext": 0,
+            "readableBeforeNext": {
+              "5": 0,
+              "7": 0,
+              "9": 0
+            },
+            "alertClips": 0,
+            "lag": null
+          }
+        },
+        "framesLate": 0,
+        "worstFeedMs": 18,
+        "maxFrameGapMs": 18.4,
+        "maxSyncRttMs": 0.172
+      }
+    },
+    "rows": [
+      {
+        "id": 1783,
+        "pages": 2,
+        "peaks": [
+          15,
+          11
+        ],
+        "finalChars": 24,
+        "erased": 34,
+        "shifts": 5,
+        "added": 37,
+        "removed": 13,
+        "visibleMs": 10033.3,
+        "gapMs": {
+          "5": [
+            551.1,
+            0
+          ],
+          "7": [
+            0,
+            0
+          ],
+          "9": [
+            0,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 0,
+          "9": 0
+        },
+        "anchors": [
+          false,
+          true,
+          true
+        ],
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.7,
+        "syncRttMs": 0.043,
+        "framesLate": 0,
+        "worstFeedMs": 16.01
+      },
+      {
+        "id": 1752,
+        "pages": 3,
+        "peaks": [
+          13,
+          16,
+          7
+        ],
+        "finalChars": 33,
+        "erased": 41,
+        "shifts": 6,
+        "added": 62,
+        "removed": 29,
+        "visibleMs": 14266.2,
+        "gapMs": {
+          "5": [
+            0,
+            799.5,
+            0
+          ],
+          "7": [
+            0,
+            399.5,
+            0
+          ],
+          "9": [
+            0,
+            177.278,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "anchors": [
+          true,
+          true,
+          true
+        ],
+        "overlap": null,
+        "review": [
+          {
+            "from": 7701.282,
+            "to": 8334.682,
+            "text": "另外两种鱼类物种也灭绝。"
+          },
+          {
+            "from": 8334.682,
+            "to": 8967.982,
+            "text": "另外两种鱼类物种已消失。"
+          }
+        ],
+        "maxGapMs": 18.7,
+        "syncRttMs": 0.1,
+        "framesLate": 0,
+        "worstFeedMs": 15.36
+      },
+      {
+        "id": 1711,
+        "pages": 5,
+        "peaks": [
+          15,
+          10,
+          16,
+          16,
+          7
+        ],
+        "finalChars": 60,
+        "erased": 73,
+        "shifts": 6,
+        "added": 103,
+        "removed": 43,
+        "visibleMs": 15367.2,
+        "gapMs": {
+          "5": [
+            2000,
+            316.6,
+            1666.6,
+            600.4,
+            0
+          ],
+          "7": [
+            1257.143,
+            0,
+            752.314,
+            257.543,
+            0
+          ],
+          "9": [
+            844.444,
+            0,
+            244.378,
+            67.067,
+            0
+          ]
+        },
+        "short": {
+          "5": 4,
+          "7": 3,
+          "9": 3
+        },
+        "anchors": [
+          false,
+          true,
+          true
+        ],
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.5,
+        "syncRttMs": 0.203,
+        "framesLate": 0,
+        "worstFeedMs": 17.14
+      },
+      {
+        "id": "pair-1",
+        "pages": 2,
+        "peaks": [
+          9,
+          11
+        ],
+        "finalChars": 20,
+        "erased": 9,
+        "shifts": 3,
+        "added": 22,
+        "removed": 2,
+        "visibleMs": 7366.8,
+        "gapMs": {
+          "5": [
+            1100,
+            0
+          ],
+          "7": [
+            585.714,
+            0
+          ],
+          "9": [
+            300,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.4,
+        "syncRttMs": 0.172,
+        "framesLate": 0,
+        "worstFeedMs": 15.31,
+        "nextMs": 2122.3125,
+        "base": {
+          "at": 1605.721,
+          "read": {
+            "5": null,
+            "7": 2177.1495714285716,
+            "9": 2050.1654444444443
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": 516.591,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": true
+          }
+        },
+        "detail": {
+          "at": 2238.921,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": 1860,
+          "lagMs": 378.921,
+          "marginMs": -116.608,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "full": {
+          "at": 2238.921,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": -116.608,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "sentenceEndLagMs": 296.608
+      },
+      {
+        "id": "pair-2",
+        "pages": 2,
+        "peaks": [
+          9,
+          13
+        ],
+        "finalChars": 22,
+        "erased": 2,
+        "shifts": 2,
+        "added": 22,
+        "removed": 0,
+        "visibleMs": 6683.6,
+        "gapMs": {
+          "5": [
+            83.3,
+            0
+          ],
+          "7": [
+            0,
+            0
+          ],
+          "9": [
+            0,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 0,
+          "9": 0
+        },
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.2,
+        "syncRttMs": 0.168,
+        "framesLate": 0,
+        "worstFeedMs": 15.75,
+        "nextMs": 1826.1875,
+        "base": {
+          "at": 1137.909,
+          "read": {
+            "5": 2137.909,
+            "7": 1852.1947142857146,
+            "9": 1693.4645555555555
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": 688.278,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": true
+          }
+        },
+        "detail": {
+          "at": 2104.609,
+          "read": {
+            "5": 2737.909,
+            "7": 2533.180428571428,
+            "9": 2437.942333333334
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": 1520,
+          "lagMs": 584.609,
+          "marginMs": -278.421,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "full": {
+          "at": 2104.609,
+          "read": {
+            "5": 2737.909,
+            "7": 2533.180428571428,
+            "9": 2437.942333333334
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": -278.421,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "sentenceEndLagMs": 458.421
+      },
+      {
+        "id": "pair-3",
+        "pages": 2,
+        "peaks": [
+          14,
+          11
+        ],
+        "finalChars": 25,
+        "erased": 22,
+        "shifts": 3,
+        "added": 29,
+        "removed": 4,
+        "visibleMs": 8365.4,
+        "gapMs": {
+          "5": [
+            2350.1,
+            0
+          ],
+          "7": [
+            1550.1,
+            0
+          ],
+          "9": [
+            1105.656,
+            0
+          ]
+        },
+        "short": {
+          "5": 1,
+          "7": 1,
+          "9": 1
+        },
+        "overlap": null,
+        "review": [],
+        "maxGapMs": 18.3,
+        "syncRttMs": 0.168,
+        "framesLate": 0,
+        "worstFeedMs": 18,
+        "nextMs": 2891.5625,
+        "base": {
+          "at": 1176.239,
+          "read": {
+            "5": 2325.739,
+            "7": 1868.5961428571431,
+            "9": 1614.6278888888887
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": 1715.323,
+          "readable": {
+            "5": true,
+            "7": true,
+            "9": true
+          }
+        },
+        "detail": {
+          "at": 2525.439,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": true,
+          "evidenceMs": 1860,
+          "lagMs": 665.439,
+          "marginMs": 366.124,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "full": {
+          "at": 3124.939,
+          "read": {
+            "5": null,
+            "7": null,
+            "9": null
+          },
+          "firstAlert": null,
+          "alertMs": 0,
+          "onTime": false,
+          "evidenceMs": null,
+          "lagMs": null,
+          "marginMs": -233.376,
+          "readable": {
+            "5": false,
+            "7": false,
+            "9": false
+          }
+        },
+        "sentenceEndLagMs": 413.376
+      },
+      {
+        "id": "player",
+        "pages": 5,
+        "peaks": [
+          10,
+          9,
+          8,
+          17,
+          14
+        ],
+        "finalChars": 57,
+        "erased": 25,
+        "shifts": 7,
+        "added": 71,
+        "removed": 14,
+        "visibleMs": 14751,
+        "gapMs": {
+          "5": [
+            399.9,
+            983.4,
+            0,
+            816.5,
+            0
+          ],
+          "7": [
+            114.186,
+            469.114,
+            0,
+            218.314,
+            0
+          ],
+          "9": [
+            0,
+            183.4,
+            0,
+            0,
+            0
+          ]
+        },
+        "short": {
+          "5": 3,
+          "7": 3,
+          "9": 1
+        },
+        "overlap": {
+          "intersectionMs": 13223.161999999998,
+          "regionMs": 17740,
+          "riskPct": 74.54
+        },
+        "review": [],
+        "maxGapMs": 18.4,
+        "syncRttMs": 0.169,
+        "framesLate": 0,
+        "worstFeedMs": 16.84,
+        "movedUp": {
+          "intersectionMs": 0,
+          "regionMs": 17740,
+          "riskPct": 0
+        }
+      }
+    ],
+    "quality": {
+      "inputSha256": "54208c4541804dde43f27ad5b40228eeb24f5c052bc392050576dbc458ca8a54",
+      "scorerSha256": "fe1f3f71c83d8982d080a92bf89c41f4044aca3056df57397806947a62f33eaa",
+      "n": 3,
+      "werPct": 4.4776,
+      "errors": {
+        "S": 3,
+        "D": 0,
+        "I": 0,
+        "N": 67
+      },
+      "emptyASR": 0,
+      "emptyMT": 0,
+      "versions": {
+        "sacrebleu": "2.5.1",
+        "jiwer": "4.0.0",
+        "whisper-normalizer": "0.1.12"
+      },
+      "signatures": {
+        "chrF++": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1",
+        "BLEU-zh": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+      },
+      "chrF++": 27.3973,
+      "BLEU-zh": 37.7375
+    }
+  }
+}

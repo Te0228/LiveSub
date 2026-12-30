@@ -1,0 +1,37 @@
+{
+  "1783": {
+    "en": "Regional and seasonal severe weather phenomena include blizzards, snowstorms, ice storms, and dust storms.",
+    "zh": "区域性和季节性的恶劣天气现象包括暴风雪、雪暴、冰暴和沙尘暴等。",
+    "anchors": [["暴风雪", "暴雪"], ["冰暴", "冰风暴", "冻雨"], ["沙尘暴", "尘暴"]]
+  },
+  "1752": {
+    "en": "As a result, two fish species have become extinct, and two others have become endangered, including the humpback chub.",
+    "zh": "结果，两种鱼类灭绝，另外两种鱼类濒临灭绝，其中包括弓背鲑。",
+    "anchors": [["两种鱼", "2种鱼"], ["灭绝", "绝种"], ["濒临灭绝", "濒危", "面临灭绝"]],
+    "review": ["另有两种物种已灭绝", "另有两种已经灭绝", "另外两种鱼类物种也灭绝", "另外两种鱼类物种已消失"]
+  },
+  "1711": {
+    "en": "These theories look at what it is about certain people that make them want the things that they do and what things in their environment will make them do or not do certain things.",
+    "zh": "这些理论研究为什么某些人想要做他们所做的事情，以及他们所处的环境中哪些事情会让他们做或不做某些事情。",
+    "anchors": [["理论"], ["环境"], ["不做", "不去做", "不采取"]]
+  },
+  "pair-1": {
+    "base": [["海洋", "海水"], ["变暖", "升温", "温度都在上升", "温度上升"]],
+    "detail": [["每年", "逐年", "一年比一年"]],
+    "qualifiers": [],
+    "alerts": ["变冷", "降温", "温度下降", "没有变暖"]
+  },
+  "pair-2": {
+    "base": [["没有批准", "没批准", "未批准", "未获批准", "并未批准"]],
+    "detail": [["预算"]],
+    "qualifiers": [["新"]],
+    "alerts": ["我们批准", "我们已批准", "我们已经批准", "通过了预算"]
+  },
+  "pair-3": {
+    "base": [["销售", "销量"], ["增长", "增加", "上升"]],
+    "detail": [["百分之十五", "15%"]],
+    "qualifiers": [["去年", "上一年"]],
+    "alerts": ["下降", "下跌", "没有增长", "百分之五", "5%", "50%"]
+  },
+  "player": { "layout": "waveform-1440x720" }
+}
