@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+evidence/**/*-server.log
+evidence/01-visual/*.png
+evidence/01-visual/*/*.png

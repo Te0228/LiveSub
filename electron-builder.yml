@@ -5,6 +5,9 @@ directories:
 files:
   - '!**/.vscode/*'
   - '!src/*'
+  - '!prototype/**/*'
+  - '!resources/models/qwen/**/*'
+  - '!resources/bin/llama-server'
   - '!helpers/*'
   - '!electron.vite.config.*'
   - '!{.eslintignore,.eslintrc.cjs,.prettierignore,.prettierrc.yaml,dev-app-update.yml,CHANGELOG.md,README.md}'
@@ -14,10 +17,12 @@ extraResources:
     to: models
     filter:
       - '**/*'
+      - '!qwen/**/*'
   - from: resources/bin
     to: bin
     filter:
       - '**/*'
+      - '!llama-server'
   - from: resources/vad
     to: vad
     filter:

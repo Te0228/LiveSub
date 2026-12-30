@@ -133,7 +133,7 @@ export class WhisperSubprocess {
 
     // Send to server via HTTP multipart
     const formData = new FormData()
-    formData.append('file', new Blob([wavBuffer], { type: 'audio/wav' }), 'chunk.wav')
+    formData.append('file', new Blob([new Uint8Array(wavBuffer)], { type: 'audio/wav' }), 'chunk.wav')
     formData.append('response_format', 'json')
     formData.append('language', 'auto')
 

@@ -4,6 +4,9 @@
   "description": "Real-time system audio transcription and Chinese subtitle overlay",
   "main": "./out/main/index.js",
   "scripts": {
+    "test": "node --test scripts/start-local.test.mjs prototype/evidence/11-optimize/pipeline.test.cjs prototype/evidence/11-optimize/llama/LlamaTranslator.test.mjs",
+    "test:overlay": "ELECTRON_RUN_AS_NODE= electron prototype/evidence/11-optimize/overlay-test.cjs",
+    "dev:local": "node scripts/start-local.mjs",
     "dev": "ELECTRON_RUN_AS_NODE= electron-vite dev",
     "build": "electron-vite build",
     "preview": "ELECTRON_RUN_AS_NODE= electron-vite preview",

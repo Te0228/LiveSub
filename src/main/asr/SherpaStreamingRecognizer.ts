@@ -27,8 +27,11 @@ export class SherpaStreamingRecognizer extends EventEmitter {
     return join(app?.getAppPath() ?? process.cwd(), 'resources', 'models')
   }
 
-  async init(modelDir?: string): Promise<void> {
-    const dir = modelDir ?? join(this.getModelsDir(), 'sherpa-streaming-zh-en')
+  async init(modelDir?: string, live = false): Promise<void> {
+    const english = join(this.getModelsDir(), 'sherpa-streaming-en')
+    const fallback = join(this.getModelsDir(), 'sherpa-streaming-zh-en')
+    const dir =
+      modelDir ?? (existsSync(join(english, 'tokens.txt')) || !existsSync(fallback) ? english : fallback)
 
     const encoder = join(dir, 'encoder-epoch-99-avg-1.onnx')
     const decoder = join(dir, 'decoder-epoch-99-avg-1.onnx')
@@ -37,7 +40,7 @@ export class SherpaStreamingRecognizer extends EventEmitter {
 
     for (const f of [encoder, decoder, joiner, tokens]) {
       if (!existsSync(f)) {
-        throw new Error(`Model file not found: ${f}\nRun: bash scripts/download-streaming-model.sh`)
+        throw new Error(`Model file not found: ${f}\nRun: python3 scripts/download-english-model.py`)
       }
     }
 
@@ -49,11 +52,11 @@ export class SherpaStreamingRecognizer extends EventEmitter {
         tokens,
         numThreads: 2,
         provider: 'cpu',
-        debug: false,
+        debug: false
       },
       featConfig: {
         sampleRate: 16000,
-        featureDim: 80,
+        featureDim: 80
       },
       decodingMethod: 'greedy_search',
       enableEndpoint: true,
@@ -61,9 +64,9 @@ export class SherpaStreamingRecognizer extends EventEmitter {
       // rule1: X seconds of trailing silence after some speech → endpoint
       rule1MinTrailingSilence: 0.6,
       // rule2: X seconds of trailing silence after long speech → endpoint
-      rule2MinTrailingSilence: 0.4,
+      rule2MinTrailingSilence: live ? 0.85 : 0.4,
       // rule3: if utterance exceeds X seconds, force endpoint
-      rule3MinUtteranceLength: 10,
+      rule3MinUtteranceLength: live ? 20 : 10
     })
 
     this.stream = this.recognizer.createStream()
@@ -74,7 +77,7 @@ export class SherpaStreamingRecognizer extends EventEmitter {
    * Feed raw PCM audio. Call this continuously with audio frames.
    * Emits 'partial' and 'final' events as text is recognized.
    */
-  feedAudio(pcm: Float32Array): void {
+  feedAudio(pcm: Float32Array, flush = false): void {
     if (!this.recognizer || !this.stream) return
 
     // Feed audio to the stream
@@ -98,7 +101,7 @@ export class SherpaStreamingRecognizer extends EventEmitter {
     }
 
     // Check for endpoint (sentence boundary)
-    if (this.recognizer.isEndpoint(this.stream)) {
+    if (flush || this.recognizer.isEndpoint(this.stream)) {
       if (text) {
         this.emit('final', text)
       }
@@ -107,7 +110,39 @@ export class SherpaStreamingRecognizer extends EventEmitter {
     }
   }
 
+  /** Decode a disposable prefix, at most one decoder step per incoming frame.
+   * Synthetic silence never enters the stream that produces the final result.
+   */
+  *preview(samples: Float32Array): Generator<void, string> {
+    const decoder = this.recognizer
+    if (!decoder) return ''
+    const probe = decoder.createStream()
+    probe.acceptWaveform({ samples, sampleRate: 16000 })
+    probe.acceptWaveform({ samples: new Float32Array(12800), sampleRate: 16000 })
+    while (decoder.isReady(probe)) {
+      decoder.decode(probe)
+      if (decoder.isReady(probe)) yield
+    }
+    return this.normalizeCase((decoder.getResult(probe).text ?? '').trim())
+  }
+
+  /** Drain the right context after a measured pause, without waiting another second. */
+  flush(): void {
+    if (!this.lastText) return
+    this.feedAudio(new Float32Array(16000), true)
+    this.reset()
+    // Seed the fresh decoder with the preceding 160 ms of silence. Otherwise
+    // short initial articles can be lost while the online features warm up.
+    this.feedAudio(new Float32Array(2560))
+  }
+
+  reset(): void {
+    this.lastText = ''
+    if (this.recognizer) this.stream = this.recognizer.createStream()
+  }
+
   stop(): void {
+    this.lastText = ''
     this.stream = null
     this.recognizer = null
   }

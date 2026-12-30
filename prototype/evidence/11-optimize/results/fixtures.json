@@ -1,0 +1,17 @@
+[
+  {
+    "sentence2StartSample": 33957,
+    "sentence2EndSample": 58287,
+    "sha256": "ce73b2689eb8f4d1c210a2e573e08dd762be5e3c56f4c787f945c6e8e424c677"
+  },
+  {
+    "sentence2StartSample": 29219,
+    "sentence2EndSample": 55215,
+    "sha256": "4ecc2b3b194ff241c564d45d96dd98a0d0d7ae53913d5cb7e2ffc915e0d46f71"
+  },
+  {
+    "sentence2StartSample": 46265,
+    "sentence2EndSample": 75503,
+    "sha256": "1cd7f68d9ce648d478ac633672e78dbc7e085684dcd051ec7bb602747530f2de"
+  }
+]
