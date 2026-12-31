@@ -1,0 +1,306 @@
+[
+  {
+    "id": 1889,
+    "block": "speed06",
+    "wav": "3052464204438131361.wav",
+    "ordinal": 1,
+    "samples": 126720,
+    "sha256": "06e1baaf3ab1945189202d28acf1d50c15699c79d64677410bf65a8dd585828d"
+  },
+  {
+    "id": 1784,
+    "block": "speed06",
+    "wav": "7864997191422681557.wav",
+    "ordinal": 1,
+    "samples": 271680,
+    "sha256": "b93a0c844f197f9fccd2f724309bdce1d319da3f37762a89dfcc94f3f6274eda"
+  },
+  {
+    "id": 1986,
+    "block": "speed06",
+    "wav": "9004666385886001303.wav",
+    "ordinal": 1,
+    "samples": 214080,
+    "sha256": "9db76db8b258c662f8ac98f5233f80ec336bd7a6f88a8e18e848b039faa3ddea"
+  },
+  {
+    "id": 1978,
+    "block": "speed06",
+    "wav": "11341239153936752827.wav",
+    "ordinal": 1,
+    "samples": 102720,
+    "sha256": "311b670591a00b5c6c018834b80d7dad7a8aae20de439fa5390c912a6bb4888c"
+  },
+  {
+    "id": 1803,
+    "block": "speed06",
+    "wav": "16539857400725720083.wav",
+    "ordinal": 1,
+    "samples": 192000,
+    "sha256": "b91524ae1c55b50c77c2c72e97d89cb7822111735f51b589e5dbe5cb8f29b0f9"
+  },
+  {
+    "id": 1739,
+    "block": "speed06",
+    "wav": "1100824364670689611.wav",
+    "ordinal": 1,
+    "samples": 148800,
+    "sha256": "3e7a9520659fe124d497dea3e306803d5c4cedda5e81ae3b2e00aa97fae7d50a"
+  },
+  {
+    "id": 1817,
+    "block": "speed06",
+    "wav": "17136622972097304011.wav",
+    "ordinal": 1,
+    "samples": 131520,
+    "sha256": "12662136182c7ea02403828986141fde8f09775d7e32072dc65819489c9f1958"
+  },
+  {
+    "id": 1775,
+    "block": "speed06",
+    "wav": "2756191960065248745.wav",
+    "ordinal": 1,
+    "samples": 199680,
+    "sha256": "3b957aa28a0dcdb31c52a8d6e7a7948f5b2f4244c1232004b19467b2fb3db331"
+  },
+  {
+    "id": 1686,
+    "block": "validation06",
+    "wav": "18443514340574576815.wav",
+    "ordinal": 1,
+    "samples": 261120,
+    "sha256": "206a452ca711dd9330fdc78ecdaa44e9dce5f342ba2b3e2db9161086d192b5e5"
+  },
+  {
+    "id": 1664,
+    "block": "validation06",
+    "wav": "2965661211789265837.wav",
+    "ordinal": 1,
+    "samples": 165120,
+    "sha256": "5cf308e5f7cfd5bf229ae06ecaf6a0a61b06c8a4ecc1e6f9e075a1fbf34d30b9"
+  },
+  {
+    "id": 1766,
+    "block": "validation06",
+    "wav": "17908377363023380112.wav",
+    "ordinal": 1,
+    "samples": 250560,
+    "sha256": "537dbd83a838877255b6290c71b4d6be879d910622734342b34bcdc103a08c36"
+  },
+  {
+    "id": 1956,
+    "block": "validation06",
+    "wav": "17383854237862875877.wav",
+    "ordinal": 1,
+    "samples": 212160,
+    "sha256": "d30aadd380a63fc4f970390943d018668105100ce0f9d68eee8d87de7ef49c03"
+  },
+  {
+    "id": 1820,
+    "block": "validation06",
+    "wav": "9528047539624580511.wav",
+    "ordinal": 1,
+    "samples": 235200,
+    "sha256": "efb218a5e525ab3e3a1c3536ffee4ab48212836da2745e2960983a7c9c26b1e0"
+  },
+  {
+    "id": 1914,
+    "block": "validation06",
+    "wav": "17855816070741310110.wav",
+    "ordinal": 1,
+    "samples": 240000,
+    "sha256": "aea37bbc423338aafb7d9f1d0146a9d8e86887c81095858e9c04cf79ad9b8c8f"
+  },
+  {
+    "id": 1792,
+    "block": "validation06",
+    "wav": "14935609190264693912.wav",
+    "ordinal": 1,
+    "samples": 154560,
+    "sha256": "18bea041b58f694e54948672747581641f55b25263c4ff800f62a6c0ef6c3c31"
+  },
+  {
+    "id": 1973,
+    "block": "validation06",
+    "wav": "11636650127940796108.wav",
+    "ordinal": 1,
+    "samples": 207360,
+    "sha256": "54717f6d47739e0f8cc3b837f781a4a0be3c974b4b8d433c2874b1f73409e0c5"
+  },
+  {
+    "id": 1941,
+    "block": "round03",
+    "wav": "3912819939734127503.wav",
+    "ordinal": 1,
+    "samples": 170880,
+    "sha256": "f03372b8cedae38ded1d58632ee422ca3a5d49c59e08947c19fcd1ecfa6d775e"
+  },
+  {
+    "id": 1829,
+    "block": "round03",
+    "wav": "16273775055571409957.wav",
+    "ordinal": 1,
+    "samples": 255360,
+    "sha256": "6d9ddad712d1110751904f259c9e5dac708a9d8a5a1e69d8c58c9b49acc2a924"
+  },
+  {
+    "id": 1795,
+    "block": "round03",
+    "wav": "15848687326632366448.wav",
+    "ordinal": 1,
+    "samples": 278400,
+    "sha256": "95a8d26830af1a40155d7b25c6eeb800e83c5dc595b1e60b701f9f9804139210"
+  },
+  {
+    "id": 1707,
+    "block": "round03",
+    "wav": "12099597964451318813.wav",
+    "ordinal": 1,
+    "samples": 186240,
+    "sha256": "a60500db814f3437f8581f3b96a97c1387e5e318e2f0fbcf363e59895522a37e"
+  },
+  {
+    "id": 1776,
+    "block": "round03",
+    "wav": "8584498161630495815.wav",
+    "ordinal": 1,
+    "samples": 194880,
+    "sha256": "f9617bce0ba627ff3742a5317c192deeb862f2d583aab9df225ad6f4e6ffedb4"
+  },
+  {
+    "id": 1749,
+    "block": "round03",
+    "wav": "1093334804512710473.wav",
+    "ordinal": 1,
+    "samples": 295680,
+    "sha256": "74d89f9911f3f2f0b4fc895fe1f42202efb0695d475264b36bae0518e0affd35"
+  },
+  {
+    "id": 1782,
+    "block": "round03",
+    "wav": "6220846982668692614.wav",
+    "ordinal": 1,
+    "samples": 259200,
+    "sha256": "53e327516b4cc8657d67243af5c8e262f7c3631e2a6163b9aa301cd3aeb7401e"
+  },
+  {
+    "id": 1765,
+    "block": "round03",
+    "wav": "9411178322869123316.wav",
+    "ordinal": 1,
+    "samples": 163200,
+    "sha256": "9adb475c3df63cc37dab30adae95b1dfc2fe6e4149820b06f0c602c36d4244e6"
+  },
+  {
+    "id": 1972,
+    "block": "fresh-final",
+    "wav": "10683203810610128933.wav",
+    "ordinal": 1,
+    "samples": 131520,
+    "sha256": "e511b72ddb95cabd7fcd2261b057de7d64d409f5e7355bb6918dffa0526e9c9c"
+  },
+  {
+    "id": 1920,
+    "block": "fresh-final",
+    "wav": "11411683150648548702.wav",
+    "ordinal": 1,
+    "samples": 229440,
+    "sha256": "89914914832c891e1a869ed95a9ad631fc007925274ed638cc4f48768b12e873"
+  },
+  {
+    "id": 1799,
+    "block": "fresh-final",
+    "wav": "6527230589665555571.wav",
+    "ordinal": 1,
+    "samples": 154560,
+    "sha256": "b05d79a2177f44170bf501cb2ad82de85df7e527e3990904abaf9f49084efd72"
+  },
+  {
+    "id": 1838,
+    "block": "fresh-final",
+    "wav": "11960589514617479721.wav",
+    "ordinal": 1,
+    "samples": 136320,
+    "sha256": "7c1700064257e413846a6f4bfa316746d334a98b78098202c137f6cacf31bf29"
+  },
+  {
+    "id": 1954,
+    "block": "fresh-final",
+    "wav": "344713731149791082.wav",
+    "ordinal": 1,
+    "samples": 195840,
+    "sha256": "51798445d3d53b0583a1c0dc7051fe86d171494f710c1905f3bc426228ac44e7"
+  },
+  {
+    "id": 1967,
+    "block": "fresh-final",
+    "wav": "15801798243170928951.wav",
+    "ordinal": 1,
+    "samples": 211200,
+    "sha256": "a580c38bb797d8df599750b1c6872de1275913a089ba51be9c94f3b3f2a85355"
+  },
+  {
+    "id": 1953,
+    "block": "fresh-final",
+    "wav": "14357858542737172952.wav",
+    "ordinal": 1,
+    "samples": 124800,
+    "sha256": "c7ba02e425c56cd3b4989e7cafb1acdfbd6bc3efed714f811a332bf29006fbb3"
+  },
+  {
+    "id": 1871,
+    "block": "fresh-final",
+    "wav": "6418498167234337673.wav",
+    "ordinal": 1,
+    "samples": 140160,
+    "sha256": "1dc9f94f1849e14c20091791a78c14f60e2e2e6f50ba2f502567d0e72b87e5f8"
+  },
+  {
+    "id": 1850,
+    "block": "whole-pilot10",
+    "wav": "17677683238379918997.wav",
+    "ordinal": 1,
+    "samples": 310080,
+    "sha256": "6f61cc96e97aa59073e9dfab6c867c5f76ea91e31dfc8b59f7af3b7c4fb9cfad"
+  },
+  {
+    "id": 1866,
+    "block": "whole-pilot10",
+    "wav": "17044587055291678871.wav",
+    "ordinal": 1,
+    "samples": 177600,
+    "sha256": "501a4564e6baf89d94fecae95f08e83aaa95f0741b5fb8b93e838bc5ce4f1d18"
+  },
+  {
+    "id": 1726,
+    "block": "whole-pilot10",
+    "wav": "5253700084645896548.wav",
+    "ordinal": 1,
+    "samples": 247680,
+    "sha256": "c76a7d2cf666f45826eb4309a56d01ab0cc7a5e7d76e3e115a924066d5938da2"
+  },
+  {
+    "id": 1898,
+    "block": "names-whole12",
+    "wav": "377899928551205805.wav",
+    "ordinal": 2,
+    "samples": 277440,
+    "sha256": "4b8e18e4ebb6dd994d6af15f3924b021a977a16e1864ada36379ec53f609bb27"
+  },
+  {
+    "id": 2006,
+    "block": "names-whole12",
+    "wav": "8191082565574299035.wav",
+    "ordinal": 2,
+    "samples": 202560,
+    "sha256": "7de8c5136041bd1b7bc130160034e84bb45dd941632eb0d2fb63b596dfb76fbd"
+  },
+  {
+    "id": 1825,
+    "block": "fullmodal14",
+    "wav": "2222154267836989002.wav",
+    "ordinal": 2,
+    "samples": 155520,
+    "sha256": "141cca2065515c62d816dd682d93880d936895a96e4a5e813e5307923b899ce8"
+  }
+]

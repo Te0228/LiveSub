@@ -1,8 +1,39 @@
 """Build paired ASR inputs. Compare raw PCM prefixes, never supply prompt/reference text."""
 from pathlib import Path
-import hashlib,json,math,sys,time
+import hashlib,json,math,struct,sys,time
 root=Path(__file__).resolve().parent
 results=root/'results'
+
+MODEL = Path.home() / (
+    '.cache/huggingface/hub/models--mlx-community--whisper-large-v3-turbo/'
+    'snapshots/a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb'
+)
+
+
+def wav_samples(path):
+    import numpy as np
+
+    raw = path.read_bytes()
+    if raw[:4] != b'RIFF' or raw[8:12] != b'WAVE':
+        raise ValueError(f'{path}: expected a RIFF WAVE')
+    offset = 12
+    valid_format = False
+    while offset + 8 <= len(raw):
+        tag, length = struct.unpack_from('<4sI', raw, offset)
+        start = offset + 8
+        if start + length > len(raw):
+            raise ValueError(f'{path}: truncated WAVE chunk')
+        if tag == b'fmt ':
+            audio_format, channels, rate, _, _, bits = struct.unpack_from('<HHIIHH', raw, start)
+            valid_format = (audio_format, channels, rate, bits) == (3, 1, 16_000, 32)
+        if tag == b'data':
+            if not valid_format or length % 4:
+                raise ValueError(f'{path}: expected 16 kHz mono float32 data')
+            return np.frombuffer(raw, dtype='<f4', count=length // 4, offset=start).copy()
+        offset = start + length + length % 2
+    raise ValueError(f'{path}: missing WAVE data chunk')
+
+
 def inputs():
     for group,keep in [('next',None),('unheard',{1733,1746}),('test',{1850,1866,1726})]:
         folder=root/('work/'+group if group!='test' else '../16-japanese/work/corpus')
@@ -13,8 +44,6 @@ def inputs():
             f=folder/manifest[key]['audio']
             yield dict(id=key,group=group,file=str(f.relative_to(root)),vad=o['vad'],sha256=hashlib.sha256(f.read_bytes()).hexdigest())
 def whisper(mode):
-    sys.path.insert(0,str(root.parent/'11-optimize/refiner'))
-    from benchmark import wav_samples,MODEL
     import mlx.core as mx
     from mlx_whisper.load_models import load_model
     from mlx_whisper.audio import log_mel_spectrogram

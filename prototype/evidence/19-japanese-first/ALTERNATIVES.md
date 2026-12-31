@@ -459,7 +459,7 @@ ELECTRON_RUN_AS_NODE= ../../../node_modules/.bin/electron listen.test.cjs curren
 ELECTRON_RUN_AS_NODE= ../../../node_modules/.bin/electron listen.test.cjs cases
 ```
 
-重新运行时请在独立副本保存新输出。短窗用 `node acoustic.cjs next`，配对识别用 `node rescore.cjs` 与 `../11-optimize/refiner/.venv/bin/python -B rescore.py turbo`，将 turbo 换为 timed 或 padded 可测另两种窗口。需要本地缓存的 [模型和环境](https://huggingface.co/mlx-community/whisper-large-v3-turbo)。[输入脚本](rescore.py)用 inputs 参数可核查录音指纹。文字探针按 names.cjs、topic.cjs、person.cjs 顺序执行，需有前文 next-trial.cjs 准备的两个本地翻译服务目录和上一步的 JSONL 输出。人名音频复测用 `bash names.sh repeatnames` 和 `bash name-whole.sh repeatfull`。正式构建的显示层对照要求将 pilot11 的 out/renderer 副本留在 work/before-tail/renderer，再以 pilot12 构建运行 `ELECTRON_RUN_AS_NODE= ../../../node_modules/.bin/electron tail.cjs repeatview built`。
+重新运行时请在独立副本保存新输出。短窗用 `node acoustic.cjs next`，配对识别用 `node rescore.cjs` 与 `python3 -B rescore.py turbo`，将 turbo 换为 timed 或 padded 可测另两种窗口。在隔离环境安装 `mlx==0.33.0` 和 `mlx-whisper==0.4.3`，按 rescore.py 的 MODEL 路径准备本地缓存的 [模型快照](https://huggingface.co/mlx-community/whisper-large-v3-turbo/tree/a4aaeec0636e6fef84abdcbe3544cb2bf7e9f6fb)。[输入脚本](rescore.py)用 inputs 参数可核查录音指纹。文字探针按 names.cjs、topic.cjs、person.cjs 顺序执行，需有前文 next-trial.cjs 准备的两个本地翻译服务目录和上一步的 JSONL 输出。人名音频复测用 `bash names.sh repeatnames` 和 `bash name-whole.sh repeatfull`。正式构建的显示层对照要求将 pilot11 的 out/renderer 副本留在 work/before-tail/renderer，再以 pilot12 构建运行 `ELECTRON_RUN_AS_NODE= ../../../node_modules/.bin/electron tail.cjs repeatview built`。
 
 在包含各轮快照的本地工作区还可运行 `"$py" -B race_report.py --replay`。这会重新加载两份管线并检查调度模拟轨迹。运行 `bash race.sh 新标签` 可重复人名实测，整组实测用与冻结构建对应的新标签运行 `bash next.sh 新标签`。每次都在独立副本保留原始结果。
 

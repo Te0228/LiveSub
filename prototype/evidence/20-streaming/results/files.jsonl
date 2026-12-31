@@ -1,0 +1,8 @@
+{"profile":"0.8B","language":"ja","format":"srt","text":"1\n00:00:00,000 --> 00:00:02,500\n今天是星期一。\n\n2\n00:00:03,000 --> 00:00:05,500\n明天没有下雨。\n","total":2,"untranslated":0}
+{"profile":"0.8B","language":"ja","format":"vtt","text":"WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.500\n今天是星期一。\n\n2\n00:00:03.000 --> 00:00:05.500\n明天没有下雨。\n","total":2,"untranslated":0}
+{"profile":"0.8B","language":"en","format":"srt","text":"1\n00:00:00,000 --> 00:00:02,500\n有三颗苹果。\n\n2\n00:00:03,000 --> 00:00:05,500\n门已关闭。\n","total":2,"untranslated":0}
+{"profile":"0.8B","language":"en","format":"vtt","text":"WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.500\n有三颗苹果。\n\n2\n00:00:03.000 --> 00:00:05.500\n门已关闭。\n","total":2,"untranslated":0}
+{"profile":"2B","language":"ja","format":"srt","text":"1\n00:00:00,000 --> 00:00:02,500\n今天是星期一。\n\n2\n00:00:03,000 --> 00:00:05,500\n明天不会下雨。\n","total":2,"untranslated":0}
+{"profile":"2B","language":"ja","format":"vtt","text":"WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.500\n今天是星期一。\n\n2\n00:00:03.000 --> 00:00:05.500\n明天不会下雨。\n","total":2,"untranslated":0}
+{"profile":"2B","language":"en","format":"srt","text":"1\n00:00:00,000 --> 00:00:02,500\n有三颗苹果。\n\n2\n00:00:03,000 --> 00:00:05,500\n门已关闭。\n","total":2,"untranslated":0}
+{"profile":"2B","language":"en","format":"vtt","text":"WEBVTT\n\n1\n00:00:00.000 --> 00:00:02.500\n有三颗苹果。\n\n2\n00:00:03.000 --> 00:00:05.500\n门已关闭。\n","total":2,"untranslated":0}
