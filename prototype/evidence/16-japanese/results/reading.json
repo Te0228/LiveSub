@@ -1,0 +1,102 @@
+[
+  {
+    "profile": "0.8B",
+    "ids": [
+      1889,
+      1784,
+      1986,
+      1978
+    ],
+    "shortPagePercent": {
+      "5": 50,
+      "7": 50,
+      "9": 50
+    },
+    "clips": 4,
+    "emptyClips": 0,
+    "pages": 10,
+    "peakP95": 17,
+    "finalChars": 127,
+    "erased": 50,
+    "erasedPer100": 39.37,
+    "prefixShifts": 8,
+    "shortPages": {
+      "5": 5,
+      "7": 5,
+      "9": 5
+    },
+    "visibleMs": 50184.2,
+    "addedPerSecond": 3.23,
+    "removedPerSecond": 0.7,
+    "readingGapMs": {
+      "5": {
+        "mean": 1201.63,
+        "p95": 3000.3
+      },
+      "7": {
+        "mean": 784.49,
+        "p95": 2028.871
+      },
+      "9": {
+        "mean": 552.74,
+        "p95": 1489.189
+      }
+    },
+    "anchors": null,
+    "pairs": null,
+    "framesLate": 4,
+    "worstFeedMs": 45,
+    "maxFrameGapMs": 23.5,
+    "maxSyncRttMs": 0.218
+  },
+  {
+    "profile": "2B",
+    "ids": [
+      1889,
+      1784,
+      1986,
+      1978
+    ],
+    "shortPagePercent": {
+      "5": 50,
+      "7": 40,
+      "9": 40
+    },
+    "clips": 4,
+    "emptyClips": 0,
+    "pages": 10,
+    "peakP95": 17,
+    "finalChars": 110,
+    "erased": 92,
+    "erasedPer100": 83.64,
+    "prefixShifts": 3,
+    "shortPages": {
+      "5": 5,
+      "7": 4,
+      "9": 4
+    },
+    "visibleMs": 48949.7,
+    "addedPerSecond": 3.35,
+    "removedPerSecond": 1.1,
+    "readingGapMs": {
+      "5": {
+        "mean": 938.31,
+        "p95": 2983.3
+      },
+      "7": {
+        "mean": 619.01,
+        "p95": 2069.014
+      },
+      "9": {
+        "mean": 444.41,
+        "p95": 1561.078
+      }
+    },
+    "anchors": null,
+    "pairs": null,
+    "framesLate": 0,
+    "worstFeedMs": 5,
+    "maxFrameGapMs": 21.1,
+    "maxSyncRttMs": 0.241
+  }
+]

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LiveSub · 日语字幕对照</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#142233;background:#f4f6f8;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:auto;padding:30px 0}
+nav,.controls,.headline,.choose,.tag,header,.top{display:flex;align-items:center;gap:12px}
+nav,.headline,.top{justify-content:space-between}
+nav{padding-bottom:19px;border-bottom:1px solid #d9dfe5}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.6px;display:flex;align-items:center;gap:10px}
+nav small,footer,small{font-size:13px;color:#52647a}
+h1{font-size:clamp(22px,3vw,32px);letter-spacing:-.7px;line-height:1.25;margin:0}
+.headline{margin:26px 0 20px;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #d4dce4;border-radius:9px;padding:8px 13px}
+button:hover,select:hover{border-color:#879bae}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #4882ff}
+select{max-width:100%;font-size:14px;height:40px}
+#clip{width:360px;text-overflow:ellipsis}
+.choose{flex-wrap:wrap;max-width:100%;gap:9px}
+.examples{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:-4px 0 15px;color:#52647a;font-size:14px}
+.examples button{padding:5px 10px;color:#135e52}
+.examples button[aria-pressed="true"]{border-color:#387968;background:#e2f3ec}
+.examples[hidden]{display:none}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{background:#142235;border-radius:16px;overflow:hidden;padding:22px;color:#ebf1fc;min-width:0}
+article+article{background:#0e312e}
+article+article .tag,article+article b{color:#7cf0cf}
+.tag{font-weight:600;color:#c4d4f2;gap:7px}
+.tag:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor}
+.stage{height:145px;display:flex;align-items:center;justify-content:center}
+.caption{display:inline-block;text-align:center;white-space:normal;text-wrap:balance;line-height:1.4;overflow-wrap:anywhere;background:rgba(12,14,18,.86);box-shadow:0 2px 8px #0003,inset 0 0 0 1px #ffffff17;border-radius:11px;padding:9px 18px 10px;max-width:100%;font-size:clamp(18px,2.03vw,23px);font-weight:600;color:#fff}
+article+article .caption{text-align:left;margin-right:auto;margin-left:clamp(0px,50% - 128px,100% - 428px);min-width:0}
+.caption:empty{display:none}
+.stats{border-top:1px solid #ffffff26;padding-top:15px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#d2dbe5;font-size:13px}
+.stats button{color:inherit;padding:1px 0;background:transparent;border:none;font:inherit}
+.stats button:not(:disabled) b{border-bottom:1px dashed #ffffff70}
+.stats button:hover:not(:disabled) b{border-bottom-color:#fff}
+.stats button:disabled{cursor:default}
+.stats b{font-size:16px;color:#fff;font-weight:580;margin-left:5px}
+.sound,.ref{background:white;border:1px solid #e0e5eb;border-radius:16px;padding:20px 23px;margin-top:14px}
+.wave{position:relative;height:66px;cursor:pointer;margin:3px 0 15px}
+canvas,input{position:absolute;width:100%;height:100%;margin:0;inset:0}
+input{opacity:.001;cursor:pointer}
+.wave:focus-within{outline:2px solid #188367;border-radius:5px}
+.controls{flex-wrap:wrap;gap:8px}
+.controls button{font-size:14px}
+#play{background:#136b59;color:#fff;border-color:#136b59;min-width:99px;font-weight:600}
+#play:hover{background:#105444}
+#time{font-size:14px;color:#445468;margin:0 7px}
+#status{margin-left:auto}
+#rate{height:38px}
+.ref div{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.ref div[hidden]{display:none}.ref div:not([hidden])+div{padding-top:12px;margin-top:12px;border-top:1px solid #edf0f4}
+.ref span{color:#54667e;font-size:14px}
+p{margin:0}
+.ref p{font-size:16px;line-height:1.7}
+footer{margin-top:16px}
+a{color:#176858}
+@media(max-width:760px){main{padding:16px 0}.tracks{grid-template-columns:1fr;gap:10px}.stage{height:90px}article,.ref,.sound{padding:15px}.stats{padding-top:10px}.ref div{grid-template-columns:1fr;gap:4px}.headline{margin:16px 0}.choose{width:100%}#clip{width:100%}#status{margin-left:0}.stats b{font-size:14px}nav small{font-size:12px}}
+</style>
+<main>
+<nav><div class="brand"><svg aria-hidden="true" viewBox="0 0 35 35" width="33" height="33"><rect width="35" height="35" rx="10" fill="#136b59"/><path d="M8 16v4m5-10v15m5-18v21m5-16v11m5-8v5" stroke="#bcfbe9" stroke-width="2.6" stroke-linecap="round"/></svg>LiveSub</div><small>日语 → 简体中文　·　16 段原声回放</small></nav>
+<div class="headline"><h1>日语开口后，中文何时出现？</h1><div class="choose">
+<select id="clip" aria-label="录音"></select>
+<select id="model" aria-label="模型"><option value="0.8B">Qwen3.5 · 0.8B</option><option value="2B">Qwen3.5 · 2B</option></select>
+</div></div>
+<div class="examples" id="examples">
+<span>定位案例</span>
+<button data-clip="1972" data-model="2B">首词与漏译 · 羽毛</button>
+<button data-clip="1799" data-model="0.8B">星期 · 周三</button>
+<button data-clip="1795" data-model="2B">定稿混入日文 · 投票箱</button>
+<button data-clip="1749" data-model="2B">同音误识 · 统治者</button>
+<button data-clip="1776" data-model="0.8B">时长 · 一晚</button>
+</div>
+<section class="tracks" aria-label="记录的字幕">
+<article><div class="tag">第七轮</div><div class="stage"><div class="caption"></div></div><div class="stats"><button>首显<b></b></button><button>主题词<b></b></button></div></article>
+<article><div class="tag">第八轮</div><div class="stage"><div class="caption"></div></div><div class="stats"><button>首显<b></b></button><button>主题词<b></b></button></div></article>
+</section>
+<section class="sound">
+<div class="top"><strong>日语原声</strong><small id="status"></small></div>
+<div class="wave"><canvas width="1680" height="132"></canvas><input aria-label="播放进度" id="seek" type="range" min="0" max="1" step="0.001" value="0"></div>
+<div class="controls">
+<button id="play">▶ 播放</button><button id="start">回到开口前</button>
+<span id="time"></span>
+<select id="rate" aria-label="速度"><option value="0.5">0.5 ×</option><option value="0.75">0.75 ×</option><option selected value="1">1 ×</option><option value="1.25">1.25 ×</option></select>
+<button id="prev">上一条</button><button id="next">下一条</button>
+</div><audio preload="auto"></audio>
+</section>
+<section class="ref"><div id="note" hidden><span>回看提示</span><p></p></div><div><span>日语参考</span><p id="ja" lang="ja"></p></div><div><span>中文参考</span><p id="zh"></p></div></section>
+<footer>点时间可跳到对应字幕，拖动波形可查看改写和翻页。竖线标出估计的语音起点，初始位置提前 0.4 秒。只回放记录到的浮窗文字和显示时间，空白表示当时没有字幕。首显允许临时译文，主题词按预设词表匹配，两者都可能有误。页面按视窗宽度排版。<br>
+语料来自 Alexis Conneau 等人的 <a href="https://huggingface.co/datasets/google/fleurs">Google FLEURS</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。试听副本调整音量，转为 16 位 PCM 并在末尾补静音。评分使用原始录音。</footer>
+</main>
+<script>
+const clips = [/* RECORDINGS */]
+const $ = id => document.getElementById(id)
+const audio = document.querySelector('audio')
+const canvas = document.querySelector('canvas')
+const ctx = canvas.getContext('2d')
+const cards = [...document.querySelectorAll('article')]
+const list = $('clip'), model = $('model'), seek = $('seek')
+let entry, loadId = 0, raf
+for(const c of clips) list.add(new Option(c.group+' · '+c.id+'　'+c.zh.slice(0,16)+(c.zh.length>16?'…':''),list.length))
+function seconds(ms){return ms==null?'未命中':(ms/1000).toFixed(2)+' 秒'}
+function clock(n){return (n/1000).toFixed(2)+' s'}
+function render(){
+  const t=audio.currentTime*1000, length=Number(seek.max)*1000
+  const track=entry.tracks[model.value]
+  cards.forEach((card,i)=>{
+    const state=track[i].frames.findLast(f=>f[0]<=t)
+    const caption=card.querySelector('.caption')
+    if (caption.textContent!==(state?.[1]??'')) caption.textContent=state?.[1]??''
+  })
+  seek.value=audio.currentTime
+  $('time').textContent=clock(t)+' / '+clock(length)
+  $('status').textContent=t<entry.onset?'距开口 '+clock(entry.onset-t):'开口后 '+clock(t-entry.onset)
+  ctx.clearRect(0,0,canvas.width,canvas.height)
+  const px=canvas.width*t/length
+  entry.peaks.forEach((a,i)=>{
+    ctx.fillStyle=i*4<px?'#16896d':'#bfccd6'
+    const h=Math.max(3,Math.sqrt(a/22000)*110)
+    ctx.fillRect(i*4,66-h/2,2.7,h)
+  })
+  ctx.fillStyle='#ec813c'
+  ctx.fillRect(entry.onset*canvas.width/length,3,3,126)
+  ctx.fillStyle='#132839'
+  ctx.fillRect(px,0,3,132)
+}
+function paint(){render();if(!audio.paused)raf=requestAnimationFrame(paint)}
+function stats(){
+  for(const b of $('examples').querySelectorAll('button'))
+    b.setAttribute('aria-pressed',String(+b.dataset.clip===entry.id && b.dataset.model===model.value))
+  cards.forEach((card,i)=>{
+    const track=entry.tracks[model.value][i], b=card.querySelectorAll('b')
+    const moments=[track.first,track.topic]
+    moments.forEach((ms,k)=>{
+      const btn=b[k].parentElement
+      b[k].textContent=seconds(ms)
+      btn.disabled=ms==null
+      btn.title=ms==null?'本条未命中':'定位到这次显示'
+      btn.onclick=()=>{
+        audio.pause()
+        audio.currentTime=(entry.onset+ms+2)/1000
+        render()
+      }
+    })
+  })
+  render()
+}
+function openClip(){
+  const id=++loadId
+  audio.pause()
+  entry=clips[list.selectedIndex]
+  cards[1].querySelector('.tag').textContent=entry.version
+  const notes={
+    1972:'注意第一条中文与结束时的日语回退。首词很快，也可能没有中文定稿。',
+    1799:'日语“水曜日”指星期三。原声只说参加两项比赛，未提到获奖。留意两档模型最后的表述。',
+    1776:'开头的时间单位可以先读。留意后面数量和动作是否和原意一致。',
+    1749:'日语开头指统治者。注意听写误认为当事人后，后面的译文有没有纠正。',
+    1795:'先定位到主题词，再听到句末。注意“投票箱”的改写、漏掉的条件和残留的日文。',
+    1707:'比较“这里”“南非”和“旅游景点”出现的时间。'
+  }
+  $('note').hidden=!notes[entry.id]
+  $('note').querySelector('p').textContent=notes[entry.id]||''
+  $('ja').textContent=entry.ja
+  $('zh').textContent=entry.zh
+  $('play').disabled=true
+  seek.max=(entry.stop+150)/1000
+  audio.onloadedmetadata=()=>{
+    if(id!==loadId)return
+    audio.playbackRate=Number($('rate').value)
+    audio.currentTime=Math.max(0,entry.onset/1000-.4)
+    $('play').disabled=false
+    render()
+  }
+  audio.src='data:audio/wav;base64,'+entry.audio
+  stats()
+}
+audio.onplay=()=>{$('play').textContent='Ⅱ 暂停';cancelAnimationFrame(raf);paint()}
+audio.onpause=()=>{$('play').textContent='▶ 播放';cancelAnimationFrame(raf);render()}
+audio.onseeked=render
+audio.onerror=()=>{$('status').textContent='音频加载失败'}
+$('play').onclick=()=>{if(!audio.paused)audio.pause();else audio.play().catch(()=>{$('status').textContent='无法播放音频'})}
+$('rate').onchange=()=>audio.playbackRate=Number($('rate').value)
+$('start').onclick=()=>{audio.currentTime=Math.max(0,entry.onset/1000-.4);render()}
+seek.oninput=()=>{audio.currentTime=Number(seek.value);render()}
+$('next').onclick=()=>{list.selectedIndex=(list.selectedIndex+1)%clips.length;openClip()}
+$('prev').onclick=()=>{list.selectedIndex=(list.selectedIndex+clips.length-1)%clips.length;openClip()}
+list.onchange=openClip
+model.onchange=stats
+for(const b of $('examples').querySelectorAll('button')){
+  const index=clips.findIndex(c=>c.id===+b.dataset.clip)
+  if(index<0){b.remove();continue}
+  b.onclick=()=>{list.selectedIndex=index;model.value=b.dataset.model;openClip()}
+}
+$('examples').hidden=!$('examples').querySelector('button')
+if(clips.length) openClip()
+else document.querySelector('main').textContent='请用 review.py 生成包含音频和字幕轨迹的本地对照页。'
+</script>
+</html>

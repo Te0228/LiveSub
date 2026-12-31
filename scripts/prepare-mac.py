@@ -29,6 +29,12 @@ PROFILES = {
     ),
 }
 LLAMA_REV = "f74e2fa6a31cc33ab4ee4ae516641cfe62df3924"
+JAPANESE_REPO = "csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17"
+JAPANESE_REVISION = "2365baeacb507f821a0c8120fcee3d484dba7a07"
+JAPANESE_FILES = {
+    "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+    "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+}
 
 
 def server():
@@ -115,6 +121,20 @@ def server():
                 )
 
 
+def prepare_japanese_model(endpoint):
+    model_dir = ROOT / "resources/models/sensevoice-ja"
+    model_dir.mkdir(parents=True, exist_ok=True)
+    base_url = f"{endpoint}/{JAPANESE_REPO}/resolve/{JAPANESE_REVISION}"
+    for filename, expected in JAPANESE_FILES.items():
+        target = model_dir / filename
+        if target.is_file() and english.file_sha256(target) == expected:
+            print(f"Reusing Japanese {filename} (SHA256 verified)", flush=True)
+            continue
+        print(f"Downloading Japanese {filename}", flush=True)
+        english.download_checked(f"{base_url}/{filename}", target, expected)
+    print(f"Japanese SenseVoice model verified in {model_dir}", flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=PROFILES, nargs="?", default="0.8B")
@@ -122,8 +142,9 @@ def main():
     server()
     if english.main():
         return 1
-    repo, revision, filename, sha = PROFILES[profile]
     endpoint = (os.environ.get("HF_ENDPOINT") or "https://huggingface.co").rstrip("/")
+    prepare_japanese_model(endpoint)
+    repo, revision, filename, sha = PROFILES[profile]
     model = ROOT / "resources/models/qwen" / filename
     model.parent.mkdir(parents=True, exist_ok=True)
     if not model.is_file() or english.file_sha256(model) != sha:

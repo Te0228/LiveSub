@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1278,
+      "p95": 2797
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1422,
+      "p95": 2997
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 1278,
+      "p95": 2930
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3766,
+      "p95": 5733
+    },
+    "finalPages": {
+      "total": 26,
+      "visible": 18,
+      "readable": 14
+    },
+    "topicHits": 16,
+    "checks": 24,
+    "translationRequests": 59,
+    "pages": 24,
+    "shortPages": {
+      "5": 15,
+      "7": 5,
+      "9": 3
+    },
+    "shortPct": {
+      "5": 62.5,
+      "7": 20.83,
+      "9": 12.5
+    },
+    "erasedPer100": 70.65,
+    "shifts": 22,
+    "cer": 7.27,
+    "chrFpp": 16.02,
+    "bleu": 12.6,
+    "sourceOnly": 0,
+    "finalSegments": 12,
+    "empty": 0,
+    "worstFeedMs": 51,
+    "lateFrames": 2,
+    "details": [
+      {
+        "id": 1941,
+        "firstReadMs": 478,
+        "firstDrawMs": 1387,
+        "firstTranslation": "这样的夫妻",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          1387,
+          3570,
+          7337
+        ],
+        "longestUpdateGapMs": 3766,
+        "requests": 3
+      },
+      {
+        "id": 1829,
+        "firstReadMs": 540,
+        "firstDrawMs": 722,
+        "firstTranslation": "税收",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          722,
+          3856,
+          null
+        ],
+        "longestUpdateGapMs": 3634,
+        "requests": 10
+      },
+      {
+        "id": 1795,
+        "firstReadMs": -251,
+        "firstDrawMs": 2669,
+        "firstTranslation": "自 1988 年以来",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 4117,
+        "requests": 12
+      },
+      {
+        "id": 1707,
+        "firstReadMs": 236,
+        "firstDrawMs": 2797,
+        "firstTranslation": "这里是南非的主要旅游景点。",
+        "dispatchToDrawMs": 3,
+        "anchorMs": [
+          2797,
+          2797,
+          null
+        ],
+        "longestUpdateGapMs": 5733,
+        "requests": 5
+      },
+      {
+        "id": 1776,
+        "firstReadMs": 457,
+        "firstDrawMs": 888,
+        "firstTranslation": "一夜",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          888,
+          6421,
+          2623
+        ],
+        "longestUpdateGapMs": 2149,
+        "requests": 7
+      },
+      {
+        "id": 1749,
+        "firstReadMs": 516,
+        "firstDrawMs": 931,
+        "firstTranslation": "当事人",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          2930,
+          5197,
+          9746
+        ],
+        "longestUpdateGapMs": 2267,
+        "requests": 7
+      },
+      {
+        "id": 1782,
+        "firstReadMs": 221,
+        "firstDrawMs": 1278,
+        "firstTranslation": "此外，各王朝",
+        "dispatchToDrawMs": 7,
+        "anchorMs": [
+          1278,
+          null,
+          11861
+        ],
+        "longestUpdateGapMs": 3817,
+        "requests": 9
+      },
+      {
+        "id": 1765,
+        "firstReadMs": 506,
+        "firstDrawMs": 2573,
+        "firstTranslation": "1537 年，阿苏尼翁建立。",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          null,
+          null,
+          12156
+        ],
+        "longestUpdateGapMs": 5233,
+        "requests": 6
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1299,
+      "p95": 3675
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1501,
+      "p95": 4071
+    },
+    "firstTopicMs": {
+      "n": 7,
+      "p50": 1457,
+      "p95": 9582
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3982,
+      "p95": 6466
+    },
+    "finalPages": {
+      "total": 25,
+      "visible": 16,
+      "readable": 14
+    },
+    "topicHits": 20,
+    "checks": 24,
+    "translationRequests": 64,
+    "pages": 23,
+    "shortPages": {
+      "5": 14,
+      "7": 2,
+      "9": 2
+    },
+    "shortPct": {
+      "5": 60.87,
+      "7": 8.7,
+      "9": 8.7
+    },
+    "erasedPer100": 55.22,
+    "shifts": 10,
+    "cer": 7.27,
+    "chrFpp": 17.64,
+    "bleu": 14.91,
+    "sourceOnly": 0,
+    "finalSegments": 12,
+    "empty": 0,
+    "worstFeedMs": 10,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1941,
+        "firstReadMs": 458,
+        "firstDrawMs": 1457,
+        "firstTranslation": "这样的夫妻",
+        "dispatchToDrawMs": 10,
+        "anchorMs": [
+          1457,
+          3623,
+          7491
+        ],
+        "longestUpdateGapMs": 3867,
+        "requests": 3
+      },
+      {
+        "id": 1829,
+        "firstReadMs": 536,
+        "firstDrawMs": 801,
+        "firstTranslation": "税收",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          801,
+          3934,
+          10517
+        ],
+        "longestUpdateGapMs": 3500,
+        "requests": 7
+      },
+      {
+        "id": 1795,
+        "firstReadMs": -255,
+        "firstDrawMs": 3116,
+        "firstTranslation": "1988 年以后的投票",
+        "dispatchToDrawMs": 18,
+        "anchorMs": [
+          9582,
+          9582,
+          null
+        ],
+        "longestUpdateGapMs": 6466,
+        "requests": 15
+      },
+      {
+        "id": 1707,
+        "firstReadMs": 232,
+        "firstDrawMs": 2884,
+        "firstTranslation": "这里是南非的主要旅游景点",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          2884,
+          2884,
+          null
+        ],
+        "longestUpdateGapMs": 5750,
+        "requests": 5
+      },
+      {
+        "id": 1776,
+        "firstReadMs": 456,
+        "firstDrawMs": 946,
+        "firstTranslation": "一夜",
+        "dispatchToDrawMs": 10,
+        "anchorMs": [
+          946,
+          6295,
+          6295
+        ],
+        "longestUpdateGapMs": 3982,
+        "requests": 8
+      },
+      {
+        "id": 1749,
+        "firstReadMs": 512,
+        "firstDrawMs": 1010,
+        "firstTranslation": "当事人",
+        "dispatchToDrawMs": 10,
+        "anchorMs": [
+          3060,
+          5527,
+          11793
+        ],
+        "longestUpdateGapMs": 3617,
+        "requests": 9
+      },
+      {
+        "id": 1782,
+        "firstReadMs": 220,
+        "firstDrawMs": 1299,
+        "firstTranslation": "此外各王朝",
+        "dispatchToDrawMs": 3,
+        "anchorMs": [
+          1299,
+          null,
+          12732
+        ],
+        "longestUpdateGapMs": 4017,
+        "requests": 10
+      },
+      {
+        "id": 1765,
+        "firstReadMs": 501,
+        "firstDrawMs": 3675,
+        "firstTranslation": "1537 年，阿松西翁被设立。",
+        "dispatchToDrawMs": 16,
+        "anchorMs": [
+          null,
+          12225,
+          12225
+        ],
+        "longestUpdateGapMs": 6350,
+        "requests": 7
+      }
+    ]
+  }
+]

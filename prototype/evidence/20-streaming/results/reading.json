@@ -1,0 +1,83 @@
+{
+  "5": {
+    "index": {
+      "absent": 108,
+      "repeated": 2,
+      "complete": 28
+    },
+    "restart": {
+      "absent": 109,
+      "repeated": 5,
+      "complete": 28
+    },
+    "reset": {
+      "absent": 109,
+      "repeated": 2,
+      "complete": 28
+    },
+    "textOnly": {
+      "absent": 109,
+      "repeated": 2,
+      "complete": 28
+    },
+    "visible": {
+      "absent": 109,
+      "repeated": 2,
+      "complete": 28
+    }
+  },
+  "7": {
+    "index": {
+      "absent": 74,
+      "repeated": 2,
+      "complete": 41
+    },
+    "restart": {
+      "absent": 32,
+      "repeated": 14,
+      "complete": 75
+    },
+    "reset": {
+      "absent": 41,
+      "repeated": 6,
+      "complete": 66
+    },
+    "textOnly": {
+      "absent": 43,
+      "repeated": 5,
+      "complete": 64
+    },
+    "visible": {
+      "absent": 43,
+      "repeated": 5,
+      "complete": 64
+    }
+  },
+  "9": {
+    "index": {
+      "absent": 63,
+      "repeated": 3,
+      "complete": 47
+    },
+    "restart": {
+      "absent": 27,
+      "repeated": 21,
+      "complete": 80
+    },
+    "reset": {
+      "absent": 35,
+      "repeated": 10,
+      "complete": 72
+    },
+    "textOnly": {
+      "absent": 36,
+      "repeated": 9,
+      "complete": 71
+    },
+    "visible": {
+      "absent": 36,
+      "repeated": 9,
+      "complete": 71
+    }
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "simulation": {
+    "crossed": {
+      "both": 146,
+      "gained": 33,
+      "lost": 5,
+      "neither": 10
+    },
+    "differences": [
+      {
+        "id": 1986,
+        "profile": "0.8B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "无法察觉的Team拉森拉法斯特",
+        "label": "gained"
+      },
+      {
+        "id": 1803,
+        "profile": "0.8B",
+        "segment": 11,
+        "chunk": 1,
+        "text": "产生一种奇特的质感",
+        "label": "gained"
+      },
+      {
+        "id": 1784,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 2,
+        "text": "北欧传说称",
+        "label": "gained"
+      },
+      {
+        "id": 1784,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 3,
+        "text": "赤毛的艾里克因杀人罪被冰岛流放",
+        "label": "gained"
+      },
+      {
+        "id": 1775,
+        "profile": "2B",
+        "segment": 17,
+        "chunk": 0,
+        "text": "视频录制利用仅持续数毫秒",
+        "label": "gained"
+      },
+      {
+        "id": 1686,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "该结果表明",
+        "label": "gained"
+      },
+      {
+        "id": 1956,
+        "profile": "0.8B",
+        "segment": 9,
+        "chunk": 0,
+        "text": "船舶是跨越海洋",
+        "label": "gained"
+      },
+      {
+        "id": 1973,
+        "profile": "0.8B",
+        "segment": 19,
+        "chunk": 0,
+        "text": "然而赤道附近数日与北高移度热带",
+        "label": "gained"
+      },
+      {
+        "id": 1973,
+        "profile": "0.8B",
+        "segment": 19,
+        "chunk": 1,
+        "text": "地区常年高温且伴随强烈日照",
+        "label": "gained"
+      },
+      {
+        "id": 1686,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "该结果可能通向一个通过组织协作",
+        "label": "gained"
+      },
+      {
+        "id": 1766,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "原子核内含有不稳定的原子核的原子",
+        "label": "gained"
+      },
+      {
+        "id": 1973,
+        "profile": "2B",
+        "segment": 19,
+        "chunk": 0,
+        "text": "然而位于赤道附近且北高南低的",
+        "label": "gained"
+      },
+      {
+        "id": 1749,
+        "profile": "0.8B",
+        "segment": 17,
+        "chunk": 1,
+        "text": "他们是在1940年与德国达成和平",
+        "label": "gained"
+      },
+      {
+        "id": 1782,
+        "profile": "0.8B",
+        "segment": 21,
+        "chunk": 1,
+        "text": "这些时代中最著名的是三国时代",
+        "label": "gained"
+      },
+      {
+        "id": 1765,
+        "profile": "0.8B",
+        "segment": 23,
+        "chunk": 0,
+        "text": "自1537年阿苏斯（Assunción）",
+        "label": "gained"
+      },
+      {
+        "id": 1829,
+        "profile": "2B",
+        "segment": 4,
+        "chunk": 1,
+        "text": "旅行者可以特别在酒类",
+        "label": "gained"
+      },
+      {
+        "id": 1795,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "自1988年以降投票箱（封筒）",
+        "label": "gained"
+      },
+      {
+        "id": 1795,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 2,
+        "text": "有権者以外封筒追加禁止",
+        "label": "lost"
+      },
+      {
+        "id": 1749,
+        "profile": "2B",
+        "segment": 17,
+        "chunk": 1,
+        "text": "1940年法国人并未与德国军队",
+        "label": "gained"
+      },
+      {
+        "id": 1782,
+        "profile": "2B",
+        "segment": 21,
+        "chunk": 2,
+        "text": "在这些时代中",
+        "label": "gained"
+      },
+      {
+        "id": 1765,
+        "profile": "2B",
+        "segment": 23,
+        "chunk": 0,
+        "text": "自1537年创立阿松西翁以来",
+        "label": "gained"
+      },
+      {
+        "id": 1954,
+        "profile": "0.8B",
+        "segment": 11,
+        "chunk": 0,
+        "text": "他们的防守技术娴熟防守意识强",
+        "label": "gained"
+      },
+      {
+        "id": 1967,
+        "profile": "0.8B",
+        "segment": 13,
+        "chunk": 0,
+        "text": "刘涛要求首相在讨论关于保守岛的",
+        "label": "gained"
+      },
+      {
+        "id": 1799,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "在水曜日的赛事之后",
+        "label": "gained"
+      },
+      {
+        "id": 1967,
+        "profile": "2B",
+        "segment": 13,
+        "chunk": 0,
+        "text": "莱顿先生要求与首相会谈",
+        "label": "gained"
+      },
+      {
+        "id": 1850,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "这样若接入日本广播联盟",
+        "label": "gained"
+      },
+      {
+        "id": 1850,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 1,
+        "text": "则82118211",
+        "label": "lost"
+      },
+      {
+        "id": 1866,
+        "profile": "0.8B",
+        "segment": 5,
+        "chunk": 0,
+        "text": "大多数骑手穿着带有厚底和光滑脚踝",
+        "label": "gained"
+      },
+      {
+        "id": 1866,
+        "profile": "0.8B",
+        "segment": 5,
+        "chunk": 1,
+        "text": "的窄靴",
+        "label": "lost"
+      },
+      {
+        "id": 1850,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "由此若该站点配备82118211号",
+        "label": "gained"
+      },
+      {
+        "id": 1850,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 1,
+        "text": "卫星则无需额外配置",
+        "label": "lost"
+      },
+      {
+        "id": 1866,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 0,
+        "text": "首先所有乘客的脚都踩在光滑的",
+        "label": "gained"
+      },
+      {
+        "id": 1866,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 1,
+        "text": "鞋底很窄的条马靴上",
+        "label": "lost"
+      },
+      {
+        "id": 1898,
+        "profile": "0.8B",
+        "segment": 3,
+        "chunk": 1,
+        "text": "第二点我们假装是依据法律理由",
+        "label": "gained"
+      },
+      {
+        "id": 1898,
+        "profile": "2B",
+        "segment": 3,
+        "chunk": 2,
+        "text": "二是说这是法律上的理由",
+        "label": "gained"
+      },
+      {
+        "id": 1898,
+        "profile": "2B",
+        "segment": 3,
+        "chunk": 3,
+        "text": "二是假装在倾听我们谈话",
+        "label": "gained"
+      },
+      {
+        "id": 1825,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "若要在实地体验",
+        "label": "gained"
+      },
+      {
+        "id": 1825,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "必须尽快抵达营地",
+        "label": "gained"
+      }
+    ]
+  },
+  "electron": {
+    "crossed": {
+      "both": 146,
+      "gained": 33,
+      "lost": 5,
+      "neither": 10
+    },
+    "differences": [
+      {
+        "id": 1986,
+        "profile": "0.8B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "无法察觉的Team拉森拉法斯特",
+        "label": "gained"
+      },
+      {
+        "id": 1803,
+        "profile": "0.8B",
+        "segment": 11,
+        "chunk": 1,
+        "text": "产生一种奇特的质感",
+        "label": "gained"
+      },
+      {
+        "id": 1784,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 2,
+        "text": "北欧传说称",
+        "label": "gained"
+      },
+      {
+        "id": 1784,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 3,
+        "text": "赤毛的艾里克因杀人罪被冰岛流放",
+        "label": "gained"
+      },
+      {
+        "id": 1775,
+        "profile": "2B",
+        "segment": 17,
+        "chunk": 0,
+        "text": "视频录制利用仅持续数毫秒",
+        "label": "gained"
+      },
+      {
+        "id": 1686,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "该结果表明",
+        "label": "gained"
+      },
+      {
+        "id": 1956,
+        "profile": "0.8B",
+        "segment": 9,
+        "chunk": 0,
+        "text": "船舶是跨越海洋",
+        "label": "gained"
+      },
+      {
+        "id": 1973,
+        "profile": "0.8B",
+        "segment": 19,
+        "chunk": 0,
+        "text": "然而赤道附近数日与北高移度热带",
+        "label": "gained"
+      },
+      {
+        "id": 1973,
+        "profile": "0.8B",
+        "segment": 19,
+        "chunk": 1,
+        "text": "地区常年高温且伴随强烈日照",
+        "label": "gained"
+      },
+      {
+        "id": 1686,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "该结果可能通向一个通过组织协作",
+        "label": "gained"
+      },
+      {
+        "id": 1766,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "原子核内含有不稳定的原子核的原子",
+        "label": "gained"
+      },
+      {
+        "id": 1973,
+        "profile": "2B",
+        "segment": 19,
+        "chunk": 0,
+        "text": "然而位于赤道附近且北高南低的",
+        "label": "gained"
+      },
+      {
+        "id": 1749,
+        "profile": "0.8B",
+        "segment": 17,
+        "chunk": 1,
+        "text": "他们是在1940年与德国达成和平",
+        "label": "gained"
+      },
+      {
+        "id": 1782,
+        "profile": "0.8B",
+        "segment": 21,
+        "chunk": 1,
+        "text": "这些时代中最著名的是三国时代",
+        "label": "gained"
+      },
+      {
+        "id": 1765,
+        "profile": "0.8B",
+        "segment": 23,
+        "chunk": 0,
+        "text": "自1537年阿苏斯（Assunción）",
+        "label": "gained"
+      },
+      {
+        "id": 1829,
+        "profile": "2B",
+        "segment": 4,
+        "chunk": 1,
+        "text": "旅行者可以特别在酒类",
+        "label": "gained"
+      },
+      {
+        "id": 1795,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "自1988年以降投票箱（封筒）",
+        "label": "gained"
+      },
+      {
+        "id": 1795,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 2,
+        "text": "有権者以外封筒追加禁止",
+        "label": "lost"
+      },
+      {
+        "id": 1749,
+        "profile": "2B",
+        "segment": 17,
+        "chunk": 1,
+        "text": "1940年法国人并未与德国军队",
+        "label": "gained"
+      },
+      {
+        "id": 1782,
+        "profile": "2B",
+        "segment": 21,
+        "chunk": 2,
+        "text": "在这些时代中",
+        "label": "gained"
+      },
+      {
+        "id": 1765,
+        "profile": "2B",
+        "segment": 23,
+        "chunk": 0,
+        "text": "自1537年创立阿松西翁以来",
+        "label": "gained"
+      },
+      {
+        "id": 1954,
+        "profile": "0.8B",
+        "segment": 11,
+        "chunk": 0,
+        "text": "他们的防守技术娴熟防守意识强",
+        "label": "gained"
+      },
+      {
+        "id": 1967,
+        "profile": "0.8B",
+        "segment": 13,
+        "chunk": 0,
+        "text": "刘涛要求首相在讨论关于保守岛的",
+        "label": "gained"
+      },
+      {
+        "id": 1799,
+        "profile": "2B",
+        "segment": 7,
+        "chunk": 0,
+        "text": "在水曜日的赛事之后",
+        "label": "gained"
+      },
+      {
+        "id": 1967,
+        "profile": "2B",
+        "segment": 13,
+        "chunk": 0,
+        "text": "莱顿先生要求与首相会谈",
+        "label": "gained"
+      },
+      {
+        "id": 1850,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "这样若接入日本广播联盟",
+        "label": "gained"
+      },
+      {
+        "id": 1850,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 1,
+        "text": "则82118211",
+        "label": "lost"
+      },
+      {
+        "id": 1866,
+        "profile": "0.8B",
+        "segment": 5,
+        "chunk": 0,
+        "text": "大多数骑手穿着带有厚底和光滑脚踝",
+        "label": "gained"
+      },
+      {
+        "id": 1866,
+        "profile": "0.8B",
+        "segment": 5,
+        "chunk": 1,
+        "text": "的窄靴",
+        "label": "lost"
+      },
+      {
+        "id": 1850,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "由此若该站点配备82118211号",
+        "label": "gained"
+      },
+      {
+        "id": 1850,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 1,
+        "text": "卫星则无需额外配置",
+        "label": "lost"
+      },
+      {
+        "id": 1866,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 0,
+        "text": "首先所有乘客的脚都踩在光滑的",
+        "label": "gained"
+      },
+      {
+        "id": 1866,
+        "profile": "2B",
+        "segment": 5,
+        "chunk": 1,
+        "text": "鞋底很窄的条马靴上",
+        "label": "lost"
+      },
+      {
+        "id": 1898,
+        "profile": "0.8B",
+        "segment": 3,
+        "chunk": 1,
+        "text": "第二点我们假装是依据法律理由",
+        "label": "gained"
+      },
+      {
+        "id": 1898,
+        "profile": "2B",
+        "segment": 3,
+        "chunk": 2,
+        "text": "二是说这是法律上的理由",
+        "label": "gained"
+      },
+      {
+        "id": 1898,
+        "profile": "2B",
+        "segment": 3,
+        "chunk": 3,
+        "text": "二是假装在倾听我们谈话",
+        "label": "gained"
+      },
+      {
+        "id": 1825,
+        "profile": "0.8B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "若要在实地体验",
+        "label": "gained"
+      },
+      {
+        "id": 1825,
+        "profile": "2B",
+        "segment": 2,
+        "chunk": 0,
+        "text": "必须尽快抵达营地",
+        "label": "gained"
+      }
+    ]
+  }
+}

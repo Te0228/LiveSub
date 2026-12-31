@@ -1,0 +1,642 @@
+[
+  {
+    "id": 1928,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 864,
+    "noPaint": 857,
+    "halfWait": 807.0,
+    "sourceOnly": 743
+  },
+  {
+    "id": 1764,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 612,
+    "noPaint": 605,
+    "halfWait": 577.0,
+    "sourceOnly": 535
+  },
+  {
+    "id": 1800,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 372,
+    "noPaint": 367,
+    "halfWait": 332.5,
+    "sourceOnly": 288
+  },
+  {
+    "id": 1845,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 780,
+    "noPaint": 773,
+    "halfWait": 721.5,
+    "sourceOnly": 656
+  },
+  {
+    "id": 1901,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 702,
+    "noPaint": 696,
+    "halfWait": 650.0,
+    "sourceOnly": 592
+  },
+  {
+    "id": 1857,
+    "profile": "0.8B",
+    "grade": "B",
+    "limit": 369.0,
+    "observed": 226,
+    "noPaint": 223,
+    "halfWait": 216.5,
+    "sourceOnly": 204
+  },
+  {
+    "id": 1949,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 539,
+    "noPaint": 537,
+    "halfWait": 514.5,
+    "sourceOnly": 488
+  },
+  {
+    "id": 1882,
+    "profile": "0.8B",
+    "grade": "D",
+    "limit": 369.0,
+    "observed": 406,
+    "noPaint": 390,
+    "halfWait": 384.5,
+    "sourceOnly": 347
+  },
+  {
+    "id": 1794,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 374,
+    "noPaint": 373,
+    "halfWait": 351.5,
+    "sourceOnly": 328
+  },
+  {
+    "id": 1808,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 631,
+    "noPaint": 624,
+    "halfWait": 594.5,
+    "sourceOnly": 551
+  },
+  {
+    "id": 1825,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 655,
+    "noPaint": 641,
+    "halfWait": 603.0,
+    "sourceOnly": 537
+  },
+  {
+    "id": 1898,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 1048,
+    "noPaint": 1035,
+    "halfWait": 960.5,
+    "sourceOnly": 860
+  },
+  {
+    "id": 1671,
+    "profile": "0.8B",
+    "grade": "D",
+    "limit": 369.0,
+    "observed": 446,
+    "noPaint": 442,
+    "halfWait": 420.5,
+    "sourceOnly": 391
+  },
+  {
+    "id": 1910,
+    "profile": "0.8B",
+    "grade": "D",
+    "limit": 369.0,
+    "observed": 640,
+    "noPaint": 634,
+    "halfWait": 486.0,
+    "sourceOnly": 326
+  },
+  {
+    "id": 1801,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 474,
+    "noPaint": 470,
+    "halfWait": 461.0,
+    "sourceOnly": 444
+  },
+  {
+    "id": 1669,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 428,
+    "noPaint": 419,
+    "halfWait": 408.0,
+    "sourceOnly": 379
+  },
+  {
+    "id": 1930,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 183,
+    "noPaint": 169,
+    "halfWait": 161.5,
+    "sourceOnly": 126
+  },
+  {
+    "id": 1964,
+    "profile": "0.8B",
+    "grade": "D",
+    "limit": 369.0,
+    "observed": 397,
+    "noPaint": 382,
+    "halfWait": 386.0,
+    "sourceOnly": 360
+  },
+  {
+    "id": 1991,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 730,
+    "noPaint": 725,
+    "halfWait": 630.5,
+    "sourceOnly": 526
+  },
+  {
+    "id": 2006,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 380,
+    "noPaint": 374,
+    "halfWait": 342.5,
+    "sourceOnly": 299
+  },
+  {
+    "id": 1662,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 563,
+    "noPaint": 546,
+    "halfWait": 541.0,
+    "sourceOnly": 502
+  },
+  {
+    "id": 1695,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 349,
+    "noPaint": 348,
+    "halfWait": 311.0,
+    "sourceOnly": 272
+  },
+  {
+    "id": 1760,
+    "profile": "0.8B",
+    "grade": "D",
+    "limit": 369.0,
+    "observed": 1764,
+    "noPaint": 1760,
+    "halfWait": 1519.0,
+    "sourceOnly": 1270
+  },
+  {
+    "id": 1762,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 604,
+    "noPaint": 600,
+    "halfWait": 555.5,
+    "sourceOnly": 503
+  },
+  {
+    "id": 1933,
+    "profile": "0.8B",
+    "grade": "B",
+    "limit": 369.0,
+    "observed": 459,
+    "noPaint": 450,
+    "halfWait": 448.0,
+    "sourceOnly": 428
+  },
+  {
+    "id": 1823,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 429,
+    "noPaint": 428,
+    "halfWait": 404.5,
+    "sourceOnly": 379
+  },
+  {
+    "id": 1767,
+    "profile": "0.8B",
+    "grade": "B",
+    "limit": 369.0,
+    "observed": 520,
+    "noPaint": 510,
+    "halfWait": 470.5,
+    "sourceOnly": 411
+  },
+  {
+    "id": 1770,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 212,
+    "noPaint": 195,
+    "halfWait": 187.0,
+    "sourceOnly": 145
+  },
+  {
+    "id": 1851,
+    "profile": "0.8B",
+    "grade": "C",
+    "limit": 369.0,
+    "observed": 1017,
+    "noPaint": 1001,
+    "halfWait": 797.5,
+    "sourceOnly": 562
+  },
+  {
+    "id": 1835,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 393,
+    "noPaint": 390,
+    "halfWait": 362.5,
+    "sourceOnly": 329
+  },
+  {
+    "id": 1692,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 310,
+    "noPaint": 295,
+    "halfWait": 259.5,
+    "sourceOnly": 194
+  },
+  {
+    "id": 1883,
+    "profile": "0.8B",
+    "grade": "A",
+    "limit": 369.0,
+    "observed": 676,
+    "noPaint": 669,
+    "halfWait": 629.0,
+    "sourceOnly": 575
+  },
+  {
+    "id": 1928,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 5162,
+    "noPaint": 5150,
+    "halfWait": 4441.5,
+    "sourceOnly": 3709
+  },
+  {
+    "id": 1764,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 1231,
+    "noPaint": 1215,
+    "halfWait": 1147.0,
+    "sourceOnly": 1047
+  },
+  {
+    "id": 1800,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 370,
+    "noPaint": 368,
+    "halfWait": 329.5,
+    "sourceOnly": 287
+  },
+  {
+    "id": 1845,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 800,
+    "noPaint": 791,
+    "halfWait": 731.5,
+    "sourceOnly": 654
+  },
+  {
+    "id": 1901,
+    "profile": "2B",
+    "grade": "C",
+    "limit": 391.5,
+    "observed": 736,
+    "noPaint": 728,
+    "halfWait": 669.5,
+    "sourceOnly": 595
+  },
+  {
+    "id": 1857,
+    "profile": "2B",
+    "grade": "B",
+    "limit": 391.5,
+    "observed": 225,
+    "noPaint": 224,
+    "halfWait": 214.0,
+    "sourceOnly": 202
+  },
+  {
+    "id": 1949,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 577,
+    "noPaint": 561,
+    "halfWait": 542.0,
+    "sourceOnly": 491
+  },
+  {
+    "id": 1882,
+    "profile": "2B",
+    "grade": "D",
+    "limit": 391.5,
+    "observed": 425,
+    "noPaint": 424,
+    "halfWait": 387.0,
+    "sourceOnly": 348
+  },
+  {
+    "id": 1794,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 405,
+    "noPaint": 392,
+    "halfWait": 373.5,
+    "sourceOnly": 329
+  },
+  {
+    "id": 1808,
+    "profile": "2B",
+    "grade": "C",
+    "limit": 391.5,
+    "observed": 645,
+    "noPaint": 635,
+    "halfWait": 603.0,
+    "sourceOnly": 551
+  },
+  {
+    "id": 1825,
+    "profile": "2B",
+    "grade": "C",
+    "limit": 391.5,
+    "observed": 654,
+    "noPaint": 648,
+    "halfWait": 599.5,
+    "sourceOnly": 539
+  },
+  {
+    "id": 1898,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 1614,
+    "noPaint": 1599,
+    "halfWait": 1244.0,
+    "sourceOnly": 859
+  },
+  {
+    "id": 1671,
+    "profile": "2B",
+    "grade": "D",
+    "limit": 391.5,
+    "observed": 549,
+    "noPaint": 532,
+    "halfWait": 479.0,
+    "sourceOnly": 392
+  },
+  {
+    "id": 1910,
+    "profile": "2B",
+    "grade": "C",
+    "limit": 391.5,
+    "observed": 791,
+    "noPaint": 781,
+    "halfWait": 703.0,
+    "sourceOnly": 605
+  },
+  {
+    "id": 1801,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 475,
+    "noPaint": 464,
+    "halfWait": 463.5,
+    "sourceOnly": 441
+  },
+  {
+    "id": 1669,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 479,
+    "noPaint": 478,
+    "halfWait": 411.5,
+    "sourceOnly": 343
+  },
+  {
+    "id": 1930,
+    "profile": "2B",
+    "grade": "C",
+    "limit": 391.5,
+    "observed": 169,
+    "noPaint": 166,
+    "halfWait": 151.0,
+    "sourceOnly": 130
+  },
+  {
+    "id": 1964,
+    "profile": "2B",
+    "grade": "D",
+    "limit": 391.5,
+    "observed": 389,
+    "noPaint": 380,
+    "halfWait": 379.5,
+    "sourceOnly": 361
+  },
+  {
+    "id": 1991,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 793,
+    "noPaint": 783,
+    "halfWait": 666.5,
+    "sourceOnly": 530
+  },
+  {
+    "id": 2006,
+    "profile": "2B",
+    "grade": "C",
+    "limit": 391.5,
+    "observed": 415,
+    "noPaint": 406,
+    "halfWait": 362.5,
+    "sourceOnly": 301
+  },
+  {
+    "id": 1662,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 629,
+    "noPaint": 617,
+    "halfWait": 569.0,
+    "sourceOnly": 497
+  },
+  {
+    "id": 1695,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 997,
+    "noPaint": 991,
+    "halfWait": 865.0,
+    "sourceOnly": 727
+  },
+  {
+    "id": 1760,
+    "profile": "2B",
+    "grade": "D",
+    "limit": 391.5,
+    "observed": 1816,
+    "noPaint": 1811,
+    "halfWait": 1545.5,
+    "sourceOnly": 1270
+  },
+  {
+    "id": 1762,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 635,
+    "noPaint": 626,
+    "halfWait": 574.5,
+    "sourceOnly": 505
+  },
+  {
+    "id": 1933,
+    "profile": "2B",
+    "grade": "B",
+    "limit": 391.5,
+    "observed": 504,
+    "noPaint": 492,
+    "halfWait": 471.0,
+    "sourceOnly": 426
+  },
+  {
+    "id": 1823,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 1009,
+    "noPaint": 998,
+    "halfWait": 795.5,
+    "sourceOnly": 571
+  },
+  {
+    "id": 1767,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 768,
+    "noPaint": 763,
+    "halfWait": 694.5,
+    "sourceOnly": 616
+  },
+  {
+    "id": 1770,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 210,
+    "noPaint": 198,
+    "halfWait": 178.0,
+    "sourceOnly": 134
+  },
+  {
+    "id": 1851,
+    "profile": "2B",
+    "grade": "C",
+    "limit": 391.5,
+    "observed": 998,
+    "noPaint": 989,
+    "halfWait": 784.0,
+    "sourceOnly": 561
+  },
+  {
+    "id": 1835,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 427,
+    "noPaint": 413,
+    "halfWait": 382.5,
+    "sourceOnly": 324
+  },
+  {
+    "id": 1692,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 299,
+    "noPaint": 296,
+    "halfWait": 249.0,
+    "sourceOnly": 196
+  },
+  {
+    "id": 1883,
+    "profile": "2B",
+    "grade": "A",
+    "limit": 391.5,
+    "observed": 718,
+    "noPaint": 702,
+    "halfWait": 655.0,
+    "sourceOnly": 576
+  }
+]

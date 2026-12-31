@@ -1,0 +1,258 @@
+{
+  "index": {
+    "absent": {
+      "delta": -0.7368,
+      "interval": [
+        -1.0263,
+        -0.4474
+      ],
+      "fewer": 17,
+      "same": 21,
+      "more": 0
+    },
+    "complete": {
+      "delta": 0.6579,
+      "interval": [
+        0.4211,
+        0.9211
+      ],
+      "fewer": 0,
+      "same": 21,
+      "more": 17
+    },
+    "repeat": {
+      "delta": 0.2895,
+      "interval": [
+        0.1053,
+        0.5263
+      ],
+      "fewer": 0,
+      "same": 30,
+      "more": 8
+    }
+  },
+  "restart": {
+    "absent": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "complete": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "repeat": {
+      "delta": -0.6579,
+      "interval": [
+        -1.0526,
+        -0.3158
+      ],
+      "fewer": 11,
+      "same": 27,
+      "more": 0
+    }
+  },
+  "reset": {
+    "absent": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "complete": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "repeat": {
+      "delta": -0.0526,
+      "interval": [
+        -0.1316,
+        0.0
+      ],
+      "fewer": 2,
+      "same": 36,
+      "more": 0
+    }
+  },
+  "textOnly": {
+    "absent": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "complete": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "repeat": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    }
+  },
+  "la2": {
+    "absent": {
+      "delta": 0.1842,
+      "interval": [
+        0.0,
+        0.4211
+      ],
+      "fewer": 1,
+      "same": 32,
+      "more": 5
+    },
+    "complete": {
+      "delta": -0.1579,
+      "interval": [
+        -0.3158,
+        -0.0263
+      ],
+      "fewer": 5,
+      "same": 33,
+      "more": 0
+    },
+    "repeat": {
+      "delta": 0.4474,
+      "interval": [
+        0.2368,
+        0.6842
+      ],
+      "fewer": 0,
+      "same": 25,
+      "more": 13
+    }
+  },
+  "mask1": {
+    "absent": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "complete": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    },
+    "repeat": {
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "fewer": 0,
+      "same": 38,
+      "more": 0
+    }
+  },
+  "mask2": {
+    "absent": {
+      "delta": 0.0526,
+      "interval": [
+        0.0,
+        0.1579
+      ],
+      "fewer": 0,
+      "same": 37,
+      "more": 1
+    },
+    "complete": {
+      "delta": -0.0263,
+      "interval": [
+        -0.0789,
+        0.0
+      ],
+      "fewer": 1,
+      "same": 37,
+      "more": 0
+    },
+    "repeat": {
+      "delta": 0.1316,
+      "interval": [
+        0.0263,
+        0.2368
+      ],
+      "fewer": 0,
+      "same": 33,
+      "more": 5
+    }
+  },
+  "mask10": {
+    "absent": {
+      "delta": 0.1842,
+      "interval": [
+        0.0263,
+        0.3947
+      ],
+      "fewer": 0,
+      "same": 33,
+      "more": 5
+    },
+    "complete": {
+      "delta": -0.1053,
+      "interval": [
+        -0.2105,
+        -0.0263
+      ],
+      "fewer": 4,
+      "same": 34,
+      "more": 0
+    },
+    "repeat": {
+      "delta": 0.3158,
+      "interval": [
+        0.0526,
+        0.5789
+      ],
+      "fewer": 1,
+      "same": 27,
+      "more": 10
+    }
+  }
+}

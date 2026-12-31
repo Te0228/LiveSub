@@ -1,0 +1,18 @@
+--- a/src/main/pipeline/CaptionPipeline.ts
++++ b/src/main/pipeline/CaptionPipeline.ts
+@@ -537,7 +537,14 @@
+           /[ぁ-んァ-ヶ]/.test(text)
+         ) {
+           const echo = text.trim() === work.text
+-          text = await this.translator.translate(input, undefined, controller.signal)
++          // Copied katakana topics can block the very first draft until the
++          // end of a sentence. Reuse the bounded retry slot, never queue a third request.
++          const retryName = this.japaneseRetry &&
++            /[ァ-ヶー]{3,}(?:は|が|を|の|に|から)/.test(work.text) &&
++            /[ァ-ヶー]{3,}/.test(text) &&
++            !/[0-9０-９]/.test(work.text)
++          const fallback = retryName ? this.japaneseRetry! : this.translator
++          text = await fallback.translate(input, undefined, controller.signal)
+           if (!eligible()) return
+           const waiting = () =>
+             eligible() && !work.final && !this.finals.length && !this.draft

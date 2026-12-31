@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 435,
+      "p95": 2893
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 763,
+      "p95": 3235
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 435,
+      "p95": 2893
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 2450,
+      "p95": 7782
+    },
+    "finalPages": {
+      "total": 16,
+      "visible": 12,
+      "readable": 12
+    },
+    "topicHits": 16,
+    "checks": 24,
+    "translationRequests": 51,
+    "pages": 19,
+    "shortPages": {
+      "5": 9,
+      "7": 0,
+      "9": 0
+    },
+    "shortPct": {
+      "5": 47.37,
+      "7": 0,
+      "9": 0
+    },
+    "erasedPer100": 57.4,
+    "shifts": 0,
+    "cer": 8.43,
+    "chrFpp": 14.11,
+    "bleu": 17.42,
+    "sourceOnly": 1,
+    "finalSegments": 9,
+    "empty": 1,
+    "worstFeedMs": 12,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1972,
+        "firstReadMs": 101,
+        "firstDrawMs": 396,
+        "firstTranslation": "羽毛",
+        "dispatchToDrawMs": 17,
+        "anchorMs": [
+          396,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 1767,
+        "requests": 8
+      },
+      {
+        "id": 1920,
+        "firstReadMs": 324,
+        "firstDrawMs": 2893,
+        "firstTranslation": "赌场",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          2893,
+          null,
+          4026
+        ],
+        "longestUpdateGapMs": 3683,
+        "requests": 9
+      },
+      {
+        "id": 1799,
+        "firstReadMs": 14,
+        "firstDrawMs": 391,
+        "firstTranslation": "周三",
+        "dispatchToDrawMs": 16,
+        "anchorMs": [
+          391,
+          null,
+          6724
+        ],
+        "longestUpdateGapMs": 3667,
+        "requests": 6
+      },
+      {
+        "id": 1838,
+        "firstReadMs": 309,
+        "firstDrawMs": 1555,
+        "firstTranslation": "吉卜力的大金字塔",
+        "dispatchToDrawMs": 3,
+        "anchorMs": [
+          1555,
+          4855,
+          4855
+        ],
+        "longestUpdateGapMs": 1667,
+        "requests": 3
+      },
+      {
+        "id": 1954,
+        "firstReadMs": 180,
+        "firstDrawMs": 351,
+        "firstTranslation": "他们",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          2051,
+          null,
+          14233
+        ],
+        "longestUpdateGapMs": 7782,
+        "requests": 8
+      },
+      {
+        "id": 1967,
+        "firstReadMs": 362,
+        "firstDrawMs": 799,
+        "firstTranslation": "林登先生",
+        "dispatchToDrawMs": 1,
+        "anchorMs": [
+          null,
+          2632,
+          6649
+        ],
+        "longestUpdateGapMs": 3000,
+        "requests": 4
+      },
+      {
+        "id": 1953,
+        "firstReadMs": 179,
+        "firstDrawMs": 1269,
+        "firstTranslation": "他是什么人",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          null,
+          null,
+          4236
+        ],
+        "longestUpdateGapMs": 2450,
+        "requests": 6
+      },
+      {
+        "id": 1871,
+        "firstReadMs": 297,
+        "firstDrawMs": 435,
+        "firstTranslation": "中东",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          435,
+          1885,
+          5202
+        ],
+        "longestUpdateGapMs": 2383,
+        "requests": 7
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 532,
+      "p95": 2912
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 851,
+      "p95": 3592
+    },
+    "firstTopicMs": {
+      "n": 8,
+      "p50": 887,
+      "p95": 4105
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 2567,
+      "p95": 7383
+    },
+    "finalPages": {
+      "total": 17,
+      "visible": 12,
+      "readable": 12
+    },
+    "topicHits": 20,
+    "checks": 24,
+    "translationRequests": 56,
+    "pages": 20,
+    "shortPages": {
+      "5": 10,
+      "7": 0,
+      "9": 0
+    },
+    "shortPct": {
+      "5": 50,
+      "7": 0,
+      "9": 0
+    },
+    "erasedPer100": 63.2,
+    "shifts": 0,
+    "cer": 8.43,
+    "chrFpp": 14.99,
+    "bleu": 19.11,
+    "sourceOnly": 1,
+    "finalSegments": 9,
+    "empty": 1,
+    "worstFeedMs": 10,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1972,
+        "firstReadMs": 106,
+        "firstDrawMs": 440,
+        "firstTranslation": "羽毛",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          440,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 2217,
+        "requests": 9
+      },
+      {
+        "id": 1920,
+        "firstReadMs": 324,
+        "firstDrawMs": 2912,
+        "firstTranslation": "赌场",
+        "dispatchToDrawMs": 13,
+        "anchorMs": [
+          2912,
+          null,
+          4145
+        ],
+        "longestUpdateGapMs": 3383,
+        "requests": 10
+      },
+      {
+        "id": 1799,
+        "firstReadMs": 15,
+        "firstDrawMs": 376,
+        "firstTranslation": "周三",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          376,
+          10793,
+          7776
+        ],
+        "longestUpdateGapMs": 5215,
+        "requests": 10
+      },
+      {
+        "id": 1838,
+        "firstReadMs": 310,
+        "firstDrawMs": 1672,
+        "firstTranslation": "吉萨的大金字塔是",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          1672,
+          3355,
+          4955
+        ],
+        "longestUpdateGapMs": 1683,
+        "requests": 3
+      },
+      {
+        "id": 1954,
+        "firstReadMs": 181,
+        "firstDrawMs": 345,
+        "firstTranslation": "他们",
+        "dispatchToDrawMs": 3,
+        "anchorMs": [
+          2128,
+          4261,
+          13827
+        ],
+        "longestUpdateGapMs": 7383,
+        "requests": 6
+      },
+      {
+        "id": 1967,
+        "firstReadMs": 359,
+        "firstDrawMs": 887,
+        "firstTranslation": "莱顿先生",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          887,
+          2737,
+          6436
+        ],
+        "longestUpdateGapMs": 4266,
+        "requests": 5
+      },
+      {
+        "id": 1953,
+        "firstReadMs": 181,
+        "firstDrawMs": 2004,
+        "firstTranslation": "可是",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          4105,
+          null,
+          4371
+        ],
+        "longestUpdateGapMs": 2400,
+        "requests": 6
+      },
+      {
+        "id": 1871,
+        "firstReadMs": 301,
+        "firstDrawMs": 532,
+        "firstTranslation": "中东",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          532,
+          1982,
+          4932
+        ],
+        "longestUpdateGapMs": 2567,
+        "requests": 7
+      }
+    ]
+  }
+]

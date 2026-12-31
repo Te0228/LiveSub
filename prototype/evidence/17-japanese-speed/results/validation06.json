@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1041,
+      "p95": 1799
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1108,
+      "p95": 3073
+    },
+    "firstTopicMs": {
+      "n": 8,
+      "p50": 1424,
+      "p95": 2924
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3466,
+      "p95": 6800
+    },
+    "finalPages": {
+      "total": 20,
+      "visible": 14,
+      "readable": 13
+    },
+    "topicHits": 20,
+    "checks": 24,
+    "translationRequests": 49,
+    "pages": 21,
+    "shortPages": {
+      "5": 10,
+      "7": 1,
+      "9": 1
+    },
+    "shortPct": {
+      "5": 47.62,
+      "7": 4.76,
+      "9": 4.76
+    },
+    "erasedPer100": 93.25,
+    "shifts": 20,
+    "cer": 6.4,
+    "chrFpp": 11.33,
+    "bleu": 12.47,
+    "sourceOnly": 0,
+    "finalSegments": 9,
+    "empty": 0,
+    "worstFeedMs": 33,
+    "lateFrames": 5,
+    "details": [
+      {
+        "id": 1686,
+        "firstReadMs": 356,
+        "firstDrawMs": 1041,
+        "firstTranslation": "其结果",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          2924,
+          4224,
+          7924
+        ],
+        "longestUpdateGapMs": 2850,
+        "requests": 8
+      },
+      {
+        "id": 1664,
+        "firstReadMs": 365,
+        "firstDrawMs": 1213,
+        "firstTranslation": "干粉的粉",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          1213,
+          2196,
+          null
+        ],
+        "longestUpdateGapMs": 6800,
+        "requests": 3
+      },
+      {
+        "id": 1766,
+        "firstReadMs": 536,
+        "firstDrawMs": 899,
+        "firstTranslation": "原子",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          899,
+          3783,
+          12398
+        ],
+        "longestUpdateGapMs": 4750,
+        "requests": 6
+      },
+      {
+        "id": 1956,
+        "firstReadMs": 522,
+        "firstDrawMs": 696,
+        "firstTranslation": "船舶",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          696,
+          2829,
+          9045
+        ],
+        "longestUpdateGapMs": 3467,
+        "requests": 6
+      },
+      {
+        "id": 1820,
+        "firstReadMs": 644,
+        "firstDrawMs": 1730,
+        "firstTranslation": "如今，电脑",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          1730,
+          2363,
+          9146
+        ],
+        "longestUpdateGapMs": 3466,
+        "requests": 5
+      },
+      {
+        "id": 1914,
+        "firstReadMs": 1063,
+        "firstDrawMs": 1643,
+        "firstTranslation": "20 世纪",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          1643,
+          3810,
+          8843
+        ],
+        "longestUpdateGapMs": 5033,
+        "requests": 5
+      },
+      {
+        "id": 1792,
+        "firstReadMs": 220,
+        "firstDrawMs": 1799,
+        "firstTranslation": "这属于化学物质。",
+        "dispatchToDrawMs": 1,
+        "anchorMs": [
+          1799,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 2384,
+        "requests": 8
+      },
+      {
+        "id": 1973,
+        "firstReadMs": 154,
+        "firstDrawMs": 424,
+        "firstTranslation": "然而",
+        "dispatchToDrawMs": 0,
+        "anchorMs": [
+          1424,
+          null,
+          12940
+        ],
+        "longestUpdateGapMs": 2667,
+        "requests": 8
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1109,
+      "p95": 1844
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1245,
+      "p95": 2969
+    },
+    "firstTopicMs": {
+      "n": 8,
+      "p50": 1475,
+      "p95": 5405
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 4133,
+      "p95": 7000
+    },
+    "finalPages": {
+      "total": 21,
+      "visible": 17,
+      "readable": 17
+    },
+    "topicHits": 21,
+    "checks": 24,
+    "translationRequests": 60,
+    "pages": 22,
+    "shortPages": {
+      "5": 12,
+      "7": 0,
+      "9": 0
+    },
+    "shortPct": {
+      "5": 54.55,
+      "7": 0,
+      "9": 0
+    },
+    "erasedPer100": 37.82,
+    "shifts": 13,
+    "cer": 6.4,
+    "chrFpp": 15.08,
+    "bleu": 19.21,
+    "sourceOnly": 0,
+    "finalSegments": 9,
+    "empty": 0,
+    "worstFeedMs": 14,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1686,
+        "firstReadMs": 375,
+        "firstDrawMs": 1257,
+        "firstTranslation": "其结果",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          2906,
+          5373,
+          9556
+        ],
+        "longestUpdateGapMs": 2567,
+        "requests": 8
+      },
+      {
+        "id": 1664,
+        "firstReadMs": 288,
+        "firstDrawMs": 1109,
+        "firstTranslation": "干燥的粉",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          1109,
+          3093,
+          null
+        ],
+        "longestUpdateGapMs": 5548,
+        "requests": 6
+      },
+      {
+        "id": 1766,
+        "firstReadMs": 381,
+        "firstDrawMs": 697,
+        "firstTranslation": "原子",
+        "dispatchToDrawMs": 0,
+        "anchorMs": [
+          697,
+          6180,
+          12647
+        ],
+        "longestUpdateGapMs": 2950,
+        "requests": 7
+      },
+      {
+        "id": 1956,
+        "firstReadMs": 503,
+        "firstDrawMs": 767,
+        "firstTranslation": "船舶",
+        "dispatchToDrawMs": 10,
+        "anchorMs": [
+          767,
+          2867,
+          9650
+        ],
+        "longestUpdateGapMs": 4883,
+        "requests": 5
+      },
+      {
+        "id": 1820,
+        "firstReadMs": 665,
+        "firstDrawMs": 1836,
+        "firstTranslation": "现在是用电脑",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          1836,
+          2469,
+          7203
+        ],
+        "longestUpdateGapMs": 3250,
+        "requests": 5
+      },
+      {
+        "id": 1914,
+        "firstReadMs": 976,
+        "firstDrawMs": 1475,
+        "firstTranslation": "二十世纪",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          1475,
+          3175,
+          13407
+        ],
+        "longestUpdateGapMs": 7000,
+        "requests": 6
+      },
+      {
+        "id": 1792,
+        "firstReadMs": 204,
+        "firstDrawMs": 1844,
+        "firstTranslation": "这个化学物质",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          1844,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 4133,
+        "requests": 11
+      },
+      {
+        "id": 1973,
+        "firstReadMs": 117,
+        "firstDrawMs": 454,
+        "firstTranslation": "但是",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          5405,
+          7721,
+          13054
+        ],
+        "longestUpdateGapMs": 5333,
+        "requests": 12
+      }
+    ]
+  }
+]

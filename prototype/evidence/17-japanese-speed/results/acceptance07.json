@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1066,
+      "p95": 2686
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1506,
+      "p95": 2941
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 3420,
+      "p95": 6832
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3718,
+      "p95": 8766
+    },
+    "finalPages": {
+      "total": 25,
+      "visible": 17,
+      "readable": 12
+    },
+    "topicHits": 15,
+    "checks": 24,
+    "translationRequests": 50,
+    "pages": 25,
+    "shortPages": {
+      "5": 13,
+      "7": 5,
+      "9": 5
+    },
+    "shortPct": {
+      "5": 52,
+      "7": 20,
+      "9": 20
+    },
+    "erasedPer100": 44.7,
+    "shifts": 13,
+    "cer": 6.25,
+    "chrFpp": 13.37,
+    "bleu": 15.52,
+    "sourceOnly": 0,
+    "finalSegments": 13,
+    "empty": 0,
+    "worstFeedMs": 64,
+    "lateFrames": 54,
+    "details": [
+      {
+        "id": 1875,
+        "firstReadMs": 525,
+        "firstDrawMs": 732,
+        "firstTranslation": "地球",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          6832,
+          4549,
+          4549
+        ],
+        "longestUpdateGapMs": 3117,
+        "requests": 5
+      },
+      {
+        "id": 1985,
+        "firstReadMs": 331,
+        "firstDrawMs": 2686,
+        "firstTranslation": "阿尔派风格",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          3420,
+          3420,
+          11737
+        ],
+        "longestUpdateGapMs": 3718,
+        "requests": 6
+      },
+      {
+        "id": 1809,
+        "firstReadMs": 698,
+        "firstDrawMs": 1028,
+        "firstTranslation": "枕木是",
+        "dispatchToDrawMs": 8,
+        "anchorMs": [
+          1028,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 6334,
+        "requests": 6
+      },
+      {
+        "id": 1844,
+        "firstReadMs": 588,
+        "firstDrawMs": 1217,
+        "firstTranslation": "月球表面",
+        "dispatchToDrawMs": 16,
+        "anchorMs": [
+          1217,
+          3650,
+          null
+        ],
+        "longestUpdateGapMs": 2433,
+        "requests": 6
+      },
+      {
+        "id": 1904,
+        "firstReadMs": 449,
+        "firstDrawMs": 803,
+        "firstTranslation": "然而",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          null,
+          6853,
+          9436
+        ],
+        "longestUpdateGapMs": 3117,
+        "requests": 6
+      },
+      {
+        "id": 1779,
+        "firstReadMs": 755,
+        "firstDrawMs": 2590,
+        "firstTranslation": "本件是",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          3773,
+          10773,
+          null
+        ],
+        "longestUpdateGapMs": 7000,
+        "requests": 7
+      },
+      {
+        "id": 1665,
+        "firstReadMs": 532,
+        "firstDrawMs": 1542,
+        "firstTranslation": "我听说",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          5008,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 8766,
+        "requests": 5
+      },
+      {
+        "id": 1690,
+        "firstReadMs": 382,
+        "firstDrawMs": 1066,
+        "firstTranslation": "我们是",
+        "dispatchToDrawMs": 8,
+        "anchorMs": [
+          null,
+          7449,
+          null
+        ],
+        "longestUpdateGapMs": 7683,
+        "requests": 9
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1519,
+      "p95": 4137
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 2034,
+      "p95": 4129
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 3914,
+      "p95": 8085
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3750,
+      "p95": 5901
+    },
+    "finalPages": {
+      "total": 23,
+      "visible": 16,
+      "readable": 12
+    },
+    "topicHits": 17,
+    "checks": 24,
+    "translationRequests": 53,
+    "pages": 26,
+    "shortPages": {
+      "5": 15,
+      "7": 6,
+      "9": 6
+    },
+    "shortPct": {
+      "5": 57.69,
+      "7": 23.08,
+      "9": 23.08
+    },
+    "erasedPer100": 48.11,
+    "shifts": 12,
+    "cer": 6.25,
+    "chrFpp": 14.51,
+    "bleu": 17.63,
+    "sourceOnly": 0,
+    "finalSegments": 13,
+    "empty": 0,
+    "worstFeedMs": 67,
+    "lateFrames": 30,
+    "details": [
+      {
+        "id": 1875,
+        "firstReadMs": 675,
+        "firstDrawMs": 2034,
+        "firstTranslation": "从地球上的河流",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          8085,
+          2034,
+          6368
+        ],
+        "longestUpdateGapMs": 4334,
+        "requests": 4
+      },
+      {
+        "id": 1985,
+        "firstReadMs": 400,
+        "firstDrawMs": 2964,
+        "firstTranslation": "阿尔卑斯风格",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          3914,
+          3914,
+          12363
+        ],
+        "longestUpdateGapMs": 5017,
+        "requests": 7
+      },
+      {
+        "id": 1809,
+        "firstReadMs": 896,
+        "firstDrawMs": 1442,
+        "firstTranslation": "枕木",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          1442,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 3750,
+        "requests": 7
+      },
+      {
+        "id": 1844,
+        "firstReadMs": 570,
+        "firstDrawMs": 1181,
+        "firstTranslation": "月球",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          1181,
+          4497,
+          null
+        ],
+        "longestUpdateGapMs": 3316,
+        "requests": 4
+      },
+      {
+        "id": 1904,
+        "firstReadMs": 602,
+        "firstDrawMs": 968,
+        "firstTranslation": "但是",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          null,
+          6735,
+          8435
+        ],
+        "longestUpdateGapMs": 2950,
+        "requests": 8
+      },
+      {
+        "id": 1779,
+        "firstReadMs": 1461,
+        "firstDrawMs": 4137,
+        "firstTranslation": "特朗普总统对此事",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          4137,
+          10038,
+          null
+        ],
+        "longestUpdateGapMs": 5901,
+        "requests": 7
+      },
+      {
+        "id": 1665,
+        "firstReadMs": 901,
+        "firstDrawMs": 2070,
+        "firstTranslation": "我听到的消息",
+        "dispatchToDrawMs": 8,
+        "anchorMs": [
+          5986,
+          5986,
+          14303
+        ],
+        "longestUpdateGapMs": 4434,
+        "requests": 7
+      },
+      {
+        "id": 1690,
+        "firstReadMs": 594,
+        "firstDrawMs": 1519,
+        "firstTranslation": "我们",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          null,
+          6435,
+          null
+        ],
+        "longestUpdateGapMs": 3217,
+        "requests": 9
+      }
+    ]
+  }
+]

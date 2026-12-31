@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1365,
+      "p95": 4090
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1902,
+      "p95": 4418
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 1365,
+      "p95": 2914
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3734,
+      "p95": 5317
+    },
+    "finalPages": {
+      "total": 14,
+      "visible": 9,
+      "readable": 6
+    },
+    "topicHits": 17,
+    "checks": 24,
+    "translationRequests": 72,
+    "pages": 24,
+    "shortPages": {
+      "5": 14,
+      "7": 12,
+      "9": 10
+    },
+    "shortPct": {
+      "5": 58.33,
+      "7": 50,
+      "9": 41.67
+    },
+    "erasedPer100": 68.21,
+    "shifts": 23,
+    "cer": 8.41,
+    "chrFpp": 8.61,
+    "bleu": 4.77,
+    "sourceOnly": 4,
+    "finalSegments": 13,
+    "empty": 2,
+    "worstFeedMs": 64,
+    "lateFrames": 23,
+    "details": [
+      {
+        "id": 1941,
+        "firstReadMs": 604,
+        "firstDrawMs": 1535,
+        "firstTranslation": "这样的夫妻",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          1535,
+          3401,
+          5951
+        ],
+        "longestUpdateGapMs": 2267,
+        "requests": 6
+      },
+      {
+        "id": 1829,
+        "firstReadMs": 715,
+        "firstDrawMs": 1202,
+        "firstTranslation": "税收",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          1202,
+          3769,
+          null
+        ],
+        "longestUpdateGapMs": 4017,
+        "requests": 10
+      },
+      {
+        "id": 1795,
+        "firstReadMs": 521,
+        "firstDrawMs": 4090,
+        "firstTranslation": "自 1988 年以来，投票名额已不再增加",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 4200,
+        "requests": 13
+      },
+      {
+        "id": 1707,
+        "firstReadMs": 731,
+        "firstDrawMs": 2683,
+        "firstTranslation": "这里是南非的主要旅游景点。",
+        "dispatchToDrawMs": 1,
+        "anchorMs": [
+          2683,
+          2683,
+          8666
+        ],
+        "longestUpdateGapMs": 5317,
+        "requests": 6
+      },
+      {
+        "id": 1776,
+        "firstReadMs": 383,
+        "firstDrawMs": 799,
+        "firstTranslation": "一夜",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          799,
+          2182,
+          2582
+        ],
+        "longestUpdateGapMs": 1383,
+        "requests": 7
+      },
+      {
+        "id": 1749,
+        "firstReadMs": 785,
+        "firstDrawMs": 1231,
+        "firstTranslation": "当事人",
+        "dispatchToDrawMs": 17,
+        "anchorMs": [
+          2914,
+          6230,
+          11030
+        ],
+        "longestUpdateGapMs": 3734,
+        "requests": 13
+      },
+      {
+        "id": 1782,
+        "firstReadMs": 420,
+        "firstDrawMs": 1365,
+        "firstTranslation": "此外，各王朝",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          1365,
+          16215,
+          11948
+        ],
+        "longestUpdateGapMs": 3867,
+        "requests": 11
+      },
+      {
+        "id": 1765,
+        "firstReadMs": 716,
+        "firstDrawMs": 3253,
+        "firstTranslation": "1537 年，阿苏尼翁建立。",
+        "dispatchToDrawMs": 1,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 734,
+        "requests": 6
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 7,
+      "p50": 1649,
+      "p95": 15576
+    },
+    "firstRMSms": {
+      "n": 7,
+      "p50": 1996,
+      "p95": 15904
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 1649,
+      "p95": 3491
+    },
+    "gapMs": {
+      "n": 7,
+      "p50": 5132,
+      "p95": 8784
+    },
+    "finalPages": {
+      "total": 19,
+      "visible": 13,
+      "readable": 8
+    },
+    "topicHits": 15,
+    "checks": 24,
+    "translationRequests": 74,
+    "pages": 26,
+    "shortPages": {
+      "5": 13,
+      "7": 13,
+      "9": 9
+    },
+    "shortPct": {
+      "5": 50,
+      "7": 50,
+      "9": 34.62
+    },
+    "erasedPer100": 32.23,
+    "shifts": 8,
+    "cer": 8.41,
+    "chrFpp": 12.43,
+    "bleu": 8.96,
+    "sourceOnly": 3,
+    "finalSegments": 13,
+    "empty": 2,
+    "worstFeedMs": 68,
+    "lateFrames": 21,
+    "details": [
+      {
+        "id": 1941,
+        "firstReadMs": 623,
+        "firstDrawMs": 1685,
+        "firstTranslation": "这样的夫妻",
+        "dispatchToDrawMs": 17,
+        "anchorMs": [
+          1685,
+          3752,
+          null
+        ],
+        "longestUpdateGapMs": 3066,
+        "requests": 6
+      },
+      {
+        "id": 1829,
+        "firstReadMs": 818,
+        "firstDrawMs": 1296,
+        "firstTranslation": "税收",
+        "dispatchToDrawMs": 7,
+        "anchorMs": [
+          1296,
+          4929,
+          null
+        ],
+        "longestUpdateGapMs": 5450,
+        "requests": 5
+      },
+      {
+        "id": 1795,
+        "firstReadMs": 456,
+        "firstDrawMs": 15576,
+        "firstTranslation": "确保在确认有権者及関心者时，除被请求者外，不追加封筒。",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 1751,
+        "requests": 13
+      },
+      {
+        "id": 1707,
+        "firstReadMs": 436,
+        "firstDrawMs": 3036,
+        "firstTranslation": "这里是南非的主要旅游景点",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          3036,
+          3036,
+          9203
+        ],
+        "longestUpdateGapMs": 5132,
+        "requests": 4
+      },
+      {
+        "id": 1776,
+        "firstReadMs": 519,
+        "firstDrawMs": 1010,
+        "firstTranslation": "一夜",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          1010,
+          2460,
+          8627
+        ],
+        "longestUpdateGapMs": 6167,
+        "requests": 7
+      },
+      {
+        "id": 1749,
+        "firstReadMs": 868,
+        "firstDrawMs": 1440,
+        "firstTranslation": "当事人",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          3491,
+          null,
+          12424
+        ],
+        "longestUpdateGapMs": 4917,
+        "requests": 8
+      },
+      {
+        "id": 1782,
+        "firstReadMs": 411,
+        "firstDrawMs": 1649,
+        "firstTranslation": "此外各王朝",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          1649,
+          16216,
+          11749
+        ],
+        "longestUpdateGapMs": 8784,
+        "requests": 17
+      },
+      {
+        "id": 1765,
+        "firstReadMs": 670,
+        "firstDrawMs": null,
+        "firstTranslation": null,
+        "dispatchToDrawMs": null,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": null,
+        "requests": 14
+      }
+    ]
+  }
+]

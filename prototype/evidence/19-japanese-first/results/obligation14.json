@@ -1,0 +1,27 @@
+{
+  "changes": [
+    {
+      "profile": "0.8B",
+      "id": 1825,
+      "kind": "recognized",
+      "before": "实地体验的话，务必尽快抵达，否则演奏难以清晰。",
+      "after": "若要在实地体验，必须确保营地能尽早到达，以便演奏时声音清晰。"
+    },
+    {
+      "profile": "0.8B",
+      "id": 1825,
+      "kind": "provided",
+      "before": "",
+      "after": "若要在实地体验，必须确保营地能尽早到达，以便演奏声音清晰。"
+    },
+    {
+      "profile": "2B",
+      "id": 1825,
+      "kind": "provided",
+      "before": "",
+      "after": "必须确保尽早抵达并占据能清晰听到演奏的营地，以实地体验。"
+    }
+  ],
+  "missing": 0,
+  "affected": []
+}

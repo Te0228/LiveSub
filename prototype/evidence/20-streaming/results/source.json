@@ -1,0 +1,1591 @@
+{
+  "0.8B": {
+    "scores": {
+      "la2": {
+        "match": 14,
+        "incorrect": 18,
+        "none": 0,
+        "negative": 1,
+        "by500": 14,
+        "incorrectBy500": 17
+      },
+      "la4": {
+        "match": 14,
+        "incorrect": 10,
+        "none": 8,
+        "negative": 1,
+        "by500": 14,
+        "incorrectBy500": 8
+      },
+      "la6": {
+        "match": 10,
+        "incorrect": 8,
+        "none": 14,
+        "negative": 0,
+        "by500": 8,
+        "incorrectBy500": 7
+      },
+      "words": {
+        "match": 21,
+        "incorrect": 6,
+        "none": 5,
+        "negative": 0,
+        "by500": 16,
+        "incorrectBy500": 3
+      },
+      "evidence": {
+        "match": 21,
+        "incorrect": 6,
+        "none": 5,
+        "negative": 0,
+        "by500": 16,
+        "incorrectBy500": 3
+      }
+    },
+    "details": [
+      {
+        "id": 1677,
+        "la2": {
+          "ms": 252,
+          "head": "げん",
+          "match": false
+        },
+        "words": {
+          "ms": 420,
+          "head": "現在",
+          "match": true
+        },
+        "evidence": {
+          "ms": 420,
+          "head": "現在",
+          "match": true
+        }
+      },
+      {
+        "id": 1896,
+        "la2": {
+          "ms": 336,
+          "head": "米国",
+          "match": true
+        },
+        "words": {
+          "ms": 336,
+          "head": "米国",
+          "match": true
+        },
+        "evidence": {
+          "ms": 336,
+          "head": "米国",
+          "match": true
+        }
+      },
+      {
+        "id": 1839,
+        "la2": {
+          "ms": 128,
+          "head": "好き",
+          "match": false
+        },
+        "la4": {
+          "ms": 167,
+          "head": "好き",
+          "match": false
+        },
+        "la6": {
+          "ms": 207,
+          "head": "好き",
+          "match": false
+        },
+        "words": {
+          "ms": 599,
+          "head": "スケ",
+          "match": false
+        },
+        "evidence": {
+          "ms": 599,
+          "head": "スケ",
+          "match": false
+        }
+      },
+      {
+        "id": 1772,
+        "la2": {
+          "ms": 246,
+          "head": "その",
+          "match": true
+        },
+        "la4": {
+          "ms": 288,
+          "head": "その",
+          "match": true
+        },
+        "la6": {
+          "ms": 326,
+          "head": "その",
+          "match": true
+        },
+        "words": {
+          "ms": 492,
+          "head": "その",
+          "match": true
+        },
+        "evidence": {
+          "ms": 492,
+          "head": "その",
+          "match": true
+        }
+      },
+      {
+        "id": 1853,
+        "la2": {
+          "ms": 206,
+          "head": "じゃ",
+          "match": false
+        },
+        "la4": {
+          "ms": 247,
+          "head": "じゃ",
+          "match": false
+        },
+        "la6": {
+          "ms": 286,
+          "head": "じゃ",
+          "match": false
+        }
+      },
+      {
+        "id": 1797,
+        "la2": {
+          "ms": 259,
+          "head": "社会",
+          "match": true
+        },
+        "words": {
+          "ms": 259,
+          "head": "社会",
+          "match": true
+        },
+        "evidence": {
+          "ms": 259,
+          "head": "社会",
+          "match": true
+        },
+        "la4": {
+          "ms": 302,
+          "head": "社会",
+          "match": true
+        }
+      },
+      {
+        "id": 1819,
+        "la2": {
+          "ms": 209,
+          "head": "こだ",
+          "match": false
+        },
+        "words": {
+          "ms": 311,
+          "head": "古代",
+          "match": true
+        },
+        "evidence": {
+          "ms": 311,
+          "head": "古代",
+          "match": true
+        }
+      },
+      {
+        "id": 1777,
+        "la2": {
+          "ms": 287,
+          "head": "ボタ",
+          "match": false
+        },
+        "la4": {
+          "ms": 334,
+          "head": "ボタ",
+          "match": false
+        },
+        "la6": {
+          "ms": 383,
+          "head": "ボタ",
+          "match": false
+        },
+        "words": {
+          "ms": 405,
+          "head": "ボタ",
+          "match": false
+        },
+        "evidence": {
+          "ms": 405,
+          "head": "ボタ",
+          "match": false
+        }
+      },
+      {
+        "id": 1895,
+        "la2": {
+          "ms": 306,
+          "head": "ギリ",
+          "match": true
+        },
+        "words": {
+          "ms": 328,
+          "head": "ギリ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 328,
+          "head": "ギリ",
+          "match": true
+        },
+        "la4": {
+          "ms": 348,
+          "head": "ギリ",
+          "match": true
+        }
+      },
+      {
+        "id": 1711,
+        "la2": {
+          "ms": 155,
+          "head": "これ",
+          "match": true
+        },
+        "words": {
+          "ms": 174,
+          "head": "これ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 174,
+          "head": "これ",
+          "match": true
+        },
+        "la4": {
+          "ms": 202,
+          "head": "これ",
+          "match": true
+        }
+      },
+      {
+        "id": 1911,
+        "la2": {
+          "ms": 238,
+          "head": "同な",
+          "match": false
+        },
+        "words": {
+          "ms": 277,
+          "head": "同じ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 277,
+          "head": "同じ",
+          "match": true
+        }
+      },
+      {
+        "id": 1966,
+        "la2": {
+          "ms": 185,
+          "head": "この",
+          "match": true
+        },
+        "la4": {
+          "ms": 227,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 267,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 685,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 685,
+          "head": "この",
+          "match": true
+        }
+      },
+      {
+        "id": 1849,
+        "la2": {
+          "ms": 445,
+          "head": "映画",
+          "match": true
+        },
+        "words": {
+          "ms": 445,
+          "head": "映画",
+          "match": true
+        },
+        "evidence": {
+          "ms": 445,
+          "head": "映画",
+          "match": true
+        },
+        "la4": {
+          "ms": 488,
+          "head": "映画",
+          "match": true
+        },
+        "la6": {
+          "ms": 527,
+          "head": "映画",
+          "match": true
+        }
+      },
+      {
+        "id": 1694,
+        "la2": {
+          "ms": -966,
+          "head": "です",
+          "match": false
+        },
+        "la4": {
+          "ms": -746,
+          "head": "です",
+          "match": false
+        }
+      },
+      {
+        "id": 1674,
+        "la2": {
+          "ms": 384,
+          "head": "一分",
+          "match": false
+        },
+        "la4": {
+          "ms": 423,
+          "head": "一分",
+          "match": false
+        },
+        "la6": {
+          "ms": 463,
+          "head": "一分",
+          "match": false
+        },
+        "words": {
+          "ms": 593,
+          "head": "一分",
+          "match": false
+        },
+        "evidence": {
+          "ms": 593,
+          "head": "一分",
+          "match": false
+        }
+      },
+      {
+        "id": 1750,
+        "la2": {
+          "ms": 196,
+          "head": "この",
+          "match": true
+        },
+        "la4": {
+          "ms": 239,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 280,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 594,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 594,
+          "head": "この",
+          "match": true
+        }
+      },
+      {
+        "id": 1818,
+        "la2": {
+          "ms": 277,
+          "head": "旅行",
+          "match": true
+        },
+        "words": {
+          "ms": 277,
+          "head": "旅行",
+          "match": true
+        },
+        "evidence": {
+          "ms": 277,
+          "head": "旅行",
+          "match": true
+        }
+      },
+      {
+        "id": 1931,
+        "la2": {
+          "ms": 174,
+          "head": "こん",
+          "match": false
+        },
+        "la4": {
+          "ms": 274,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 316,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 834,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 834,
+          "head": "この",
+          "match": true
+        }
+      },
+      {
+        "id": 1869,
+        "la2": {
+          "ms": 239,
+          "head": "その",
+          "match": true
+        },
+        "la4": {
+          "ms": 335,
+          "head": "その",
+          "match": true
+        },
+        "la6": {
+          "ms": 377,
+          "head": "その",
+          "match": true
+        }
+      },
+      {
+        "id": 1874,
+        "la2": {
+          "ms": 171,
+          "head": "彼れ",
+          "match": false
+        },
+        "words": {
+          "ms": 271,
+          "head": "彼の",
+          "match": true
+        },
+        "evidence": {
+          "ms": 271,
+          "head": "彼の",
+          "match": true
+        }
+      },
+      {
+        "id": 1684,
+        "la2": {
+          "ms": 314,
+          "head": "アピ",
+          "match": true
+        },
+        "la4": {
+          "ms": 354,
+          "head": "アピ",
+          "match": true
+        },
+        "la6": {
+          "ms": 398,
+          "head": "アピ",
+          "match": true
+        },
+        "words": {
+          "ms": 481,
+          "head": "アピ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 481,
+          "head": "アピ",
+          "match": true
+        }
+      },
+      {
+        "id": 1785,
+        "la2": {
+          "ms": 359,
+          "head": "好き",
+          "match": false
+        },
+        "la4": {
+          "ms": 439,
+          "head": "すき",
+          "match": false
+        },
+        "la6": {
+          "ms": 607,
+          "head": "スキ",
+          "match": true
+        }
+      },
+      {
+        "id": 1718,
+        "la2": {
+          "ms": 447,
+          "head": "こと",
+          "match": false
+        },
+        "la4": {
+          "ms": 688,
+          "head": "コッ",
+          "match": false
+        },
+        "la6": {
+          "ms": 735,
+          "head": "コッ",
+          "match": false
+        },
+        "words": {
+          "ms": 759,
+          "head": "コッ",
+          "match": false
+        },
+        "evidence": {
+          "ms": 759,
+          "head": "コッ",
+          "match": false
+        }
+      },
+      {
+        "id": 1884,
+        "la2": {
+          "ms": 307,
+          "head": "特く",
+          "match": false
+        },
+        "words": {
+          "ms": 389,
+          "head": "特に",
+          "match": true
+        },
+        "evidence": {
+          "ms": 389,
+          "head": "特に",
+          "match": true
+        }
+      },
+      {
+        "id": 1702,
+        "la2": {
+          "ms": 197,
+          "head": "まず",
+          "match": false
+        },
+        "la4": {
+          "ms": 240,
+          "head": "まず",
+          "match": false
+        },
+        "words": {
+          "ms": 259,
+          "head": "まず",
+          "match": false
+        },
+        "evidence": {
+          "ms": 259,
+          "head": "まず",
+          "match": false
+        },
+        "la6": {
+          "ms": 280,
+          "head": "まず",
+          "match": false
+        }
+      },
+      {
+        "id": 1971,
+        "la2": {
+          "ms": 207,
+          "head": "今日",
+          "match": false
+        },
+        "words": {
+          "ms": 207,
+          "head": "今日",
+          "match": false
+        },
+        "evidence": {
+          "ms": 207,
+          "head": "今日",
+          "match": false
+        }
+      },
+      {
+        "id": 1870,
+        "la2": {
+          "ms": 261,
+          "head": "よそ",
+          "match": false
+        },
+        "la4": {
+          "ms": 428,
+          "head": "よそ",
+          "match": false
+        },
+        "la6": {
+          "ms": 470,
+          "head": "よそ",
+          "match": false
+        },
+        "words": {
+          "ms": 840,
+          "head": "夜空",
+          "match": true
+        },
+        "evidence": {
+          "ms": 840,
+          "head": "夜空",
+          "match": true
+        }
+      },
+      {
+        "id": 1687,
+        "la2": {
+          "ms": 301,
+          "head": "すみ",
+          "match": false
+        },
+        "la4": {
+          "ms": 344,
+          "head": "すみ",
+          "match": false
+        },
+        "la6": {
+          "ms": 383,
+          "head": "すみ",
+          "match": false
+        }
+      },
+      {
+        "id": 2008,
+        "la2": {
+          "ms": 186,
+          "head": "ばい",
+          "match": false
+        },
+        "la4": {
+          "ms": 288,
+          "head": "バリ",
+          "match": true
+        },
+        "la6": {
+          "ms": 329,
+          "head": "バリ",
+          "match": true
+        },
+        "words": {
+          "ms": 477,
+          "head": "バリ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 477,
+          "head": "バリ",
+          "match": true
+        }
+      },
+      {
+        "id": 1693,
+        "la2": {
+          "ms": 221,
+          "head": "しか",
+          "match": true
+        },
+        "words": {
+          "ms": 344,
+          "head": "しか",
+          "match": true
+        },
+        "evidence": {
+          "ms": 344,
+          "head": "しか",
+          "match": true
+        },
+        "la4": {
+          "ms": 367,
+          "head": "しか",
+          "match": true
+        }
+      },
+      {
+        "id": 1700,
+        "la2": {
+          "ms": 381,
+          "head": "海の",
+          "match": true
+        },
+        "words": {
+          "ms": 381,
+          "head": "海の",
+          "match": true
+        },
+        "evidence": {
+          "ms": 381,
+          "head": "海の",
+          "match": true
+        },
+        "la4": {
+          "ms": 419,
+          "head": "海の",
+          "match": true
+        }
+      },
+      {
+        "id": 1958,
+        "la2": {
+          "ms": 233,
+          "head": "この",
+          "match": true
+        },
+        "la4": {
+          "ms": 275,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 315,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 615,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 615,
+          "head": "この",
+          "match": true
+        }
+      }
+    ]
+  },
+  "2B": {
+    "scores": {
+      "la2": {
+        "match": 13,
+        "incorrect": 19,
+        "none": 0,
+        "negative": 1,
+        "by500": 13,
+        "incorrectBy500": 18
+      },
+      "la4": {
+        "match": 15,
+        "incorrect": 11,
+        "none": 6,
+        "negative": 1,
+        "by500": 15,
+        "incorrectBy500": 9
+      },
+      "la6": {
+        "match": 11,
+        "incorrect": 8,
+        "none": 13,
+        "negative": 0,
+        "by500": 9,
+        "incorrectBy500": 7
+      },
+      "words": {
+        "match": 22,
+        "incorrect": 6,
+        "none": 4,
+        "negative": 0,
+        "by500": 16,
+        "incorrectBy500": 3
+      },
+      "evidence": {
+        "match": 22,
+        "incorrect": 6,
+        "none": 4,
+        "negative": 0,
+        "by500": 16,
+        "incorrectBy500": 3
+      }
+    },
+    "details": [
+      {
+        "id": 1677,
+        "la2": {
+          "ms": 252,
+          "head": "げん",
+          "match": false
+        },
+        "words": {
+          "ms": 420,
+          "head": "現在",
+          "match": true
+        },
+        "evidence": {
+          "ms": 420,
+          "head": "現在",
+          "match": true
+        },
+        "la4": {
+          "ms": 477,
+          "head": "現在",
+          "match": true
+        }
+      },
+      {
+        "id": 1896,
+        "la2": {
+          "ms": 336,
+          "head": "米国",
+          "match": true
+        },
+        "words": {
+          "ms": 336,
+          "head": "米国",
+          "match": true
+        },
+        "evidence": {
+          "ms": 336,
+          "head": "米国",
+          "match": true
+        }
+      },
+      {
+        "id": 1839,
+        "la2": {
+          "ms": 107,
+          "head": "好き",
+          "match": false
+        },
+        "la4": {
+          "ms": 146,
+          "head": "好き",
+          "match": false
+        },
+        "la6": {
+          "ms": 188,
+          "head": "好き",
+          "match": false
+        },
+        "words": {
+          "ms": 665,
+          "head": "スケ",
+          "match": false
+        },
+        "evidence": {
+          "ms": 665,
+          "head": "スケ",
+          "match": false
+        }
+      },
+      {
+        "id": 1772,
+        "la2": {
+          "ms": 246,
+          "head": "その",
+          "match": true
+        },
+        "la4": {
+          "ms": 287,
+          "head": "その",
+          "match": true
+        },
+        "la6": {
+          "ms": 328,
+          "head": "その",
+          "match": true
+        },
+        "words": {
+          "ms": 495,
+          "head": "その",
+          "match": true
+        },
+        "evidence": {
+          "ms": 495,
+          "head": "その",
+          "match": true
+        }
+      },
+      {
+        "id": 1853,
+        "la2": {
+          "ms": 206,
+          "head": "じゃ",
+          "match": false
+        },
+        "la4": {
+          "ms": 244,
+          "head": "じゃ",
+          "match": false
+        },
+        "la6": {
+          "ms": 284,
+          "head": "じゃ",
+          "match": false
+        }
+      },
+      {
+        "id": 1797,
+        "la2": {
+          "ms": 273,
+          "head": "社会",
+          "match": true
+        },
+        "words": {
+          "ms": 273,
+          "head": "社会",
+          "match": true
+        },
+        "evidence": {
+          "ms": 273,
+          "head": "社会",
+          "match": true
+        },
+        "la4": {
+          "ms": 312,
+          "head": "社会",
+          "match": true
+        },
+        "la6": {
+          "ms": 353,
+          "head": "社会",
+          "match": true
+        }
+      },
+      {
+        "id": 1819,
+        "la2": {
+          "ms": 209,
+          "head": "こだ",
+          "match": false
+        },
+        "words": {
+          "ms": 311,
+          "head": "古代",
+          "match": true
+        },
+        "evidence": {
+          "ms": 311,
+          "head": "古代",
+          "match": true
+        }
+      },
+      {
+        "id": 1777,
+        "la2": {
+          "ms": 286,
+          "head": "ボタ",
+          "match": false
+        },
+        "la4": {
+          "ms": 328,
+          "head": "ボタ",
+          "match": false
+        },
+        "la6": {
+          "ms": 367,
+          "head": "ボタ",
+          "match": false
+        },
+        "words": {
+          "ms": 386,
+          "head": "ボタ",
+          "match": false
+        },
+        "evidence": {
+          "ms": 386,
+          "head": "ボタ",
+          "match": false
+        }
+      },
+      {
+        "id": 1895,
+        "la2": {
+          "ms": 289,
+          "head": "ぎリ",
+          "match": false
+        },
+        "words": {
+          "ms": 326,
+          "head": "ギリ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 326,
+          "head": "ギリ",
+          "match": true
+        }
+      },
+      {
+        "id": 1711,
+        "la2": {
+          "ms": 150,
+          "head": "これ",
+          "match": true
+        },
+        "words": {
+          "ms": 172,
+          "head": "これ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 172,
+          "head": "これ",
+          "match": true
+        },
+        "la4": {
+          "ms": 191,
+          "head": "これ",
+          "match": true
+        }
+      },
+      {
+        "id": 1911,
+        "la2": {
+          "ms": 236,
+          "head": "同な",
+          "match": false
+        },
+        "words": {
+          "ms": 275,
+          "head": "同じ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 275,
+          "head": "同じ",
+          "match": true
+        }
+      },
+      {
+        "id": 1966,
+        "la2": {
+          "ms": 184,
+          "head": "この",
+          "match": true
+        },
+        "la4": {
+          "ms": 227,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 268,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 684,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 684,
+          "head": "この",
+          "match": true
+        }
+      },
+      {
+        "id": 1849,
+        "la2": {
+          "ms": 443,
+          "head": "映画",
+          "match": true
+        },
+        "words": {
+          "ms": 443,
+          "head": "映画",
+          "match": true
+        },
+        "evidence": {
+          "ms": 443,
+          "head": "映画",
+          "match": true
+        },
+        "la4": {
+          "ms": 485,
+          "head": "映画",
+          "match": true
+        },
+        "la6": {
+          "ms": 526,
+          "head": "映画",
+          "match": true
+        }
+      },
+      {
+        "id": 1694,
+        "la2": {
+          "ms": -971,
+          "head": "です",
+          "match": false
+        },
+        "la4": {
+          "ms": -930,
+          "head": "です",
+          "match": false
+        }
+      },
+      {
+        "id": 1674,
+        "la2": {
+          "ms": 382,
+          "head": "一分",
+          "match": false
+        },
+        "la4": {
+          "ms": 422,
+          "head": "一分",
+          "match": false
+        },
+        "la6": {
+          "ms": 463,
+          "head": "一分",
+          "match": false
+        },
+        "words": {
+          "ms": 590,
+          "head": "一分",
+          "match": false
+        },
+        "evidence": {
+          "ms": 590,
+          "head": "一分",
+          "match": false
+        }
+      },
+      {
+        "id": 1750,
+        "la2": {
+          "ms": 198,
+          "head": "この",
+          "match": true
+        },
+        "la4": {
+          "ms": 241,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 279,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 580,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 580,
+          "head": "この",
+          "match": true
+        }
+      },
+      {
+        "id": 1818,
+        "la2": {
+          "ms": 301,
+          "head": "旅行",
+          "match": true
+        },
+        "words": {
+          "ms": 301,
+          "head": "旅行",
+          "match": true
+        },
+        "evidence": {
+          "ms": 301,
+          "head": "旅行",
+          "match": true
+        },
+        "la4": {
+          "ms": 340,
+          "head": "旅行",
+          "match": true
+        }
+      },
+      {
+        "id": 1931,
+        "la2": {
+          "ms": 174,
+          "head": "こん",
+          "match": false
+        },
+        "la4": {
+          "ms": 276,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 317,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 836,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 836,
+          "head": "この",
+          "match": true
+        }
+      },
+      {
+        "id": 1869,
+        "la2": {
+          "ms": 233,
+          "head": "その",
+          "match": true
+        },
+        "la4": {
+          "ms": 275,
+          "head": "その",
+          "match": true
+        },
+        "la6": {
+          "ms": 315,
+          "head": "その",
+          "match": true
+        },
+        "words": {
+          "ms": 1054,
+          "head": "その",
+          "match": true
+        },
+        "evidence": {
+          "ms": 1054,
+          "head": "その",
+          "match": true
+        }
+      },
+      {
+        "id": 1874,
+        "la2": {
+          "ms": 172,
+          "head": "彼れ",
+          "match": false
+        },
+        "words": {
+          "ms": 272,
+          "head": "彼の",
+          "match": true
+        },
+        "evidence": {
+          "ms": 272,
+          "head": "彼の",
+          "match": true
+        }
+      },
+      {
+        "id": 1684,
+        "la2": {
+          "ms": 317,
+          "head": "アピ",
+          "match": true
+        },
+        "la4": {
+          "ms": 356,
+          "head": "アピ",
+          "match": true
+        },
+        "la6": {
+          "ms": 397,
+          "head": "アピ",
+          "match": true
+        },
+        "words": {
+          "ms": 482,
+          "head": "アピ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 482,
+          "head": "アピ",
+          "match": true
+        }
+      },
+      {
+        "id": 1785,
+        "la2": {
+          "ms": 359,
+          "head": "好き",
+          "match": false
+        },
+        "la4": {
+          "ms": 440,
+          "head": "すき",
+          "match": false
+        },
+        "la6": {
+          "ms": 608,
+          "head": "スキ",
+          "match": true
+        }
+      },
+      {
+        "id": 1718,
+        "la2": {
+          "ms": 447,
+          "head": "こと",
+          "match": false
+        },
+        "la4": {
+          "ms": 719,
+          "head": "コッ",
+          "match": false
+        },
+        "la6": {
+          "ms": 766,
+          "head": "コッ",
+          "match": false
+        },
+        "words": {
+          "ms": 766,
+          "head": "コッ",
+          "match": false
+        },
+        "evidence": {
+          "ms": 766,
+          "head": "コッ",
+          "match": false
+        }
+      },
+      {
+        "id": 1884,
+        "la2": {
+          "ms": 306,
+          "head": "特く",
+          "match": false
+        },
+        "words": {
+          "ms": 387,
+          "head": "特に",
+          "match": true
+        },
+        "evidence": {
+          "ms": 387,
+          "head": "特に",
+          "match": true
+        }
+      },
+      {
+        "id": 1702,
+        "la2": {
+          "ms": 196,
+          "head": "まず",
+          "match": false
+        },
+        "la4": {
+          "ms": 239,
+          "head": "まず",
+          "match": false
+        },
+        "words": {
+          "ms": 257,
+          "head": "まず",
+          "match": false
+        },
+        "evidence": {
+          "ms": 257,
+          "head": "まず",
+          "match": false
+        },
+        "la6": {
+          "ms": 280,
+          "head": "まず",
+          "match": false
+        }
+      },
+      {
+        "id": 1971,
+        "la2": {
+          "ms": 171,
+          "head": "今日",
+          "match": false
+        },
+        "words": {
+          "ms": 171,
+          "head": "今日",
+          "match": false
+        },
+        "evidence": {
+          "ms": 171,
+          "head": "今日",
+          "match": false
+        },
+        "la4": {
+          "ms": 210,
+          "head": "今日",
+          "match": false
+        }
+      },
+      {
+        "id": 1870,
+        "la2": {
+          "ms": 260,
+          "head": "よそ",
+          "match": false
+        },
+        "la4": {
+          "ms": 427,
+          "head": "よそ",
+          "match": false
+        },
+        "la6": {
+          "ms": 468,
+          "head": "よそ",
+          "match": false
+        },
+        "words": {
+          "ms": 839,
+          "head": "夜空",
+          "match": true
+        },
+        "evidence": {
+          "ms": 839,
+          "head": "夜空",
+          "match": true
+        }
+      },
+      {
+        "id": 1687,
+        "la2": {
+          "ms": 300,
+          "head": "すみ",
+          "match": false
+        },
+        "la4": {
+          "ms": 342,
+          "head": "すみ",
+          "match": false
+        },
+        "la6": {
+          "ms": 383,
+          "head": "すみ",
+          "match": false
+        }
+      },
+      {
+        "id": 2008,
+        "la2": {
+          "ms": 185,
+          "head": "ばい",
+          "match": false
+        },
+        "la4": {
+          "ms": 287,
+          "head": "バリ",
+          "match": true
+        },
+        "la6": {
+          "ms": 328,
+          "head": "バリ",
+          "match": true
+        },
+        "words": {
+          "ms": 476,
+          "head": "バリ",
+          "match": true
+        },
+        "evidence": {
+          "ms": 476,
+          "head": "バリ",
+          "match": true
+        }
+      },
+      {
+        "id": 1693,
+        "la2": {
+          "ms": 220,
+          "head": "しか",
+          "match": true
+        },
+        "words": {
+          "ms": 343,
+          "head": "しか",
+          "match": true
+        },
+        "evidence": {
+          "ms": 343,
+          "head": "しか",
+          "match": true
+        },
+        "la4": {
+          "ms": 366,
+          "head": "しか",
+          "match": true
+        }
+      },
+      {
+        "id": 1700,
+        "la2": {
+          "ms": 363,
+          "head": "海の",
+          "match": true
+        },
+        "words": {
+          "ms": 363,
+          "head": "海の",
+          "match": true
+        },
+        "evidence": {
+          "ms": 363,
+          "head": "海の",
+          "match": true
+        },
+        "la4": {
+          "ms": 398,
+          "head": "海の",
+          "match": true
+        }
+      },
+      {
+        "id": 1958,
+        "la2": {
+          "ms": 233,
+          "head": "この",
+          "match": true
+        },
+        "la4": {
+          "ms": 277,
+          "head": "この",
+          "match": true
+        },
+        "la6": {
+          "ms": 316,
+          "head": "この",
+          "match": true
+        },
+        "words": {
+          "ms": 618,
+          "head": "この",
+          "match": true
+        },
+        "evidence": {
+          "ms": 618,
+          "head": "この",
+          "match": true
+        }
+      }
+    ]
+  }
+}

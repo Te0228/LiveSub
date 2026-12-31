@@ -16,6 +16,19 @@ The INT8 encoder and joiner have been renamed without changing their contents.
 The original model is credited to Marco Yang and the icefall project.
 See Apache-2.0.txt for these components.
 
+SenseVoiceSmall by FunAudioLLM / FunASR, Alibaba Group.
+Original model https://huggingface.co/FunAudioLLM/SenseVoiceSmall
+FunASR Model Open Source License Agreement v1.1 and SenseVoiceSmall clarification
+https://github.com/QwenAudio/SenseVoice/blob/main/MODEL_LICENSE.md
+See SenseVoiceSmall-MODEL_LICENSE.md for the full agreement and clarification.
+The bundled ONNX INT8 conversion and tokens are from the sherpa-onnx release.
+https://huggingface.co/csukuangfj/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17/tree/2365baeacb507f821a0c8120fcee3d484dba7a07
+
+opencc-js 1.4.2 by The nk2028 Project, MIT. See opencc-js.txt.
+https://github.com/nk2028/opencc-js
+OpenCC dictionaries by the OpenCC authors, Apache License 2.0. See Apache-2.0.txt.
+https://github.com/BYVoid/OpenCC
+
 llama.cpp, ggml authors, MIT. See llama.cpp.txt.
 https://github.com/ggml-org/llama.cpp/tree/f74e2fa6a31cc33ab4ee4ae516641cfe62df3924
 
@@ -24,6 +37,13 @@ Electron, Chromium and React notices are included in this directory.
 
 English example, FLEURS by Alexis Conneau et al., Google. ID 1746, en_us test,
 14855926442890309286.wav, unchanged, distributed as example.wav.
+https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Japanese example, FLEURS by Alexis Conneau et al., Google. ID 1894, ja_jp test,
+1684780238029364049.wav. Peak amplitude normalized to 0.65 for playback and
+distributed as example-ja.wav. Original duration and sample rate retained.
 https://huggingface.co/datasets/google/fleurs/tree/70bb2e84b976b7e960aa89f1c648e09c59f894dd
 Creative Commons Attribution 4.0 International (CC BY 4.0)
 https://creativecommons.org/licenses/by/4.0/

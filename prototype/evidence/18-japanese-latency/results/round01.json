@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 557,
+      "p95": 2984
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 594,
+      "p95": 3380
+    },
+    "firstTopicMs": {
+      "n": 7,
+      "p50": 1628,
+      "p95": 4570
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3467,
+      "p95": 6900
+    },
+    "finalPages": {
+      "total": 26,
+      "visible": 17,
+      "readable": 14
+    },
+    "topicHits": 16,
+    "checks": 24,
+    "translationRequests": 59,
+    "pages": 24,
+    "shortPages": {
+      "5": 14,
+      "7": 3,
+      "9": 3
+    },
+    "shortPct": {
+      "5": 58.33,
+      "7": 12.5,
+      "9": 12.5
+    },
+    "erasedPer100": 79.26,
+    "shifts": 0,
+    "cer": 7.27,
+    "chrFpp": 16.22,
+    "bleu": 12.78,
+    "sourceOnly": 0,
+    "finalSegments": 12,
+    "empty": 0,
+    "worstFeedMs": 10,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1941,
+        "firstReadMs": 483,
+        "firstDrawMs": 590,
+        "firstTranslation": "这样的",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          1424,
+          3573,
+          7057
+        ],
+        "longestUpdateGapMs": 3483,
+        "requests": 3
+      },
+      {
+        "id": 1829,
+        "firstReadMs": 465,
+        "firstDrawMs": 557,
+        "firstTranslation": "税收",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          557,
+          3640,
+          null
+        ],
+        "longestUpdateGapMs": 4283,
+        "requests": 12
+      },
+      {
+        "id": 1795,
+        "firstReadMs": 577,
+        "firstDrawMs": 2087,
+        "firstTranslation": "从1988年起",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          4570,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 2301,
+        "requests": 13
+      },
+      {
+        "id": 1707,
+        "firstReadMs": 217,
+        "firstDrawMs": 395,
+        "firstTranslation": "这里",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          1628,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 6900,
+        "requests": 4
+      },
+      {
+        "id": 1776,
+        "firstReadMs": 236,
+        "firstDrawMs": 320,
+        "firstTranslation": "一晚",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          320,
+          2204,
+          2604
+        ],
+        "longestUpdateGapMs": 2117,
+        "requests": 7
+      },
+      {
+        "id": 1749,
+        "firstReadMs": 308,
+        "firstDrawMs": 514,
+        "firstTranslation": "当事人",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          2930,
+          4597,
+          9748
+        ],
+        "longestUpdateGapMs": 2416,
+        "requests": 7
+      },
+      {
+        "id": 1782,
+        "firstReadMs": 204,
+        "firstDrawMs": 909,
+        "firstTranslation": "过去",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          4559,
+          null,
+          11875
+        ],
+        "longestUpdateGapMs": 3816,
+        "requests": 7
+      },
+      {
+        "id": 1765,
+        "firstReadMs": 411,
+        "firstDrawMs": 2984,
+        "firstTranslation": "1537 年，阿苏尼翁建立。",
+        "dispatchToDrawMs": 10,
+        "anchorMs": [
+          null,
+          null,
+          7584
+        ],
+        "longestUpdateGapMs": 3467,
+        "requests": 6
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 597,
+      "p95": 3781
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 601,
+      "p95": 4177
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 1416,
+      "p95": 3082
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3933,
+      "p95": 7133
+    },
+    "finalPages": {
+      "total": 25,
+      "visible": 16,
+      "readable": 13
+    },
+    "topicHits": 20,
+    "checks": 24,
+    "translationRequests": 58,
+    "pages": 26,
+    "shortPages": {
+      "5": 17,
+      "7": 4,
+      "9": 4
+    },
+    "shortPct": {
+      "5": 65.38,
+      "7": 15.38,
+      "9": 15.38
+    },
+    "erasedPer100": 43.84,
+    "shifts": 0,
+    "cer": 7.27,
+    "chrFpp": 18.42,
+    "bleu": 16.59,
+    "sourceOnly": 0,
+    "finalSegments": 12,
+    "empty": 0,
+    "worstFeedMs": 11,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1941,
+        "firstReadMs": 479,
+        "firstDrawMs": 597,
+        "firstTranslation": "这样的",
+        "dispatchToDrawMs": 13,
+        "anchorMs": [
+          1497,
+          3664,
+          7180
+        ],
+        "longestUpdateGapMs": 3516,
+        "requests": 3
+      },
+      {
+        "id": 1829,
+        "firstReadMs": 468,
+        "firstDrawMs": 636,
+        "firstTranslation": "税收",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          636,
+          3769,
+          10904
+        ],
+        "longestUpdateGapMs": 4050,
+        "requests": 8
+      },
+      {
+        "id": 1795,
+        "firstReadMs": 580,
+        "firstDrawMs": 1920,
+        "firstTranslation": "从1988年起",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          null,
+          7852,
+          11469
+        ],
+        "longestUpdateGapMs": 5932,
+        "requests": 12
+      },
+      {
+        "id": 1707,
+        "firstReadMs": 220,
+        "firstDrawMs": 386,
+        "firstTranslation": "这里",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          1519,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 7133,
+        "requests": 4
+      },
+      {
+        "id": 1776,
+        "firstReadMs": 234,
+        "firstDrawMs": 325,
+        "firstTranslation": "一晚",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          325,
+          2225,
+          6542
+        ],
+        "longestUpdateGapMs": 3083,
+        "requests": 6
+      },
+      {
+        "id": 1749,
+        "firstReadMs": 308,
+        "firstDrawMs": 582,
+        "firstTranslation": "当事人",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          3082,
+          4565,
+          11498
+        ],
+        "longestUpdateGapMs": 3217,
+        "requests": 8
+      },
+      {
+        "id": 1782,
+        "firstReadMs": 204,
+        "firstDrawMs": 1416,
+        "firstTranslation": "此外各王朝",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          1416,
+          16016,
+          12233
+        ],
+        "longestUpdateGapMs": 3933,
+        "requests": 11
+      },
+      {
+        "id": 1765,
+        "firstReadMs": 409,
+        "firstDrawMs": 3781,
+        "firstTranslation": "1537 年，阿松西翁被设立。",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          null,
+          11897,
+          11897
+        ],
+        "longestUpdateGapMs": 5933,
+        "requests": 6
+      }
+    ]
+  }
+]

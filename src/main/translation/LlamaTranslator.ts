@@ -1,11 +1,15 @@
 const DEFAULT_SYSTEM =
   '你负责把英文实时字幕译成简体中文。只输出简洁忠实的中文译文。保留否定、时态、修正和专名，数字用阿拉伯数字，百分比用%。原文没说的信息不可补充，遇到半句不要续写。'
+const JAPANESE_SYSTEM =
+  '把日语字幕翻译成自然、简短的简体中文。只输出译文。保留否定、条件、数字和专名。不要补全半句话，不解释，不回答问题。'
 class RepeatedTranslation extends Error {}
 const THINK_TAGS = ['<think>', '</think>']
 
 interface LlamaOptions {
   apiKey?: string
+  sourceLanguage?: 'en' | 'ja'
   system?: string
+  japaneseFallback?: boolean
   maxTokens?: number
   timeoutMs?: number
 }
@@ -70,7 +74,8 @@ async function* readEvents(body: ReadableStream<Uint8Array>): AsyncGenerator<str
         const [field] = line.split(':', 1)
         const content = line.slice(field.length + 1).replace(/^ /, '')
         if (field === 'data') data.push(content)
-        if (field === 'event' && content === 'error') throw new Error('llama-server sent an error event')
+        if (field === 'event' && content === 'error')
+          throw new Error('llama-server sent an error event')
       }
 
       if (done) {
@@ -105,13 +110,16 @@ export class LlamaTranslator {
   private readonly endpoint: URL
   private readonly apiKey?: string
   private readonly system: string
+  private readonly japaneseFallback: boolean
   private readonly maxTokens: number
   private readonly timeoutMs: number
 
   constructor(url: string, options: LlamaOptions = {}) {
     this.endpoint = localEndpoint(url)
     this.apiKey = options.apiKey
-    this.system = options.system ?? DEFAULT_SYSTEM
+    this.japaneseFallback = !!options.japaneseFallback
+    this.system =
+      options.system ?? (options.sourceLanguage === 'ja' ? JAPANESE_SYSTEM : DEFAULT_SYSTEM)
     this.maxTokens = options.maxTokens ?? 96
     this.timeoutMs = options.timeoutMs ?? 35_000
   }
@@ -150,10 +158,29 @@ export class LlamaTranslator {
         ...(this.apiKey ? { Authorization: 'Bearer ' + this.apiKey } : {})
       },
       body: JSON.stringify({
-        messages: [
-          { role: 'system', content: this.system },
-          { role: 'user', content: `请翻译成中文：${text}` }
-        ],
+        // A different, example-guided request is reserved for a rejected
+        // Japanese translation. Forbid kana during the retry, still validate the result.
+        ...(this.japaneseFallback
+          ? {
+              grammar: 'root ::= [^ぁ-ヿㇰ-ㇿｦ-ﾟ\\n]+',
+              messages: [
+                {
+                  role: 'system',
+                  content: '把日语译成流畅、简洁的简体中文。保留原文的数字和否定。只写中文译文。'
+                },
+                { role: 'user', content: '週末には雪が降りませんでした。' },
+                { role: 'assistant', content: '周末没有下雪。' },
+                { role: 'user', content: '電気自動車は都市の大気汚染を減らすことができます。' },
+                { role: 'assistant', content: '电动汽车能减少城市空气污染。' },
+                { role: 'user', content: text }
+              ]
+            }
+          : {
+              messages: [
+                { role: 'system', content: this.system },
+                { role: 'user', content: `请翻译成中文：${text}` }
+              ]
+            }),
         stream: true,
         max_tokens: this.maxTokens,
         temperature: 0.1,
@@ -189,7 +216,9 @@ export class LlamaTranslator {
       }
       const { delta, finish_reason: reason } = choice
       if (reason != null && reason !== 'stop') {
-        throw new Error(`llama-server translation ended with finish_reason ${JSON.stringify(reason)}`)
+        throw new Error(
+          `llama-server translation ended with finish_reason ${JSON.stringify(reason)}`
+        )
       }
       if (delta == null ? reason == null : typeof delta !== 'object' || Array.isArray(delta)) {
         throw new Error('llama-server sent an invalid delta')
@@ -216,7 +245,8 @@ export class LlamaTranslator {
         // Keep a partial tag out of the callback until the next chunk resolves it.
         const tagStart = translation.lastIndexOf('<')
         const possibleTag =
-          tagStart >= 0 && THINK_TAGS.some((tag) => tag.startsWith(translation.slice(tagStart).toLowerCase()))
+          tagStart >= 0 &&
+          THINK_TAGS.some((tag) => tag.startsWith(translation.slice(tagStart).toLowerCase()))
         const safeLength = possibleTag ? tagStart : translation.length
         if (safeLength > publishedLength) {
           onText?.(translation.slice(0, safeLength))

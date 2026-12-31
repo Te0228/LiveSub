@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="518" viewBox="0 0 1160 518" role="img" aria-labelledby="title desc">
+  <title id="title">LiveSub 的本地实时字幕链路</title>
+  <desc id="desc">根据视频语言选择英语流式识别或日语分窗识别。识别定稿和可修订草稿进入同一队列，经本机 Qwen 翻译，在悬浮窗分段显示。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#091925"/><stop offset="1" stop-color="#172b46"/></linearGradient>
+    <marker id="tip" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="3"><path d="M0 0 6 3 0 6Z" fill="#72e4c8"/></marker>
+    <marker id="blue" orient="auto" markerWidth="8" markerHeight="8" refX="6" refY="3"><path d="M0 0 6 3 0 6Z" fill="#9eb9ff"/></marker>
+    <style>
+      text {font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#f5faff}
+      .title {font-size:25px;font-weight:650}
+      .label {font-size:20px;font-weight:600}
+      .desc {font-size:16px;fill:#c6d6e4}
+      .tag {font-size:16px;fill:#80edd2;font-weight:600}
+      .alt {fill:#b4c8ff}
+      .line {fill:none;stroke:#72e4c8;stroke-width:2;marker-end:url(#tip)}
+      .branch {fill:none;stroke:#9eb9ff;stroke-width:2;marker-end:url(#blue)}
+    </style>
+  </defs>
+  <rect width="1160" height="518" rx="22" fill="url(#bg)"/>
+  <g stroke="#75f1ce" stroke-width="4" stroke-linecap="round"><path d="M39 44v6M46 38v19M53 42v10M60 35v23M67 42v8"/></g>
+  <text class="title" x="84" y="56">LiveSub · 本机处理流程</text>
+  <text class="desc" x="1124" y="53" text-anchor="end">macOS　/　英语或日语 → 简体中文</text>
+  <path d="M36 82H1124" stroke="#324459"/>
+  <g fill="#162f41" stroke="#386258">
+    <rect x="36" y="179" width="204" height="142" rx="14"/>
+    <rect x="309" y="111" width="255" height="118" rx="14"/>
+    <rect x="638" y="179" width="203" height="142" rx="14"/>
+    <rect x="898" y="179" width="226" height="142" rx="14"/>
+    <rect x="309" y="268" width="255" height="118" rx="14" fill="#202e50" stroke="#506591"/>
+    <rect x="36" y="415" width="1088" height="74" rx="14" fill="#0c1c2a" stroke="#385268"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="138" y="213" class="tag">01　采集</text>
+    <text x="138" y="250" class="label">系统声音</text>
+    <text x="138" y="279" class="desc">ScreenCaptureKit</text>
+    <text x="138" y="303" class="desc">16 kHz · 每帧 20 ms</text>
+    <text x="436" y="143" class="tag">02　英语</text>
+    <text x="436" y="177" class="label">流式 Zipformer</text>
+    <text x="436" y="206" class="desc">持续识别，复核句首短语</text>
+    <text x="436" y="300" class="tag alt">02　日语</text>
+    <text x="436" y="334" class="label">SenseVoiceSmall</text>
+    <text x="436" y="363" class="desc">反复识别，比较相邻结果</text>
+    <text x="739" y="213" class="tag">03　调度</text>
+    <text x="739" y="250" class="label">翻译队列</text>
+    <text x="739" y="279" class="desc">优先处理定稿</text>
+    <text x="739" y="303" class="desc">只排队最新草稿</text>
+    <text x="1011" y="213" class="tag">04　翻译</text>
+    <text x="1011" y="250" class="label">Qwen3.5</text>
+    <text x="1011" y="279" class="desc">0.8B 或 2B</text>
+    <text x="1011" y="303" class="desc">llama.cpp · 本机回环</text>
+  </g>
+  <path class="line" d="M240 250H272V170H309"/>
+  <path class="branch" d="M272 250V327H309"/>
+  <path class="line" d="M564 170H600V222H638"/>
+  <path class="branch" d="M564 327H600V277H638"/>
+  <path class="line" d="M841 250H898"/>
+  <path class="line" d="M1011 321V415"/>
+  <text x="1025" y="375" class="tag">IPC</text>
+  <text x="65" y="459" class="tag">05　显示</text>
+  <text x="184" y="459" class="label">Electron 字幕浮窗</text>
+  <text x="401" y="458" class="desc">原位修订　·　按中文词组分页　·　拖动保存位置　·　可选原文</text>
+</svg>

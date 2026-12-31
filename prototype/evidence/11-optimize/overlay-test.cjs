@@ -42,7 +42,9 @@ async function check() {
     ignored.push(value)
     toggle(value, opts)
   }
-  const menu = controls.attachOverlay(win, prefs)
+  const overlay = controls.attachOverlay(win, prefs)
+  const menu = () => overlay.menu(overlay.sourceLanguage === 'ja' ? '日文' : '英文')
+  assert.equal(overlay.sourceLanguage, 'en')
   const wc = win.webContents
   await win.loadFile(join(out, 'renderer/overlay/index.html'))
   const errors = []
@@ -54,6 +56,7 @@ async function check() {
     const b = el.getBoundingClientRect()
     return {
       text: el.querySelector('.caption-translated').textContent,
+      start: el.querySelector('.caption-translated').getBoundingClientRect().left,
       final: el.dataset.final === 'true',
       id: Number(el.dataset.segment),
       rect: [b.top,b.bottom,innerHeight,...Array.from(el.children).map(x=>[x.scrollWidth,x.clientWidth])],inside: b.top >= 0 && b.bottom <= innerHeight && b.left >= 0 && b.right <= innerWidth &&
@@ -99,6 +102,8 @@ async function check() {
   menu()[0].click({ checked: true })
   await wait(80)
   assert.equal(await original(), third.original)
+  overlay.setSourceLanguage('ja')
+  assert.equal(menu()[0].label, '显示日文原文')
   const before = win.getBounds()
   const input = async (type, x, y) => {
     wc.sendInputEvent({
@@ -124,11 +129,17 @@ async function check() {
   const another = new BrowserWindow({ show: false, frame: false })
   const restored = controls.attachOverlay(another, prefs)
   assert.deepEqual(another.getBounds(), moved)
-  assert.equal(restored()[0].checked, true)
+  assert.equal(restored.menu('日文')[0].checked, true)
+  assert.equal(restored.sourceLanguage, 'ja')
   another.destroy()
   menu()[1].click()
   assert.deepEqual(win.getBounds(), before)
   assert.equal(JSON.parse(fs.readFileSync(prefs)).position, undefined)
+  const japanese = 'この電車は東京には行きません'
+  const japaneseRows = await send({ segment: third.segment + 1, original: japanese, translated: '这趟列车不去东京。', isFinal: true })
+  assert.equal(japaneseRows[0].text, '这趟列车不去东京。')
+  assert.equal(await original(), japanese)
+  await send({ reset: true, segment: third.segment + 2 })
   menu()[0].click({ checked: false })
   const full = '今晚的辩论由委员会主办，九十分钟分为六个环节。'
   const long = await send({ ...third, segment: third.segment + 1, translated: full })
@@ -148,11 +159,62 @@ async function check() {
     'New words'
   )
   assert.deepEqual(await send({ reset: true, segment: id + 1 }), [])
+  // An early, short Japanese draft must not consume the reading time for
+  // text revealed much later. A new sentence still interrupts the last page.
+  const jp = { sourceLanguage: 'ja', segment: id + 2, original: '今夜の討論は', isFinal: false }
+  const [short] = await send({ ...jp, translated: '今晚' })
+  assert.equal(short.text, '今晚')
+  const anchor = Math.round(short.start + 10)
+  const initial = win.getBounds()
+  await input('mouseMove', anchor, 61)
+  await input('mouseDown', anchor, 61)
+  await input('mouseMove', anchor - 20, 51)
+  await input('mouseUp', anchor, 61)
+  assert.equal(win.getBounds().x, initial.x - 20)
+  menu()[1].click()
+  assert.equal(win.getBounds().x, initial.x)
+  await wait(900)
+  const revised = await send({ ...jp, translated: full, isFinal: true })
+  assert.equal(revised[0].text, long[0].text)
+  assert.equal(revised[0].start, short.start)
+  await wait(800)
+  assert.equal((await snapshot())[0].text, long[0].text)
+  await wait(1050)
+  assert.equal(long[0].text + (await snapshot())[0].text, full)
+  const interrupt = await send({ ...jp, segment: id + 3, translated: '下一场' })
+  assert.equal(interrupt[0].text, '下一场')
+  // A source-only final follows a different pagination from a draft.
+  const changed = { ...jp, segment: id + 4, translated: full }
+  await send(changed)
+  await wait(2000)
+  assert.equal(long[0].text + (await snapshot())[0].text, full)
+  const fallback = await send({ ...changed, translated: '', original: full, isFinal: true })
+  assert.equal(fallback[0].text, long[0].text)
+  // Don't strand the predicate on a page that the next sentence can interrupt.
+  menu()[0].click({ checked: true })
+  const end = { ...jp, segment: id + 5, original: '彼は最初から本当のことを言っていません。' }
+  const [subject] = await send({ ...end, translated: '他始终' })
+  const complete = '他从一开始就没有对调查人员说出真相。'
+  const [joined] = await send({ ...end, translated: complete, isFinal: true })
+  assert.equal(joined.text, complete)
+  assert.equal(joined.start, subject.start)
+  assert.equal(await original(), end.original)
+  const wrapped = await wc.executeJavaScript(`
+    Array.from(document.querySelectorAll('.caption-translated > span'),x=>x.textContent)
+  `)
+  assert.equal(wrapped.length, 2)
+  assert.equal(wrapped.join(''), complete)
+  assert.ok(wrapped.every(s => s.length <= 13))
+  const orphan = '他整个晚上在城里的商店门口一直在等人。'
+  const [draftWithTail] = await send({ ...jp, segment: id + 6, translated: orphan })
+  assert.equal(draftWithTail.text, orphan)
+  assert.equal((await send({ ...jp, segment: id + 7, translated: '新段' }))[0].text, '新段')
+  assert.deepEqual(await send({ reset: true, segment: id + 8 }), [])
   assert.equal(ignored.at(-1), true)
   assert.deepEqual(errors, [])
   fs.rmSync(tmp, { recursive: true })
   console.log(
-    'PASS Electron caption revisions, single cue, pages, English, drag, restore, reset, click-through'
+    'PASS Electron caption revisions, single cue, pages, English and Japanese, drag, restore, reset, click-through'
   )
   win.destroy()
 }

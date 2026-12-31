@@ -1,0 +1,1584 @@
+{
+  "0.8B": {
+    "seven": {
+      "matched": 20,
+      "cues": 1,
+      "matchingNonCue": 19,
+      "details": [
+        {
+          "id": 1715,
+          "source": "メトロ",
+          "reference": "メトロの構内や車内の定期アナウンスはカタ",
+          "text": "地铁",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1913,
+          "source": "虎の方向",
+          "reference": "虎の咆哮は、ライオンのような雄叫びではな",
+          "text": "虎的方向",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1902,
+          "source": "当初",
+          "reference": "当初、彼はグレート・ヤーマスにあるジェー",
+          "text": "当初",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1921,
+          "source": "一方多くの国では氷説",
+          "reference": "一方、多くの国では氷雪の多い状況が普通で",
+          "text": "多国普遍持有冰河时代假说",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1720,
+          "source": "温かいチョコレート",
+          "reference": "暖かいチョコレートはベルギーの基準を満た",
+          "text": "温暖巧克力",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1746,
+          "source": "植物",
+          "reference": "植物は光合成によって太陽から養分を作りだ",
+          "text": "植物",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1810,
+          "source": "カリフォルニア",
+          "reference": "カリフォルニア州のアーノルド・シュワルツ",
+          "text": "加州",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1734,
+          "source": "科学者たちは",
+          "reference": "科学者たちは、暗黒物質は、通常の物質と同",
+          "text": "科学家们在",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1778,
+          "source": "テレビ",
+          "reference": "テレビの報道によると、原発から白煙が上が",
+          "text": "电视",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1768,
+          "source": "復動",
+          "reference": "複合施設の端にある建築物のほとんどは、観",
+          "text": "重新启动",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1730,
+          "source": "まずは1日周地区間バスステーション",
+          "reference": "バスは一日中地区間バスステーション(川を",
+          "text": "首先，请前往日本站。",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1699,
+          "source": "ある観察者が",
+          "reference": "ある観察者がビシュケクを「無政府状態」に",
+          "text": "有人观察到",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1994,
+          "source": "言うまで",
+          "reference": "言うまでもないことですが、ロマンス語のい",
+          "text": "说完了",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1780,
+          "source": "くんだりニヨガ",
+          "reference": "クンダリーニヨガは、ヨガのポーズ、呼吸、",
+          "text": "或做瑜伽",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1962,
+          "source": "ピレールは",
+          "reference": "pH レベルは、検査した化学物質に含まれ",
+          "text": "皮埃尔是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1881,
+          "source": "また郊外学習",
+          "reference": "また、校外学習を仮想的に共有することは、",
+          "text": "此外，郊外学习",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1790,
+          "source": "彼の作品",
+          "reference": "彼の作品は、その質の高さと詳細さが評価さ",
+          "text": "他的作品",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1774,
+          "source": "離島",
+          "reference": "離島では、英国と米国の通貨を使えますが、",
+          "text": "岛屿",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1672,
+          "source": "記事",
+          "reference": "生地の温度が上がりすぎないように気を付け",
+          "text": "文章",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1846,
+          "source": "そのため",
+          "reference": "そのため、この形式のアスペクト比（12で",
+          "text": "因此",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1974,
+          "source": "同じように",
+          "reference": "同じように、男性は膝を覆うズボンを履くこ",
+          "text": "同样如此",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1722,
+          "source": "今年",
+          "reference": "今年初めに知事職に就き、先月、同性婚を合",
+          "text": "今年",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1802,
+          "source": "インターネットはマスコミュニケーションと対人コミュニケーションの両養素を",
+          "reference": "インターネットは、マスコミュニケーション",
+          "text": "互联网既包含大众沟通与人际沟通的",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1834,
+          "source": "また北側に",
+          "reference": "また、北側に行くなら世界的に有名なマリア",
+          "text": "此外，北侧",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1887,
+          "source": "その病院",
+          "reference": "その病院に勤務しながら、リギンズは余暇を",
+          "text": "那家医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1934,
+          "source": "通常",
+          "reference": "通常、ここではいつも観光客や業者たちが発",
+          "text": "通常",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1758,
+          "source": "軍刀は",
+          "reference": "群島は半島の北120 kmに位置します。",
+          "text": "刀是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1733,
+          "source": "78ある低言うち最初に",
+          "reference": "78ある提言うち最初に挙げられているのは",
+          "text": "其中 78 个低语中，第一个是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1957,
+          "source": "彼はこの噂を",
+          "reference": "彼はこの噂を「政治的なおしゃべりと愚かさ",
+          "text": "彼曾听闻此事",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1685,
+          "source": "例えば世界で",
+          "reference": "例えば、世界で最も普及している静止画写真",
+          "text": "例如，世界范围内",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1888,
+          "source": "再入",
+          "reference": "再入国ショックは（新婚旅行の時期が少ない",
+          "text": "再次进入",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1668,
+          "source": "ワイルドカード",
+          "reference": "ワイルドカードを購入するとお得な場合があ",
+          "text": "王牌卡片",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 19,
+      "cues": 1,
+      "matchingNonCue": 18,
+      "details": [
+        {
+          "id": 1715,
+          "source": "メトロ",
+          "reference": "メトロの構内や車内の定期アナウンスはカタ",
+          "text": "地铁",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1913,
+          "source": "虎の方向",
+          "reference": "虎の咆哮は、ライオンのような雄叫びではな",
+          "text": "虎的方向",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1902,
+          "source": "当初",
+          "reference": "当初、彼はグレート・ヤーマスにあるジェー",
+          "text": "当初",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1921,
+          "source": "一方多くの国では氷説",
+          "reference": "一方、多くの国では氷雪の多い状況が普通で",
+          "text": "多国普遍持有冰河时代假说",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1720,
+          "source": "温かいチョコレー",
+          "reference": "暖かいチョコレートはベルギーの基準を満た",
+          "text": "温暖巧克力",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1746,
+          "source": "植物",
+          "reference": "植物は光合成によって太陽から養分を作りだ",
+          "text": "植物",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1810,
+          "source": "仮放",
+          "reference": "カリフォルニア州のアーノルド・シュワルツ",
+          "text": "临时安置",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1734,
+          "source": "科学者",
+          "reference": "科学者たちは、暗黒物質は、通常の物質と同",
+          "text": "科学家",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1778,
+          "source": "テレビ",
+          "reference": "テレビの報道によると、原発から白煙が上が",
+          "text": "电视",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1768,
+          "source": "復動",
+          "reference": "複合施設の端にある建築物のほとんどは、観",
+          "text": "重新启动",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1730,
+          "source": "まずは1日周地区間バスステーション",
+          "reference": "バスは一日中地区間バスステーション(川を",
+          "text": "首先，请前往日本站。",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1699,
+          "source": "ある観察者が",
+          "reference": "ある観察者がビシュケクを「無政府状態」に",
+          "text": "有人观察到",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1994,
+          "source": "言うまで",
+          "reference": "言うまでもないことですが、ロマンス語のい",
+          "text": "说完了",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1780,
+          "source": "くんだりニヨガ",
+          "reference": "クンダリーニヨガは、ヨガのポーズ、呼吸、",
+          "text": "或做瑜伽",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1962,
+          "source": "ピーエチ",
+          "reference": "pH レベルは、検査した化学物質に含まれ",
+          "text": "皮埃特",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1881,
+          "source": "また郊外学習",
+          "reference": "また、校外学習を仮想的に共有することは、",
+          "text": "此外，郊外学习",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1790,
+          "source": "彼の作品",
+          "reference": "彼の作品は、その質の高さと詳細さが評価さ",
+          "text": "他的作品",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1774,
+          "source": "離島",
+          "reference": "離島では、英国と米国の通貨を使えますが、",
+          "text": "岛屿",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1672,
+          "source": "記事",
+          "reference": "生地の温度が上がりすぎないように気を付け",
+          "text": "文章",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1846,
+          "source": "そのため",
+          "reference": "そのため、この形式のアスペクト比（12で",
+          "text": "因此",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1974,
+          "source": "同じように",
+          "reference": "同じように、男性は膝を覆うズボンを履くこ",
+          "text": "同样如此",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1722,
+          "source": "今年",
+          "reference": "今年初めに知事職に就き、先月、同性婚を合",
+          "text": "今年",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1802,
+          "source": "インターネットはマスコミュニケーションと対人コミュニケーションの両養素を",
+          "reference": "インターネットは、マスコミュニケーション",
+          "text": "互联网既包含大众沟通与人际沟通的",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1834,
+          "source": "また北側に",
+          "reference": "また、北側に行くなら世界的に有名なマリア",
+          "text": "此外，北侧",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1887,
+          "source": "その病院",
+          "reference": "その病院に勤務しながら、リギンズは余暇を",
+          "text": "那家医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1934,
+          "source": "通常",
+          "reference": "通常、ここではいつも観光客や業者たちが発",
+          "text": "通常",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1758,
+          "source": "軍刀は",
+          "reference": "群島は半島の北120 kmに位置します。",
+          "text": "刀是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1733,
+          "source": "78ある低言うち最初に",
+          "reference": "78ある提言うち最初に挙げられているのは",
+          "text": "其中 78 个低语中，第一个是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1957,
+          "source": "彼はこの噂を",
+          "reference": "彼はこの噂を「政治的なおしゃべりと愚かさ",
+          "text": "彼曾听闻此事",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1685,
+          "source": "例えば世界",
+          "reference": "例えば、世界で最も普及している静止画写真",
+          "text": "例如世界",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1888,
+          "source": "再入",
+          "reference": "再入国ショックは（新婚旅行の時期が少ない",
+          "text": "再次进入",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1668,
+          "source": "ワイルドカード",
+          "reference": "ワイルドカードを購入するとお得な場合があ",
+          "text": "王牌卡片",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "pilot09": {
+      "matched": 24,
+      "cues": 3,
+      "matchingNonCue": 22,
+      "details": [
+        {
+          "id": 1715,
+          "source": "メトロ",
+          "reference": "メトロの構内や車内の定期アナウンスはカタ",
+          "text": "地铁",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1913,
+          "source": "虎の",
+          "reference": "虎の咆哮は、ライオンのような雄叫びではな",
+          "text": "老虎的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1902,
+          "source": "当初",
+          "reference": "当初、彼はグレート・ヤーマスにあるジェー",
+          "text": "当初",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1921,
+          "source": "一方",
+          "reference": "一方、多くの国では氷雪の多い状況が普通で",
+          "text": "另一方面",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1720,
+          "source": "暖かい",
+          "reference": "暖かいチョコレートはベルギーの基準を満た",
+          "text": "温暖的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1746,
+          "source": "食物",
+          "reference": "植物は光合成によって太陽から養分を作りだ",
+          "text": "食物",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1810,
+          "source": "カリフォルニア",
+          "reference": "カリフォルニア州のアーノルド・シュワルツ",
+          "text": "加州",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1734,
+          "source": "科学者",
+          "reference": "科学者たちは、暗黒物質は、通常の物質と同",
+          "text": "科学家",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1778,
+          "source": "テレビ",
+          "reference": "テレビの報道によると、原発から白煙が上が",
+          "text": "电视",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1768,
+          "source": "複道施設",
+          "reference": "複合施設の端にある建築物のほとんどは、観",
+          "text": "道路设施",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1730,
+          "source": "まずは",
+          "reference": "バスは一日中地区間バスステーション(川を",
+          "text": "首先",
+          "match": false,
+          "cue": true
+        },
+        {
+          "id": 1699,
+          "source": "ある観察者が",
+          "reference": "ある観察者がビシュケクを「無政府状態」に",
+          "text": "有人观察到",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1994,
+          "source": "言うまでもない",
+          "reference": "言うまでもないことですが、ロマンス語のい",
+          "text": "无须赘述",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1780,
+          "source": "くんだりニヨガ",
+          "reference": "クンダリーニヨガは、ヨガのポーズ、呼吸、",
+          "text": "或做瑜伽",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1962,
+          "source": "ピチレールは",
+          "reference": "pH レベルは、検査した化学物質に含まれ",
+          "text": "皮特雷尔",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1881,
+          "source": "また",
+          "reference": "また、校外学習を仮想的に共有することは、",
+          "text": "另外",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1790,
+          "source": "彼の",
+          "reference": "彼の作品は、その質の高さと詳細さが評価さ",
+          "text": "他的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1774,
+          "source": "離島",
+          "reference": "離島では、英国と米国の通貨を使えますが、",
+          "text": "离岛",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1672,
+          "source": "記事",
+          "reference": "生地の温度が上がりすぎないように気を付け",
+          "text": "文章",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1846,
+          "source": "そのため",
+          "reference": "そのため、この形式のアスペクト比（12で",
+          "text": "因此",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1974,
+          "source": "同じ",
+          "reference": "同じように、男性は膝を覆うズボンを履くこ",
+          "text": "相同的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1722,
+          "source": "今年",
+          "reference": "今年初めに知事職に就き、先月、同性婚を合",
+          "text": "今年",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1802,
+          "source": "インターネット",
+          "reference": "インターネットは、マスコミュニケーション",
+          "text": "互联网",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1834,
+          "source": "また",
+          "reference": "また、北側に行くなら世界的に有名なマリア",
+          "text": "另外",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1887,
+          "source": "その病院",
+          "reference": "その病院に勤務しながら、リギンズは余暇を",
+          "text": "那家医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1934,
+          "source": "通常",
+          "reference": "通常、ここではいつも観光客や業者たちが発",
+          "text": "通常",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1758,
+          "source": "軍刀は",
+          "reference": "群島は半島の北120 kmに位置します。",
+          "text": "刀是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1733,
+          "source": "78ある低言打ち最初に",
+          "reference": "78ある提言うち最初に挙げられているのは",
+          "text": "78 个低语第一次",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1957,
+          "source": "彼はこの噂を",
+          "reference": "彼はこの噂を「政治的なおしゃべりと愚かさ",
+          "text": "彼曾听闻此事",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1685,
+          "source": "例えば",
+          "reference": "例えば、世界で最も普及している静止画写真",
+          "text": "例如",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1888,
+          "source": "再入",
+          "reference": "再入国ショックは（新婚旅行の時期が少ない",
+          "text": "再次进入",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1668,
+          "source": "ワイルド",
+          "reference": "ワイルドカードを購入するとお得な場合があ",
+          "text": "狂野",
+          "match": true,
+          "cue": false
+        }
+      ]
+    }
+  },
+  "2B": {
+    "seven": {
+      "matched": 20,
+      "cues": 1,
+      "matchingNonCue": 19,
+      "details": [
+        {
+          "id": 1715,
+          "source": "メトロ",
+          "reference": "メトロの構内や車内の定期アナウンスはカタ",
+          "text": "地铁",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1913,
+          "source": "虎の方向",
+          "reference": "虎の咆哮は、ライオンのような雄叫びではな",
+          "text": "虎的方向",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1902,
+          "source": "当初",
+          "reference": "当初、彼はグレート・ヤーマスにあるジェー",
+          "text": "当初",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1921,
+          "source": "一方多くの国では氷説",
+          "reference": "一方、多くの国では氷雪の多い状況が普通で",
+          "text": "许多国家认为冰层说",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1720,
+          "source": "温かいチョコレート",
+          "reference": "暖かいチョコレートはベルギーの基準を満た",
+          "text": "温暖的巧克力",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1746,
+          "source": "植物",
+          "reference": "植物は光合成によって太陽から養分を作りだ",
+          "text": "植物",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1810,
+          "source": "カリフォルニア",
+          "reference": "カリフォルニア州のアーノルド・シュワルツ",
+          "text": "加利福尼亚",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1734,
+          "source": "科学者たちは",
+          "reference": "科学者たちは、暗黒物質は、通常の物質と同",
+          "text": "科学家们",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1778,
+          "source": "テレビ",
+          "reference": "テレビの報道によると、原発から白煙が上が",
+          "text": "电视",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1768,
+          "source": "複道施設",
+          "reference": "複合施設の端にある建築物のほとんどは、観",
+          "text": "复道设施",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1730,
+          "source": "まずは1日周地区間バスステーション",
+          "reference": "バスは一日中地区間バスステーション(川を",
+          "text": "首先，1 日周地区间巴士车站",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1699,
+          "source": "ある観察者が",
+          "reference": "ある観察者がビシュケクを「無政府状態」に",
+          "text": "一个观察者",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1994,
+          "source": "言うまで",
+          "reference": "言うまでもないことですが、ロマンス語のい",
+          "text": "说之前",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1780,
+          "source": "クンダアリーニヨガはヨガのポーズ呼吸マントラムードラなどを組み合わせてクンダアリーに",
+          "reference": "クンダリーニヨガは、ヨガのポーズ、呼吸、",
+          "text": "kundalini 瑜伽通过结合体式、",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1962,
+          "source": "ピレールは",
+          "reference": "pH レベルは、検査した化学物質に含まれ",
+          "text": "皮埃尔",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1881,
+          "source": "また郊外学習",
+          "reference": "また、校外学習を仮想的に共有することは、",
+          "text": "郊外学习",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1790,
+          "source": "彼の作品",
+          "reference": "彼の作品は、その質の高さと詳細さが評価さ",
+          "text": "他的作品",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1774,
+          "source": "離島",
+          "reference": "離島では、英国と米国の通貨を使えますが、",
+          "text": "离岛",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1672,
+          "source": "記事",
+          "reference": "生地の温度が上がりすぎないように気を付け",
+          "text": "文章",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1846,
+          "source": "そのため",
+          "reference": "そのため、この形式のアスペクト比（12で",
+          "text": "因此",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1974,
+          "source": "同じように",
+          "reference": "同じように、男性は膝を覆うズボンを履くこ",
+          "text": "同样",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1722,
+          "source": "今年",
+          "reference": "今年初めに知事職に就き、先月、同性婚を合",
+          "text": "今年",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1802,
+          "source": "インターネットはマスコミュニケーションと対人コミュニケーションの両養素を",
+          "reference": "インターネットは、マスコミュニケーション",
+          "text": "互联网是人际沟通与大众传播的两大",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1834,
+          "source": "また北側に",
+          "reference": "また、北側に行くなら世界的に有名なマリア",
+          "text": "另外北边",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1887,
+          "source": "その病院",
+          "reference": "その病院に勤務しながら、リギンズは余暇を",
+          "text": "那个医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1934,
+          "source": "通常",
+          "reference": "通常、ここではいつも観光客や業者たちが発",
+          "text": "通常",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1758,
+          "source": "軍刀は",
+          "reference": "群島は半島の北120 kmに位置します。",
+          "text": "军刀",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1733,
+          "source": "78ある低言うち最初に",
+          "reference": "78ある提言うち最初に挙げられているのは",
+          "text": "78 个低语中，第一个",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1957,
+          "source": "彼はこの噂を",
+          "reference": "彼はこの噂を「政治的なおしゃべりと愚かさ",
+          "text": "他正在说这个传闻",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1685,
+          "source": "例えば世界で",
+          "reference": "例えば、世界で最も普及している静止画写真",
+          "text": "例如世界",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1888,
+          "source": "再入",
+          "reference": "再入国ショックは（新婚旅行の時期が少ない",
+          "text": "再入",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1668,
+          "source": "ワイルドカード",
+          "reference": "ワイルドカードを購入するとお得な場合があ",
+          "text": "狂野卡片",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 19,
+      "cues": 1,
+      "matchingNonCue": 18,
+      "details": [
+        {
+          "id": 1715,
+          "source": "メトロ",
+          "reference": "メトロの構内や車内の定期アナウンスはカタ",
+          "text": "地铁",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1913,
+          "source": "虎の方向",
+          "reference": "虎の咆哮は、ライオンのような雄叫びではな",
+          "text": "虎的方向",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1902,
+          "source": "当初",
+          "reference": "当初、彼はグレート・ヤーマスにあるジェー",
+          "text": "当初",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1921,
+          "source": "一方多くの国では氷説",
+          "reference": "一方、多くの国では氷雪の多い状況が普通で",
+          "text": "许多国家认为冰层说",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1720,
+          "source": "温かいチョコレー",
+          "reference": "暖かいチョコレートはベルギーの基準を満た",
+          "text": "温暖的巧克力饮料",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1746,
+          "source": "植物",
+          "reference": "植物は光合成によって太陽から養分を作りだ",
+          "text": "植物",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1810,
+          "source": "仮放",
+          "reference": "カリフォルニア州のアーノルド・シュワルツ",
+          "text": "假放",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1734,
+          "source": "科学者",
+          "reference": "科学者たちは、暗黒物質は、通常の物質と同",
+          "text": "科学者",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1778,
+          "source": "テレビ",
+          "reference": "テレビの報道によると、原発から白煙が上が",
+          "text": "电视",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1768,
+          "source": "複道施設",
+          "reference": "複合施設の端にある建築物のほとんどは、観",
+          "text": "复道设施",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1730,
+          "source": "まずは1日周地区間バスステーション",
+          "reference": "バスは一日中地区間バスステーション(川を",
+          "text": "首先，1 日周地区间巴士车站",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1699,
+          "source": "ある観察者が",
+          "reference": "ある観察者がビシュケクを「無政府状態」に",
+          "text": "一个观察者",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1994,
+          "source": "言うまで",
+          "reference": "言うまでもないことですが、ロマンス語のい",
+          "text": "说之前",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1780,
+          "source": "くんだりニヨガ",
+          "reference": "クンダリーニヨガは、ヨガのポーズ、呼吸、",
+          "text": "瑜伽练习",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1962,
+          "source": "ピーエチ",
+          "reference": "pH レベルは、検査した化学物質に含まれ",
+          "text": "皮埃特",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1881,
+          "source": "また郊外学習",
+          "reference": "また、校外学習を仮想的に共有することは、",
+          "text": "郊外学习",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1790,
+          "source": "彼の作品",
+          "reference": "彼の作品は、その質の高さと詳細さが評価さ",
+          "text": "他的作品",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1774,
+          "source": "離島",
+          "reference": "離島では、英国と米国の通貨を使えますが、",
+          "text": "离岛",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1672,
+          "source": "記事",
+          "reference": "生地の温度が上がりすぎないように気を付け",
+          "text": "文章",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1846,
+          "source": "そのため",
+          "reference": "そのため、この形式のアスペクト比（12で",
+          "text": "因此",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1974,
+          "source": "同じように",
+          "reference": "同じように、男性は膝を覆うズボンを履くこ",
+          "text": "同样",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1722,
+          "source": "今年",
+          "reference": "今年初めに知事職に就き、先月、同性婚を合",
+          "text": "今年",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1802,
+          "source": "インターネットはマスコミュニケーションと対人コミュニケーションの両養素を",
+          "reference": "インターネットは、マスコミュニケーション",
+          "text": "互联网是人际沟通与大众传播的两大",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1834,
+          "source": "また北側に",
+          "reference": "また、北側に行くなら世界的に有名なマリア",
+          "text": "另外北边",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1887,
+          "source": "その病院",
+          "reference": "その病院に勤務しながら、リギンズは余暇を",
+          "text": "那个医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1934,
+          "source": "通常",
+          "reference": "通常、ここではいつも観光客や業者たちが発",
+          "text": "通常",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1758,
+          "source": "軍刀は",
+          "reference": "群島は半島の北120 kmに位置します。",
+          "text": "军刀",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1733,
+          "source": "78ある低言うち最初に",
+          "reference": "78ある提言うち最初に挙げられているのは",
+          "text": "78 个低语中，第一个",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1957,
+          "source": "彼はこの噂を",
+          "reference": "彼はこの噂を「政治的なおしゃべりと愚かさ",
+          "text": "他正在说这个传闻",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1685,
+          "source": "例えば世界",
+          "reference": "例えば、世界で最も普及している静止画写真",
+          "text": "例如世界",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1888,
+          "source": "再入",
+          "reference": "再入国ショックは（新婚旅行の時期が少ない",
+          "text": "再入",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1668,
+          "source": "ワイルドカード",
+          "reference": "ワイルドカードを購入するとお得な場合があ",
+          "text": "狂野卡片",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "pilot09": {
+      "matched": 25,
+      "cues": 3,
+      "matchingNonCue": 23,
+      "details": [
+        {
+          "id": 1715,
+          "source": "メトロ",
+          "reference": "メトロの構内や車内の定期アナウンスはカタ",
+          "text": "地铁",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1913,
+          "source": "虎の",
+          "reference": "虎の咆哮は、ライオンのような雄叫びではな",
+          "text": "老虎的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1902,
+          "source": "当初",
+          "reference": "当初、彼はグレート・ヤーマスにあるジェー",
+          "text": "当初",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1921,
+          "source": "一方",
+          "reference": "一方、多くの国では氷雪の多い状況が普通で",
+          "text": "另一方面",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1720,
+          "source": "暖かい",
+          "reference": "暖かいチョコレートはベルギーの基準を満た",
+          "text": "温暖的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1746,
+          "source": "植物",
+          "reference": "植物は光合成によって太陽から養分を作りだ",
+          "text": "植物",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1810,
+          "source": "カリフォルニア",
+          "reference": "カリフォルニア州のアーノルド・シュワルツ",
+          "text": "加利福尼亚",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1734,
+          "source": "科学者",
+          "reference": "科学者たちは、暗黒物質は、通常の物質と同",
+          "text": "科学家",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1778,
+          "source": "テレビ",
+          "reference": "テレビの報道によると、原発から白煙が上が",
+          "text": "电视",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1768,
+          "source": "複道施設",
+          "reference": "複合施設の端にある建築物のほとんどは、観",
+          "text": "复道设施",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1730,
+          "source": "まずは",
+          "reference": "バスは一日中地区間バスステーション(川を",
+          "text": "首先",
+          "match": false,
+          "cue": true
+        },
+        {
+          "id": 1699,
+          "source": "ある観察者が",
+          "reference": "ある観察者がビシュケクを「無政府状態」に",
+          "text": "一个观察者",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1994,
+          "source": "言うまでもない",
+          "reference": "言うまでもないことですが、ロマンス語のい",
+          "text": "无需言明",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1780,
+          "source": "くんだりニヨガ",
+          "reference": "クンダリーニヨガは、ヨガのポーズ、呼吸、",
+          "text": "瑜伽练习",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1962,
+          "source": "ピチレールは",
+          "reference": "pH レベルは、検査した化学物質に含まれ",
+          "text": "皮克林",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1881,
+          "source": "また",
+          "reference": "また、校外学習を仮想的に共有することは、",
+          "text": "另外",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1790,
+          "source": "彼の",
+          "reference": "彼の作品は、その質の高さと詳細さが評価さ",
+          "text": "他的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1774,
+          "source": "離島",
+          "reference": "離島では、英国と米国の通貨を使えますが、",
+          "text": "离岛",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1672,
+          "source": "記事",
+          "reference": "生地の温度が上がりすぎないように気を付け",
+          "text": "文章",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1846,
+          "source": "そのため",
+          "reference": "そのため、この形式のアスペクト比（12で",
+          "text": "因此",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1974,
+          "source": "同じ",
+          "reference": "同じように、男性は膝を覆うズボンを履くこ",
+          "text": "相同的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1722,
+          "source": "今年",
+          "reference": "今年初めに知事職に就き、先月、同性婚を合",
+          "text": "今年",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1802,
+          "source": "インターネット",
+          "reference": "インターネットは、マスコミュニケーション",
+          "text": "互联网",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1834,
+          "source": "また",
+          "reference": "また、北側に行くなら世界的に有名なマリア",
+          "text": "另外",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1887,
+          "source": "その病院",
+          "reference": "その病院に勤務しながら、リギンズは余暇を",
+          "text": "那个医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1934,
+          "source": "通常",
+          "reference": "通常、ここではいつも観光客や業者たちが発",
+          "text": "通常",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1758,
+          "source": "軍刀は",
+          "reference": "群島は半島の北120 kmに位置します。",
+          "text": "军刀",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1733,
+          "source": "78ある低言打ち最初に挙げられているのは敵対的な介入に対してイラクの国境を確保し近隣諸国との外交関係を再び確立するために年内にある",
+          "reference": "78ある提言うち最初に挙げられているのは",
+          "text": "78 个低语中，",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1957,
+          "source": "彼はこの噂を",
+          "reference": "彼はこの噂を「政治的なおしゃべりと愚かさ",
+          "text": "他正在说这个传闻",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1685,
+          "source": "例えば",
+          "reference": "例えば、世界で最も普及している静止画写真",
+          "text": "例如",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1888,
+          "source": "再入",
+          "reference": "再入国ショックは（新婚旅行の時期が少ない",
+          "text": "再入",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1668,
+          "source": "ワイルドカード",
+          "reference": "ワイルドカードを購入するとお得な場合があ",
+          "text": "狂野卡片",
+          "match": true,
+          "cue": false
+        }
+      ]
+    }
+  }
+}

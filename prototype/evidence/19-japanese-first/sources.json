@@ -1,0 +1,350 @@
+{
+  "emma": {
+    "url": "https://api.github.com/repos/facebookresearch/seamless_communication/contents/docs/streaming/README.md",
+    "bytes": 5818,
+    "sha256": "562519cc8d3689a6a96f73f5906132391ce8feacdf018f7428e9941d1752aa37",
+    "gitBlob": "3a1118d6400c76da95524eb097b68f2af8deb11e",
+    "page": "https://github.com/facebookresearch/seamless_communication/blob/main/docs/streaming/README.md"
+  },
+  "metalicense": {
+    "url": "https://api.github.com/repos/facebookresearch/seamless_communication/readme",
+    "bytes": 33233,
+    "sha256": "8a248c41bbaf8cc6ebb748f7e28ed003e457b0c64071ff8f0d058daae985151d",
+    "gitBlob": "55450580bf143764a188104ad4ef21792fffabee",
+    "page": "https://github.com/facebookresearch/seamless_communication/blob/main/README.md"
+  },
+  "metaagent": {
+    "url": "https://api.github.com/repos/facebookresearch/seamless_communication/contents/src/seamless_communication/streaming/agents/online_text_decoder.py",
+    "bytes": 22522,
+    "sha256": "955b9d25a9f3065b88ea6473571222284875df3242efb42ace1476d79317abac",
+    "gitBlob": "3b5fedda88a2340fc5cd2fb5ece0ca527f0fdb5e",
+    "page": "https://github.com/facebookresearch/seamless_communication/blob/main/src/seamless_communication/streaming/agents/online_text_decoder.py"
+  },
+  "asr": {
+    "url": "https://api.github.com/repos/FunAudioLLM/SenseVoice/readme",
+    "bytes": 55410,
+    "sha256": "6a0623dafde2a0a08d81b483e527b5253465a858fbdda0d9643318a6df3b84cd",
+    "gitBlob": "c87f5ee84891220d295d7acc1b5aa0e5be071c74",
+    "page": "https://github.com/QwenAudio/SenseVoice/blob/main/README.md"
+  },
+  "appledevice": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/speech/sfspeechrecognizer/supportsondevicerecognition.json",
+    "bytes": 15659,
+    "sha256": "d4bde28d08fcf4f192be276a83f80fde59e8afc6325be2f3ba4af34ccad2f723"
+  },
+  "appleforce": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/speech/sfspeechrecognitionrequest/requiresondevicerecognition.json",
+    "bytes": 15196,
+    "sha256": "dd8a048052b94795ff650b4ffb9ae69249989efa30c655b92442e3b85bd5c6f4"
+  },
+  "whisper": {
+    "url": "https://api.github.com/repos/ufal/whisper_streaming/contents/whisper_online.py",
+    "bytes": 54436,
+    "sha256": "cdcf85c7b9576ceb24d39fb07ac800548f1541312fbdb67234f6927b0f230bba",
+    "gitBlob": "031d8c93da73c1aa5d1f1a97310238de871fdff6",
+    "page": "https://github.com/ufal/whisper_streaming/blob/main/whisper_online.py"
+  },
+  "speechtrans": {
+    "url": "https://arxiv.org/abs/2312.05187",
+    "bytes": 53561,
+    "sha256": "56f702d4182bd68aac3641844becb7a714c208233c05d9e586e6808cbb702e66"
+  },
+  "simultrans": {
+    "url": "https://api.github.com/repos/ufal/SimulStreaming/contents/simulstreaming_translate.py",
+    "bytes": 34453,
+    "sha256": "e1957246f7eb1ebfdc65c7dc46cc67ba0f670e3c2248909e0f86614b7a48cc8b",
+    "gitBlob": "f8c6dfc391d1a1698b89b7d1de52ed777f240b0d",
+    "page": "https://github.com/ufal/SimulStreaming/blob/main/simulstreaming_translate.py"
+  },
+  "whisperstream": {
+    "url": "https://aclanthology.org/2023.ijcnlp-demo.3/",
+    "bytes": 36971,
+    "sha256": "49a37f70dfddc2f5274e5a6c34fd8ed17668ccdd27f71d8ac632137b26c226cb"
+  },
+  "hy": {
+    "url": "https://api.github.com/repos/Tencent-Hunyuan/Hy-SimulMT/readme",
+    "bytes": 36356,
+    "sha256": "05e4176a2f95458d95c2bc1077819cdd407b212ca1e33105cdefb1437bfbdd67",
+    "gitBlob": "6e62403a2539e309dbe7a34f7220ddb4cf21d187",
+    "page": "https://github.com/Tencent-Hunyuan/Hy-SimulMT/blob/main/README.md"
+  },
+  "sherpa": {
+    "url": "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/asr-models",
+    "bytes": 831438,
+    "sha256": "5a18a9f953e4711632f0604b894b3377b1abd5c34d9cf50d63c57209e6646a6a",
+    "page": "https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models"
+  },
+  "qwen": {
+    "url": "https://api.github.com/repos/QwenLM/Qwen3-ASR/readme",
+    "bytes": 84234,
+    "sha256": "6d14b98f88dd76c3a48e8b315c8c3482198046a776f128d550a20aa5a28a71e6",
+    "gitBlob": "11cb7f061dd669e8a1024a030a7e668bd389bef3",
+    "page": "https://github.com/QwenLM/Qwen3-ASR/blob/main/README.md"
+  },
+  "seamless": {
+    "url": "https://api.github.com/repos/facebookresearch/seamless_communication/contents/docs/m4t/README.md",
+    "bytes": 29859,
+    "sha256": "752aeaf885c045002d5f497b3e86431dfc27544b3ee9cf9b3112019bcf50ddd1",
+    "gitBlob": "f98a626ba89ea12ffaeec75c28121fa86e36346c",
+    "page": "https://github.com/facebookresearch/seamless_communication/blob/main/docs/m4t/README.md"
+  },
+  "whisperkit": {
+    "url": "https://api.github.com/repos/argmaxinc/WhisperKit/readme",
+    "bytes": 39448,
+    "sha256": "a7747dc7b56b7a6ee8341c23aca413db71994537feb7d1bec4ab3ee0cd899047",
+    "gitBlob": "5e95fafb0e1e0c90bbcf989cd26053230c6eb388",
+    "page": "https://github.com/argmaxinc/argmax-oss-swift/blob/main/README.md"
+  },
+  "apple": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/speech/speechtranscriber.json",
+    "bytes": 23235,
+    "sha256": "f6112150776c80d816ca9d62c13ebee8cf52e47da3b0ebd6b88d571e323661d0"
+  },
+  "applelive": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/speech/sfspeechrecognitionrequest/shouldreportpartialresults.json",
+    "bytes": 11553,
+    "sha256": "a13c1fad3150729a808b54febf4cf7a099ffa2e8b54f929d0cd9dbcdcb490e27"
+  },
+  "streamatt": {
+    "url": "https://aclanthology.org/2025.iwslt-1.41/",
+    "bytes": 41593,
+    "sha256": "29a0bc1b81d99b7c0364eadf29fa18d9703e425e1425fc683d1c1cca415725df"
+  },
+  "waitk": {
+    "url": "https://aclanthology.org/P19-1289/",
+    "bytes": 46610,
+    "sha256": "5a7351fa9c11b24a3a1132c7a3cb9a9c52e610dc4d9dfe8eb3c8ef8050a4e17d"
+  },
+  "alibaba": {
+    "url": "https://help.aliyun.com/zh/model-studio/qwen3-5-livetranslate-flash-realtime",
+    "bytes": 195893,
+    "sha256": "00463776cd59c9eb19afa3181f9a6a0673355dcd6865d35abb09e635f897aad8"
+  },
+  "alievents": {
+    "url": "https://help.aliyun.com/zh/model-studio/live-translator-server-events",
+    "bytes": 224923,
+    "sha256": "8de017dffdedd559150e7e55a9a9347eecadbd6c2b1370bfd7f4b9fa401ad5ee"
+  },
+  "reazon": {
+    "url": "https://api.github.com/repos/reazon-research/ReazonSpeech/readme",
+    "bytes": 4750,
+    "sha256": "6d45ef5851cae629befbb2f9708ab73b45ba0fea1f74fe68fbfc0931ac75de39",
+    "gitBlob": "91f461ac8912977da77b8f6d2feb4e22ad595c1a",
+    "page": "https://github.com/reazon-research/ReazonSpeech/blob/master/README.rst"
+  },
+  "simul": {
+    "url": "https://api.github.com/repos/ufal/SimulStreaming/readme",
+    "bytes": 13594,
+    "sha256": "46eb2e7bbee2f86e4fc05acfb33fa1a5c36bf5d13725e701c41beea757b655ca",
+    "gitBlob": "9d6d120ccfd12355a040ba01e6437c4ff42969e2",
+    "page": "https://github.com/ufal/SimulStreaming/blob/main/README.md"
+  },
+  "zhsub": {
+    "url": "https://api.github.com/repos/x000y/zhsub/contents/zhsub.py?ref=v0.1.3",
+    "bytes": 20214,
+    "sha256": "acbea55b771adfc7ff0d1fad6bed49f1ec53352ec564420146979c55a8e05051",
+    "gitBlob": "e47da6a9476bc27a2516850eecd409839fb2473d",
+    "page": "https://github.com/x000y/zhsub/blob/v0.1.3/zhsub.py"
+  },
+  "retranslation": {
+    "url": "https://arxiv.org/abs/1912.03393",
+    "bytes": 42179,
+    "sha256": "d8a4e11eb0d2b6af32200903150dfc48afd01d0ca60a68ef52fa642b291935dd"
+  },
+  "azure": {
+    "url": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/captioning-concepts",
+    "bytes": 59952,
+    "sha256": "740b7206e30f14f9c9d4b4405ca53ddba299ef093798fe30979f689d4bea3735"
+  },
+  "aws": {
+    "url": "https://docs.aws.amazon.com/transcribe/latest/dg/streaming-partial-results.html",
+    "bytes": 25755,
+    "sha256": "21eb1754515ec598ec5517c41492f24ddb7c403a57ee424c96208655baa21a93"
+  },
+  "icu": {
+    "url": "https://tc39.es/ecma402/#relativetimeformat-objects",
+    "bytes": 1137814,
+    "sha256": "fa43eb3bc031a2d074f2616e1babe5b47dbe98a1d7fa082fb7294f054a96ecfc"
+  },
+  "qwenvllm": {
+    "url": "https://api.github.com/repos/QwenLM/Qwen3-ASR/contents/examples/example_qwen3_asr_vllm_streaming.py",
+    "bytes": 5667,
+    "sha256": "4cce7e36758a9e10f64e1b165e382013e05baab3a1230eb945a7e348ae59ffc6",
+    "gitBlob": "b137244504fddcd9e5d9a8faa6bc33d286c70498",
+    "page": "https://github.com/QwenLM/Qwen3-ASR/blob/main/examples/example_qwen3_asr_vllm_streaming.py"
+  },
+  "simuleval": {
+    "url": "https://arxiv.org/abs/2007.16193",
+    "bytes": 41982,
+    "sha256": "6c0538938162e517455c1cf881876999f55aee3efaaddccebbef2669ff12d956"
+  },
+  "opencc": {
+    "url": "https://api.github.com/repos/BYVoid/OpenCC/readme",
+    "bytes": 43543,
+    "sha256": "2e5ed892556ab7c837532974fb771295aa893bd94ccc0d180bf79e3b1701dce0",
+    "gitBlob": "50c77ad6b50dc8fa1a3835e9f6ac578a4de4c4c3",
+    "page": "https://github.com/BYVoid/OpenCC/blob/master/README.md"
+  },
+  "stability": {
+    "url": "https://aclanthology.org/2020.iwslt-1.29/",
+    "bytes": 45838,
+    "sha256": "0c5d0f98a4c3c39667e30e8e9d951e2b16ec01a045206c1c53a0d095fbd3ea21"
+  },
+  "dg": {
+    "url": "https://developers.deepgram.com/docs/interim-results",
+    "bytes": 228767,
+    "sha256": "84b74ad6318df80db755c2f938d4dee93f1db481972f3d96d133874b79100983"
+  },
+  "sonioxtext": {
+    "url": "https://docs.soniox.com/translation/stt-translation/rt-translation.mdx",
+    "bytes": 34952,
+    "sha256": "18ad10692767731025b1b29911d172ac31c76b3c453e1833c8e36ab6bbd76b29"
+  },
+  "sonioxlang": {
+    "url": "https://docs.soniox.com/translation/supported-languages.mdx",
+    "bytes": 2422,
+    "sha256": "98582de5d1bfc876bc49bb19d0cd91b1229db7527bf0b4d156de2aa5ff0bdcbb"
+  },
+  "sonioxcontext": {
+    "url": "https://docs.soniox.com/stt/concepts/context.mdx",
+    "bytes": 10849,
+    "sha256": "9fac755e5ad01e3fbb302b285d4ecaa3462001ff382d9dde55e1f593b412f31e"
+  },
+  "speechmatics": {
+    "url": "https://docs.speechmatics.com/speech-to-text/realtime/output",
+    "bytes": 63095,
+    "sha256": "3df68bf706829326d5894aab9ea2525dbc276c4253cc67d9df190e50e33980a3"
+  },
+  "hibiki": {
+    "url": "https://api.github.com/repos/kyutai-labs/hibiki/readme",
+    "bytes": 11466,
+    "sha256": "17ecb9d0fc9b0c1e8b081d37800b157cc8f9257b77423d0fd152a8ecbfa3a749",
+    "page": "https://github.com/kyutai-labs/hibiki/blob/main/README.md",
+    "gitBlob": "470eb8f15bfc8cc9d539d5d919ab90b1c35d29d0"
+  },
+  "kyutai": {
+    "url": "https://api.github.com/repos/kyutai-labs/delayed-streams-modeling/readme",
+    "bytes": 22099,
+    "sha256": "36ba336af270175ef6ecc8684bb5f163e749ce22fe182c807be855f17349f121",
+    "page": "https://github.com/kyutai-labs/delayed-streams-modeling/blob/main/README.md",
+    "gitBlob": "db4941733752d6fc5cd9b1b8df17d837a67f80fe"
+  },
+  "canary": {
+    "url": "https://huggingface.co/nvidia/canary-1b-v2/raw/main/README.md",
+    "bytes": 72381,
+    "sha256": "9a89d0bc0be172d66099b3a9ff3ecfdae72b5eeec3d048efde681c582ccaa047"
+  },
+  "salm": {
+    "url": "https://huggingface.co/nvidia/canary-qwen-2.5b/raw/main/README.md",
+    "bytes": 18967,
+    "sha256": "0f5d9e5066ecc9a5a8b110f4c225b835f72d931630f2c38cac06d6837767ba8d"
+  },
+  "voxtral": {
+    "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602/raw/main/README.md",
+    "bytes": 14903,
+    "sha256": "d195e84ebeeaffff19af3b61b9c4b00767eb4a5a43d424879fc357338d4a164e"
+  },
+  "chromevtt": {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/TextTrack/activeCues",
+    "bytes": 147681,
+    "sha256": "435d0daf966f297ee63ec2d2019410cdb1088e51cca3613d75e87539a3fa8eef"
+  },
+  "w3cvtt": {
+    "url": "https://www.w3.org/TR/webvtt1/",
+    "bytes": 834970,
+    "sha256": "1fd10e09adc72c7545671eadec72282124699b5192d3dff9028020dfa785d154"
+  },
+  "trackcues": {
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/TextTrack/cues",
+    "bytes": 147759,
+    "sha256": "5f720263e97aedeffb6155fa485e3c7f71a71923905ee0ec777b563e251f4b83"
+  },
+  "voxabstract": {
+    "url": "https://arxiv.org/abs/2602.11298",
+    "bytes": 68970,
+    "sha256": "af8cbd0dc7707f948a2ad578ae13d817347e7ed0fbaba31f532de0fe900a9f6d"
+  },
+  "translaterepo": {
+    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/translategemma/",
+    "bytes": 453193,
+    "sha256": "7b1daeac9e6cbc5497e4b1168461c99ed89308f3714f84d1e3c5d382fbe64843"
+  },
+  "voxpaper": {
+    "url": "https://arxiv.org/html/2602.11298v1",
+    "bytes": 245065,
+    "sha256": "6ceb39e3414b7cdf087c1ee513ae2867683f8663f5078047a6a738c93e8b8e74"
+  },
+  "nativecpp": {
+    "url": "https://api.github.com/repos/antirez/voxtral.c/readme",
+    "bytes": 23674,
+    "sha256": "20cbfcf7504d5fc4e4b4500434ae45c686096d61df088565081e2750327b52f0",
+    "gitBlob": "477206145e9aab9ab11dad219eb4c48e631ea768",
+    "page": "https://github.com/antirez/voxtral.c/blob/main/README.md"
+  },
+  "mlxsrc": {
+    "url": "https://api.github.com/repos/Blaizzy/mlx-audio/contents/mlx_audio/stt/models/voxtral_realtime/voxtral_realtime.py",
+    "bytes": 34661,
+    "sha256": "d23269e93e5197f62d6c972c0ff1394e95197bd4b8aa32e684cf9c1a0966d2b4",
+    "gitBlob": "9f9da58c6a4fe02bcfe5ad00de61b1677c269721",
+    "page": "https://github.com/Neywa-Labs/mlx-audio/blob/main/mlx_audio/stt/models/voxtral_realtime/voxtral_realtime.py"
+  },
+  "openasr": {
+    "url": "https://api.github.com/repos/ggml-org/whisper.cpp/contents/examples/stream/README.md",
+    "bytes": 4828,
+    "sha256": "6af922fe2b33558db4968618e5414bc9df2e7ba0e87433bdca4902edb8392b5e",
+    "gitBlob": "5eac6f1c54ebc88075095bf210bf8abb7ec7dd40",
+    "page": "https://github.com/ggml-org/whisper.cpp/blob/master/examples/stream/README.md"
+  },
+  "appleold": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/speech/sfspeechrecognitionrequest/shouldreportpartialresults.json",
+    "bytes": 11553,
+    "sha256": "a13c1fad3150729a808b54febf4cf7a099ffa2e8b54f929d0cd9dbcdcb490e27"
+  },
+  "mlxsess": {
+    "url": "https://api.github.com/repos/Neywa-Labs/mlx-audio/contents/mlx_audio/stt/models/voxtral_realtime/streaming.py",
+    "bytes": 43618,
+    "sha256": "3316550279442756e7c4679b86f4554a8837a9bece052a0e828065e0514703ff",
+    "gitBlob": "2a8b7b12f5ccb7fff9b08cf166e9f16f3d381483",
+    "page": "https://github.com/Neywa-Labs/mlx-audio/blob/main/mlx_audio/stt/models/voxtral_realtime/streaming.py"
+  },
+  "voxheader": {
+    "url": "https://api.github.com/repos/antirez/voxtral.c/contents/voxtral.h",
+    "bytes": 20106,
+    "sha256": "1c05528c0b458254fa829351902283b83e41831d1078562c459a1eb2d567e913",
+    "gitBlob": "c7465ddaf38440e292ba299ff6de00c303a44988",
+    "page": "https://github.com/antirez/voxtral.c/blob/main/voxtral.h"
+  },
+  "appleondev": {
+    "url": "https://developer.apple.com/tutorials/data/documentation/speech/sfspeechrecognitionrequest/requiresondevicerecognition.json",
+    "bytes": 15196,
+    "sha256": "dd8a048052b94795ff650b4ffb9ae69249989efa30c655b92442e3b85bd5c6f4"
+  },
+  "voxvoxtral": {
+    "url": "https://api.github.com/repos/antirez/voxtral.c/contents/voxtral.c",
+    "bytes": 84814,
+    "sha256": "61320715d7704bf731f9128ddb864cf7abe8dd52e3d9756f02b31630fe4d12ed",
+    "gitBlob": "d065d27b3056cc543ae3c04c5f66606dff2dcd02",
+    "page": "https://github.com/antirez/voxtral.c/blob/main/voxtral.c"
+  },
+  "voxmain": {
+    "url": "https://api.github.com/repos/antirez/voxtral.c/contents/main.c",
+    "bytes": 21553,
+    "sha256": "592fec88371cc03156052b2c3889d0e7879a702a4b7874dc25bfe5f9f5511e74",
+    "gitBlob": "a8e07fb81aba64a604d2c75fea7be36f169666f6",
+    "page": "https://github.com/antirez/voxtral.c/blob/main/main.c"
+  },
+  "voxtral_audio": {
+    "url": "https://api.github.com/repos/antirez/voxtral.c/contents/voxtral_audio.c",
+    "bytes": 33124,
+    "sha256": "24f870075bf22e2a9db7ae0a3763740a838976eb90873745a756f1db285dfe11",
+    "gitBlob": "c7cd5393e864befff914c3a5d916fa2f8730dd31",
+    "page": "https://github.com/antirez/voxtral.c/blob/main/voxtral_audio.c"
+  },
+  "mlxconf": {
+    "url": "https://api.github.com/repos/Neywa-Labs/mlx-audio/contents/mlx_audio/stt/models/voxtral_realtime/config.py",
+    "bytes": 6930,
+    "sha256": "2ec13333f07560822fdc3ad602c0d3b4fec008987c473a49a035f3f0033fadd3",
+    "gitBlob": "c9defb991f1a4aef9346d194dc8447e1c5367f97",
+    "page": "https://github.com/Neywa-Labs/mlx-audio/blob/main/mlx_audio/stt/models/voxtral_realtime/config.py"
+  }
+}

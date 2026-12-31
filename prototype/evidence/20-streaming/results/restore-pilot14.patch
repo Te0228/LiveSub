@@ -1,0 +1,593 @@
+--- a/src/main/SubtitleFile.ts
++++ /dev/null
+@@ -1,148 +0,0 @@
+-import { linkSync } from 'node:fs'
+-import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises'
+-import { dirname, extname, join } from 'node:path'
+-
+-type Format = 'srt' | 'vtt'
+-type Cue = { start: number; end: number; newline: string }
+-
+-interface SubtitleFile {
+-  format: Format
+-  parts: string[]
+-  cues: Cue[]
+-}
+-
+-const srtTime = '\\d{2,}:[0-5]\\d:[0-5]\\d[,.]\\d{3}'
+-const vttTime = '(?:\\d{2,}:)?[0-5]\\d:[0-5]\\d\\.\\d{3}'
+-const timing = (time: string) => new RegExp(`^${time}[ \\t]+-->[ \\t]+${time}(?:[ \\t].*)?$`)
+-const timestamp = { srt: timing(srtTime), vtt: timing(vttTime) }
+-const inlineMarkup = /<[^<>\r\n]+>|\{\\[^{}\r\n]+\}|&(?:[a-z]+|#(?:\d+|x[0-9a-f]+));/gi
+-
+-export function parseSubtitle(text: string, format: Format): SubtitleFile {
+-  if (text.includes('\0')) throw new Error('字幕文件含有无效字符，请选择 UTF-8 字幕。')
+-  const parts = text.split(/(\r\n|\n|\r)/)
+-  const line = (index: number) => (index === 0 ? parts[index]?.replace(/^\ufeff/, '') : parts[index]) ?? ''
+-  const cues: Cue[] = []
+-  let index = 0
+-  if (format === 'vtt') {
+-    if (!/^WEBVTT(?:[ \t][^\r\n]*)?$/.test(line(0)) || line(0).includes('-->')) {
+-      throw new Error('WebVTT 文件缺少有效的 WEBVTT 标头。')
+-    }
+-    index = 2
+-    while (index < parts.length && line(index).trim()) {
+-      if (line(index).includes('-->')) throw new Error('WebVTT 标头和首个字幕条目之间需要空行。')
+-      index += 2
+-    }
+-  }
+-
+-  while (index < parts.length) {
+-    const first = index
+-    while (index < parts.length && line(index).trim()) index += 2
+-    if (first === index) {
+-      index += 2
+-      continue
+-    }
+-    const marker = line(first).trim()
+-    const metadata = format === 'vtt' && /^(?:NOTE(?:[ \t]|$)|STYLE$|REGION$)/.test(marker)
+-    const timeIndex = timestamp[format].test(marker) ? first : first + 2
+-    // A missing separator must never send the next cue's timing to the model.
+-    for (let row = metadata ? first : timeIndex + 2; row < index; row += 2) {
+-      if (format === 'vtt' ? line(row).includes('-->') : timestamp.srt.test(line(row).trim())) {
+-        throw new Error(`第 ${row / 2 + 1} 行发现额外的时间戳，请用空行分隔字幕条目。`)
+-      }
+-    }
+-    if (metadata) continue
+-    if (
+-      timeIndex >= index ||
+-      !timestamp[format].test(line(timeIndex).trim()) ||
+-      (timeIndex !== first && (format === 'srt' ? !/^\d+$/.test(marker) : marker.includes('-->')))
+-    ) {
+-      throw new Error(`第 ${first / 2 + 1} 行的字幕条目或时间戳格式无效。`)
+-    }
+-    cues.push({ start: timeIndex + 2, end: index - 1, newline: parts[timeIndex + 1] ?? '\n' })
+-  }
+-  if (!cues.length) throw new Error('字幕文件没有可识别的条目。')
+-  return { format, parts, cues }
+-}
+-
+-export async function readSubtitle(path: string, signal: AbortSignal) {
+-  const suffix = extname(path).toLowerCase()
+-  if (suffix !== '.srt' && suffix !== '.vtt') throw new Error('请选择 SRT 或 WebVTT 字幕文件。')
+-  signal.throwIfAborted()
+-  if (!(await stat(path)).isFile()) throw new Error('请选择普通字幕文件。')
+-  const input = await readFile(path, { signal })
+-  let text: string
+-  try {
+-    text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(input)
+-  } catch {
+-    throw new Error('字幕文件不是有效的 UTF-8，请转换编码后再试。')
+-  }
+-  signal.throwIfAborted()
+-  return parseSubtitle(text, suffix === '.srt' ? 'srt' : 'vtt')
+-}
+-
+-function checkedTranslation(source: string, result: string, newline: string): string {
+-  const rows = result.trim().split(/\r\n|\n|\r/)
+-  const tags = source.match(inlineMarkup) ?? []
+-  const resultTags = result.match(inlineMarkup) ?? []
+-  const visible = result.replace(inlineMarkup, '')
+-  if (
+-    rows.some((row) => !row.trim()) ||
+-    result.includes('-->') ||
+-    /[\0\ufeff<>]|```/.test(visible) ||
+-    !/\p{Script=Han}/u.test(visible) ||
+-    /[ぁ-ゟァ-ヺヿㇰ-ㇿｦ-ﾟ]/.test(visible) ||
+-    result.trim() === source.trim() ||
+-    tags.length !== resultTags.length ||
+-    tags.some((tag, index) => tag !== resultTags[index])
+-  ) return ''
+-  return rows.join(newline)
+-}
+-
+-export async function translateSubtitle(
+-  file: SubtitleFile,
+-  translate: (input: string, signal: AbortSignal) => Promise<string>,
+-  signal: AbortSignal,
+-  progress: (done: number, total: number) => void
+-) {
+-  const output = file.parts.slice()
+-  const total = file.cues.length
+-  let untranslated = 0
+-  signal.throwIfAborted()
+-  progress(0, total)
+-  for (const [index, cue] of file.cues.entries()) {
+-    signal.throwIfAborted()
+-    const source = file.parts.slice(cue.start, cue.end).join('')
+-    let translated = ''
+-    if (source.replace(inlineMarkup, '').trim()) {
+-      try {
+-        const result = await translate(source, signal)
+-        signal.throwIfAborted()
+-        translated = checkedTranslation(source, result, cue.newline)
+-      } catch {
+-        signal.throwIfAborted()
+-      }
+-    }
+-    if (translated) {
+-      output[cue.start] = translated
+-      output.fill('', cue.start + 1, cue.end)
+-    } else untranslated++
+-    progress(index + 1, total)
+-  }
+-  signal.throwIfAborted()
+-  return { text: output.join(''), total, untranslated }
+-}
+-
+-export async function saveSubtitle(path: string, text: string, signal: AbortSignal) {
+-  signal.throwIfAborted()
+-  // Stage beside the destination so hard-linking publishes the complete file
+-  // atomically and fails for existing paths, including symlinks and the input.
+-  const temporary = await mkdtemp(join(dirname(path), '.livesub-'))
+-  try {
+-    const contents = join(temporary, 'subtitle')
+-    await writeFile(contents, text, { mode: 0o600, flag: 'wx', signal })
+-    signal.throwIfAborted()
+-    linkSync(contents, path)
+-  } finally {
+-    await rm(temporary, { recursive: true, force: true })
+-  }
+-}
+--- a/src/main/index.ts
++++ b/src/main/index.ts
+@@ -1,15 +1,13 @@
+ import { BundledEngine } from './BundledEngine'
+ import { playExample } from './Example'
+ import { app, BrowserWindow, Tray, Menu, nativeImage, dialog, shell } from 'electron'
+-import { extname, join, parse } from 'path'
++import { join } from 'path'
+ import { spawn } from 'child_process'
+ import { createInterface } from 'node:readline'
+ import { setTimeout as sleep } from 'node:timers/promises'
+ import { CaptionPipeline, CaptionEvent } from './pipeline/CaptionPipeline'
+ import { attachOverlay, home, type SourceLanguage } from './OverlayControls'
+ import { PcmFrames } from './asr/PcmFrames'
+-import { readSubtitle, saveSubtitle, translateSubtitle } from './SubtitleFile'
+-import { LlamaTranslator } from './translation/LlamaTranslator'
+ 
+ const isDev = !app?.isPackaged
+ 
+@@ -57,7 +55,7 @@
+ }
+ 
+ // Capture starts only after the user selects the live mode.
+-type State = 'idle' | 'loading' | 'requesting' | 'live' | 'example' | 'file' | 'stopping'
++type State = 'idle' | 'loading' | 'requesting' | 'live' | 'example' | 'stopping'
+ const languages = {
+   en: { name: '英语', writing: '英文', exampleFile: 'example.wav' },
+   ja: { name: '日语', writing: '日文', exampleFile: 'example-ja.wav' }
+@@ -71,17 +69,11 @@
+   playback?: Promise<void>
+   stopCapture?: () => Promise<void>
+ }
+-interface FileJob {
+-  controller: AbortController
+-  status: string
+-  work?: Promise<unknown>
+-}
+ const verify = process.argv.includes('--livesub-self-test')
+ const bundled = app.isPackaged && process.platform === 'darwin'
+ const resources = app.isPackaged ? process.resourcesPath : join(app.getAppPath(), 'resources')
+ let state: State = 'idle'
+ let session: Session | undefined
+-let fileJob: FileJob | undefined
+ let stopping = Promise.resolve()
+ let exiting = false
+ let cleanupComplete = false
+@@ -95,7 +87,7 @@
+ }
+ 
+ async function selectLanguage(language: SourceLanguage) {
+-  if (exiting || verify || state === 'stopping' || state === 'file' || language === selectedLanguage()) return
++  if (exiting || verify || state === 'stopping' || language === selectedLanguage()) return
+   const active = session
+   const current = ++revision
+   overlayControls.setSourceLanguage(language)
+@@ -113,14 +105,6 @@
+ }
+ 
+ function stop() {
+-  if (fileJob) {
+-    fileJob.controller.abort()
+-    fileJob.status = '正在取消字幕文件翻译…'
+-    updateTrayMenu()
+-    // The job owns engine shutdown and removal of any staged output. A native
+-    // picker has no pending work and may stay open until the app quits.
+-    return fileJob.work?.then(() => {}, () => {}) ?? Promise.resolve()
+-  }
+   const active = session
+   if (!active) return stopping
+   session = undefined
+@@ -141,120 +125,6 @@
+   return stopping
+ }
+ 
+-function fileProgress(job: FileJob, status: string) {
+-  if (job.controller.signal.aborted) return
+-  job.status = status
+-  updateTrayMenu()
+-}
+-
+-async function runFileTranslation(path: string, language: SourceLanguage, job: FileJob) {
+-  const { signal } = job.controller
+-  const file = await readSubtitle(path, signal)
+-  signal.throwIfAborted()
+-  fileProgress(job, '正在加载本地翻译模型…')
+-  const engine = new BundledEngine(resources, () => {
+-    job.controller.abort(new Error('本地翻译服务意外停止。'))
+-  })
+-  let stopped: Promise<void> | undefined
+-  const shutdown = () => (stopped ??= engine.stop())
+-  const interrupt = () => {
+-    void shutdown().catch(() => {})
+-  }
+-  signal.addEventListener('abort', interrupt, { once: true })
+-  try {
+-    const { url, apiKey } = await engine.start()
+-    signal.throwIfAborted()
+-    const translator = new LlamaTranslator(url, {
+-      apiKey,
+-      sourceLanguage: language,
+-      system: `将一条${languages[language].name}字幕译成简体中文。只输出该条字幕的忠实译文，保留数字、否定、专名及行内标签。不要添加编号、时间戳、空行或解释。`,
+-      maxTokens: 256,
+-      timeoutMs: 15_000
+-    })
+-    const report = (done: number, total: number) => fileProgress(job, `正在翻译字幕文件 ${done}/${total}`)
+-    return await translateSubtitle(
+-      file,
+-      (text, request) => translator.translate(text, undefined, request),
+-      signal,
+-      report
+-    )
+-  } finally {
+-    signal.removeEventListener('abort', interrupt)
+-    await shutdown()
+-  }
+-}
+-
+-async function translateLocalSubtitle() {
+-  if (!bundled || state !== 'idle' || exiting) return
+-  revision++
+-  const language = selectedLanguage()
+-  const job: FileJob = { controller: new AbortController(), status: '选择要翻译的字幕文件…' }
+-  fileJob = job
+-  const { signal } = job.controller
+-  changeState('file')
+-  try {
+-    const input = await dialog.showOpenDialog({
+-      title: `选择${languages[language].name}字幕文件`,
+-      properties: ['openFile'],
+-      filters: [{ name: 'UTF-8 字幕文件', extensions: ['srt', 'vtt'] }]
+-    })
+-    if (input.canceled || !input.filePaths[0] || signal.aborted) return
+-    const source = input.filePaths[0]
+-    const task = runFileTranslation(source, language, job)
+-    job.work = task
+-    const result = await task
+-    job.work = undefined
+-    if (signal.aborted) return
+-
+-    const { dir, name, ext } = parse(source)
+-    fileProgress(job, '选择中文字幕文件的保存位置…')
+-    while (!signal.aborted) {
+-      const target = await dialog.showSaveDialog({
+-        title: '另存简体中文字幕',
+-        buttonLabel: '保存新文件',
+-        defaultPath: join(dir, `${name}.zh-Hans${ext.toLowerCase()}`),
+-        filters: [{ name: '字幕文件', extensions: [ext.slice(1).toLowerCase()] }]
+-      })
+-      if (target.canceled || !target.filePath || signal.aborted) return
+-      if (extname(target.filePath).toLowerCase() !== ext.toLowerCase()) {
+-        dialog.showErrorBox('无法保存字幕', `请使用 ${ext.toLowerCase()} 扩展名。`)
+-        continue
+-      }
+-      try {
+-        job.work = saveSubtitle(target.filePath, result.text, signal)
+-        await job.work
+-      } catch (error) {
+-        if (signal.aborted) return
+-        const code = (error as NodeJS.ErrnoException).code
+-        if (code === 'EEXIST') {
+-          dialog.showErrorBox('无法保存字幕', '该文件已存在。请选择新的文件名。')
+-        } else if (code && ['EACCES', 'EPERM', 'ENOTSUP', 'EROFS', 'ENOENT', 'ENOSPC', 'EDQUOT'].includes(code)) {
+-          dialog.showErrorBox('无法保存字幕', `此位置无法写入新文件（${code}）。请选择其他文件夹。`)
+-        } else throw error
+-        continue
+-      } finally {
+-        job.work = undefined
+-      }
+-      if (!signal.aborted) {
+-        await dialog.showMessageBox({
+-          type: 'info',
+-          message: '中文字幕已保存',
+-          detail: `共 ${result.total} 条，${result.untranslated} 条保留原文。\n${target.filePath}`
+-        })
+-      }
+-      return
+-    }
+-  } catch (error) {
+-    const failure = signal.aborted ? signal.reason : error
+-    if (!exiting && !(failure instanceof DOMException && failure.name === 'AbortError')) {
+-      dialog.showErrorBox('字幕文件翻译未完成', failure instanceof Error ? failure.message : String(failure))
+-    }
+-  } finally {
+-    fileJob = undefined
+-    if (!exiting) changeState('idle')
+-  }
+-}
+-
+ async function soundSettings() {
+   try {
+     await shell.openExternal('x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture')
+@@ -374,7 +244,6 @@
+     requesting: '正在连接系统声音…',
+     live: `正在听${name}`,
+     example: `正在试播${name}示例`,
+-    file: fileJob?.status ?? '正在翻译字幕文件…',
+     stopping: '正在停止…'
+   }
+   const info = translationUnavailable ? `翻译暂不可用，正在显示${writing}` : status[state]
+@@ -391,10 +260,8 @@
+             ? '暂停字幕'
+             : state === 'example'
+               ? '停止试播'
+-              : state === 'file'
+-                ? '取消文件翻译'
+-                : '取消启动',
+-        enabled: state !== 'stopping' && !fileJob?.controller.signal.aborted,
++              : '取消启动',
++        enabled: state !== 'stopping',
+         click: () => {
+           if (idle) void start(false)
+           else void stop()
+@@ -408,18 +275,13 @@
+               click: () => {
+                 void start(true)
+               }
+-            },
+-            {
+-              label: '翻译本地字幕文件…',
+-              enabled: idle,
+-              click: translateLocalSubtitle
+             }
+           ]
+         : []),
+       { type: 'separator' },
+       {
+         label: '视频语言',
+-        enabled: state !== 'stopping' && state !== 'file',
++        enabled: state !== 'stopping',
+         submenu: (['en', 'ja'] as const).map((option) => ({
+           label: languages[option].name,
+           type: 'radio' as const,
+--- a/src/main/pipeline/CaptionPipeline.ts
++++ b/src/main/pipeline/CaptionPipeline.ts
+@@ -1,4 +1,3 @@
+-import { JapaneseEvidence } from './JapaneseEvidence'
+ import { agreedOpening, alignWeekday, datedTopic, japaneseOpening, sustainedOpening } from './JapaneseOpening'
+ import { JapaneseRecognizer } from '../asr/JapaneseRecognizer'
+ import {
+@@ -41,7 +40,6 @@
+   probe?: string
+   displayedSource?: string
+   lastAttempt?: string
+-  evidence?: JapaneseEvidence
+   numbers?: JapaneseNumbers
+   draftOnly?: boolean
+   probedTopic?: boolean
+@@ -313,7 +311,6 @@
+     if (this.japanese && !source) {
+       this.draft = undefined
+       if (this.current) {
+-        this.current.evidence = undefined
+         this.current.source = ''
+         this.current.translated = this.current.requested = ''
+         if (final) {
+@@ -384,7 +381,6 @@
+     } else if (this.japanese) {
+       seg.numbers ??= new JapaneseNumbers()
+       seg.numbers.observe(source)
+-      if (!seg.displayedSource) (seg.evidence ??= new JapaneseEvidence()).observe(source)
+       seg.repetitions = source === previous ? (seg.repetitions ?? 0) + 1 : 1
+       const opening =
+         (!seg.displayedSource || seg.localOpening) && agreedOpening(previous, source, seg.repetitions)
+@@ -405,8 +401,7 @@
+         !!opening && seg.localOpening && !!current && text.startsWith(current) &&
+         text !== current && japaneseOpening(text) !== seg.translated
+       const covered = text === seg.lastAttempt || (!refinement && !usefulJapaneseUpdate(current, text))
+-      const contested = !seg.displayedSource && seg.evidence?.contested(text)
+-      this.draft = text && !covered && !contested
++      this.draft = text && !covered
+         ? { segment: seg, text, final: false, sustained: opening ? sustainedOpening(source, seg.repetitions) : undefined }
+         : undefined
+       // Overlap generation with the second acoustic read. Never publish
+--- a/src/main/pipeline/Japanese.ts
++++ b/src/main/pipeline/Japanese.ts
+@@ -216,9 +216,6 @@
+   if (/[はがを]$/.test(source) && /(?:不再|没有|不存在|不能|无法)/.test(translated) &&
+       !/(?:ない|なく|なし|ません|不|無|非|未)/.test(source)) return true
+   const compact = translated.replace(/[\s，。,.]/gu, '')
+-  // A short isolated noun cannot support an expanded story. Apply only
+-  // to previews. The final translator will receive the complete context.
+-  if (/^[一-鿿]{2}$/.test(source) && compact.length > 4) return true
+   return compact.length > Math.max(8, source.length * 2) || /[?？]$/.test(translated)
+ }
+ 
+--- a/src/main/pipeline/JapaneseEvidence.ts
++++ /dev/null
+@@ -1,33 +0,0 @@
+-// A stable-looking pair can be the most recent of several incompatible
+-// spellings. Keep the history local to one segment and one unshown word.
+-// The private translation may finish while we wait for disambiguation.
+-export class JapaneseEvidence {
+-  private readings: string[] = []
+-
+-  observe(source: string): void {
+-    if (!source) {
+-      this.readings.length = 0
+-      return
+-    }
+-    this.readings.push(source.slice(0, 6))
+-    if (this.readings.length > 8) this.readings.shift()
+-  }
+-
+-  contested(text: string): boolean {
+-    if (!/^[一-鿿]{2,5}$/.test(text)) return false
+-    const recent = this.readings
+-    // Release on a grammatical boundary or sustained convergence. Repeated
+-    // readings include overlapping audio and are not independent votes.
+-    const latest = recent[recent.length - 1] ?? ''
+-    if (latest.startsWith(text) && /^[のにがをではへ]/.test(latest.slice(text.length))) return false
+-    if (recent.length >= 6 && recent.slice(-6).every(s => s.startsWith(text))) return false
+-    const rivals = new Set<string>()
+-    for (const s of recent) {
+-      const head = s.match(/^[一-鿿]{2,5}/)?.[0]
+-      if (!head || head.startsWith(text) || text.startsWith(head)) continue
+-      rivals.add(head)
+-      if (head[0] === text[0] || rivals.size >= 2) return true
+-    }
+-    return false
+-  }
+-}
+--- a/src/renderer/overlay/Overlay.tsx
++++ b/src/renderer/overlay/Overlay.tsx
+@@ -1,5 +1,5 @@
+-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+-import { correctedCaptionPage, displayedCaptionPrefix, joinedEnding, pages } from './pages'
++import { useEffect, useRef, useState } from 'react'
++import { joinedEnding, pages } from './pages'
+ import './overlay.css'
+ 
+ interface Caption {
+@@ -19,20 +19,9 @@
+ const api = (window as unknown as { api: OverlayAPI }).api
+ 
+ export default function Overlay() {
+-  const [row, setRow] = useState<Caption & {
+-    text: string; page: number; cut: number; preceding?: string[]
+-  }>()
++  const [row, setRow] = useState<Caption & { text: string; page: number; cut: number }>()
+   const [english, setEnglish] = useState(false)
+   const drag = useRef<number | undefined>(undefined)
+-  const displayed = useRef<{ segment: number; prefix: string[] } | undefined>(undefined)
+-  useLayoutEffect(() => {
+-    if (!row?.preceding) return
+-    const previous = displayed.current?.segment === row.segment ? displayed.current.prefix : []
+-    displayed.current = {
+-      segment: row.segment,
+-      prefix: displayedCaptionPrefix(previous, row.preceding, row.text)
+-    }
+-  }, [row])
+   useEffect(() => {
+     function move(e: PointerEvent) {
+       if (drag.current === e.pointerId)
+@@ -73,10 +62,7 @@
+       if (!active) return
+       window.clearTimeout(timer)
+       const text = lines[page]
+-      const preceding = active.sourceLanguage === 'ja' && active.translated && !active.isFinal
+-        ? lines.slice(0, page)
+-        : undefined
+-      setRow({ ...active, text, page, cut, preceding })
++      setRow({ ...active, text, page, cut })
+       const more = page + 1 < lines.length
+       const dwell = Math.max(900, Math.min(2000, text.length * 125))
+       let untilNextPage = Math.max(0, shownAt + dwell - performance.now())
+@@ -107,7 +93,6 @@
+     const unsubscribe = api.onCaptionUpdate((event) => {
+       if (event.reset) {
+         active = undefined
+-        displayed.current = undefined
+         clear()
+         return
+       }
+@@ -131,14 +116,6 @@
+       if (!same || (event.sourceLanguage === 'ja' && !event.translated)) {
+         page = 0
+         shownAt = performance.now()
+-      }
+-      if (same && event.sourceLanguage === 'ja' && event.isFinal && event.translated) {
+-        const previous = displayed.current?.segment === event.segment ? displayed.current.prefix : []
+-        const corrected = correctedCaptionPage(page, lines, previous)
+-        if (corrected < page) {
+-          page = corrected
+-          shownAt = performance.now()
+-        }
+       }
+       // A correction can move a clause boundary. Give newly revealed words time
+       // to be read without restarting the clock on every appended syllable.
+--- a/src/renderer/overlay/pages.ts
++++ b/src/renderer/overlay/pages.ts
+@@ -34,42 +34,6 @@
+   return lines
+ }
+ 
+-// Preserve punctuation touching numbers (e.g. thousands and decimal separators).
+-const captionPauses = new RegExp(String.raw`(?<!\p{N})[，。](?!\p{N})|[！？、；!?;]`, 'gu')
+-function comparableCaption(text: string): string {
+-  return text.replace(/\s+/g, '').replace(captionPauses, '')
+-}
+-
+-// Keep the page boundaries of the contiguous text actually rendered. A draft
+-// can change an earlier page without ever rendering that change.
+-export function displayedCaptionPrefix(previous: string[], before: string[], text: string): string[] {
+-  const rendered = [...before, text]
+-  return correctedCaptionPage(before.length, rendered, previous) < before.length
+-    ? previous
+-    : rendered
+-}
+-
+-export function correctedCaptionPage(page: number, finalPages: string[], displayed: string[]): number {
+-  const last = Math.min(page, finalPages.length - 1)
+-  if (last <= 0) return 0
+-  const seen = displayed.map(comparableCaption)
+-  const next = finalPages.map(comparableCaption)
+-  const oldText = seen.join('')
+-  const newText = next.join('')
+-  let common = 0
+-  while (common < oldText.length && oldText[common] === newText[common]) common++
+-
+-  let oldEnd = 0, newEnd = 0
+-  for (let i = 0; i < last; i++) {
+-    oldEnd += seen[i]?.length ?? 0
+-    newEnd += next[i].length
+-    // A shortened page can still be a prefix of its old text (300 → 30).
+-    // Reflow alone needs no rewind if the following text still matches.
+-    if (newEnd > common || (newEnd === common && oldEnd > common)) return i
+-  }
+-  return last
+-}
+-
+ // A following segment preempts every remaining page. If a short ending would
+ // be orphaned, keep a completed sentence together in two balanced lines.
+ // For a draft only do this after a dangling function word or before negation.
+@@ -81,7 +45,7 @@
+ 
+   let cut = 0
+   let best = Infinity
+-  for (const item of Array.from(wordBreaker.segment(text))) {
++  for (const item of wordBreaker.segment(text)) {
+     const i = item.index
+     if (i < 6 || text.length - i < 6 || Math.max(i, text.length - i) > 13) continue
+     if (/^[，、。！？]/.test(item.segment) || /[从把被向与和]$/.test(text.slice(0, i))) continue

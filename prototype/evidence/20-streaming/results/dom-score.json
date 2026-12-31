@@ -1,0 +1,91 @@
+{
+  "dispatchAbsMs": {
+    "n": 448,
+    "p95": 10.059,
+    "max": 15.265
+  },
+  "maxGapMs": {
+    "n": 152,
+    "p95": 20.6,
+    "max": 20.8
+  },
+  "syncRttMs": {
+    "n": 152,
+    "p95": 0.115,
+    "max": 0.139
+  },
+  "counts": {
+    "0": {
+      "index": {
+        "complete": 60,
+        "missing": 40,
+        "repeat": 7,
+        "n": 95,
+        "total": 194,
+        "differ": 0
+      },
+      "visible": {
+        "complete": 85,
+        "missing": 13,
+        "repeat": 21,
+        "n": 95,
+        "total": 194,
+        "differ": 1
+      }
+    },
+    "100": {
+      "index": {
+        "complete": 60,
+        "missing": 43,
+        "repeat": 6,
+        "n": 95,
+        "total": 194,
+        "differ": 0
+      },
+      "visible": {
+        "complete": 85,
+        "missing": 15,
+        "repeat": 17,
+        "n": 95,
+        "total": 194,
+        "differ": 0
+      }
+    },
+    "500": {
+      "index": {
+        "complete": 57,
+        "missing": 49,
+        "repeat": 4,
+        "n": 95,
+        "total": 194,
+        "differ": 0
+      },
+      "visible": {
+        "complete": 81,
+        "missing": 21,
+        "repeat": 13,
+        "n": 95,
+        "total": 194,
+        "differ": 0
+      }
+    },
+    "1000": {
+      "index": {
+        "complete": 52,
+        "missing": 58,
+        "repeat": 2,
+        "n": 95,
+        "total": 194,
+        "differ": 0
+      },
+      "visible": {
+        "complete": 72,
+        "missing": 32,
+        "repeat": 9,
+        "n": 95,
+        "total": 194,
+        "differ": 0
+      }
+    }
+  }
+}

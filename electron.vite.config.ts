@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   main: {
-    plugins: [externalizeDepsPlugin()],
+    plugins: [externalizeDepsPlugin({ exclude: ['opencc-js'] })],
     build: {
       rollupOptions: {
         external: ['onnxruntime-node', '@huggingface/transformers', 'ollama', 'sherpa-onnx-node']

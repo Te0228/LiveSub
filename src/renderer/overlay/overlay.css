@@ -23,6 +23,24 @@
     0 2px 8px #0003,
     inset 0 0 0 1px #ffffff17;
 }
+/* Reserve room on the right for a growing Japanese translation. The
+   bubble keeps its intrinsic width and its existing drag target. */
+.caption-item[data-language='ja'] {
+  text-align: left;
+  align-self: flex-start;
+  margin-top: 19px;
+  margin-left: clamp(0px, 50% - 128px, 100% - 428px);
+  margin-right: auto;
+  min-width: 0;
+}
+/* Keep the first baseline fixed when a short predicate would otherwise
+   move to an unseen page. Leave room for the optional original line. */
+.caption-item[data-language='ja']:has(.caption-original) {
+  margin-top: 8px;
+}
+.caption-translated > span {
+  display: block;
+}
 .caption-item:active {
   cursor: grabbing;
 }

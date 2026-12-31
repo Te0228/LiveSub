@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process'
 import { setTimeout as sleep } from 'node:timers/promises'
 import type { CaptionPipeline } from './pipeline/CaptionPipeline'
 
-// FLEURS 1746, mono float32, 16 kHz. The example uses the production pipeline,
+// FLEURS en 1746 / ja 1894, mono float32, 16 kHz. The example uses the production pipeline,
 // with no screen capture permission and no transcript as input.
 export async function playExample(
   filename: string,
