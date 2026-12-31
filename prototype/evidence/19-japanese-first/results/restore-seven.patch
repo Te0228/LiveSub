@@ -1,0 +1,1205 @@
+--- a/src/main/asr/JapaneseRecognizer.ts
++++ b/src/main/asr/JapaneseRecognizer.ts
+@@ -9,9 +9,6 @@
+ const WINDOW = 500 // 10 s, including left context
+ const LIMIT = 700 // at most four extra seconds for an unfinished sentence
+ const LEAD = 8
+-const FIRST = 14 // 280 ms after the energy gate opens
+-const PROBE = 32 // 640 ms of real audio before a lexical reading
+-const PAD = 8 // 160 ms of preview-only right context
+ 
+ interface Job {
+   samples: Float32Array
+@@ -19,7 +16,6 @@
+   generation: number
+   percentages: Map<string, boolean>
+   recorded: number
+-  offset: number
+ }
+ 
+ /**
+@@ -35,7 +31,6 @@
+   private context = LEAD
+   private next = 0
+   private quickUntil = 0
+-  private previewStart = 0
+   private lastReading = ''
+   private generation = 0
+   private percentages = new Map<string, boolean>()
+@@ -83,7 +78,7 @@
+     if (!this.frames) {
+       this.context = LEAD
+       this.frames = LEAD
+-      this.next = LEAD + FIRST
++      this.next = LEAD + 22
+       this.quickUntil = 0
+     }
+     this.energy[this.frames] = power
+@@ -118,14 +113,8 @@
+     } else if (this.frames >= this.next && this.silent < 4) {
+       // Background sound may have opened the window long before speech.
+       // Keep the fast cadence through the first few words, then back off.
+-      const quick = this.frames < (this.quickUntil || 320)
+-      // Spend the shortest intervals on the start of a sentence, not its
+-      // changing tail. The audio buffer itself always keeps the entire prefix.
+-      const opening = !this.quickUntil || this.frames < this.quickUntil - 30
+-      // Spend 20 ms steps only where a second reading can confirm a word.
+-      // The queue still coalesces updates if decoding takes longer.
+-      const step = opening ? (this.lastReading ? 1 : 2) : 4
+-      this.next = this.frames + (quick ? step : this.frames < 200 ? 10 : 16)
++      const quick = this.frames < (this.quickUntil || 200)
++      this.next = this.frames + (quick ? 4 : this.frames < 200 ? 10 : 16)
+       this.queue(this.frames, false, quick)
+     }
+   }
+@@ -133,29 +122,11 @@
+   private queue(end: number, final: boolean, probe = false) {
+     // Provide right context to the offline decoder without waiting for future
+     // speech. Silence exists only in the temporary preview, never in finals.
+-    // A long noise lead-in increases offline decoding cost. Until there is
+-    // a lexical reading, probe the most recent audio. Then freeze that start
+-    // so the first word cannot slide out of subsequent short probes.
+-    // Do not discard just the leading context. A full short window keeps
+-    // the timestamps needed to release a confirmed sentence boundary.
+-    const start = end <= PROBE + 2 * LEAD ? 0 : end - PROBE
+-    const anchor = this.quickUntil ? this.previewStart : start
+-    // Cross-check a bare pair of kanji with more left context and no
+-    // synthetic endpoint. Never discard the anchored first syllable.
+-    const check = probe && /^[一-鿿]{2}$/.test(this.lastReading)
+-    // Once we leave the rapid opening cadence, restore the longer
+-    // context. A first reading can have selected the wrong homophone.
+-    // Never slide the start past an earlier syllable or crop a final.
+-    const revisit = this.quickUntil && end >= this.quickUntil - 30
+-    const extra = revisit ? 50 - PROBE : check ? LEAD : 0
+-    const offset = probe ? Math.max(0, anchor - extra) : 0
+-    const recorded = (end - offset) * FRAME
+-    const samples = new Float32Array(recorded + (probe && !check ? PAD * FRAME : 0))
+-    samples.set(this.audio.subarray(offset * FRAME, end * FRAME))
++    const samples = new Float32Array((end + (probe ? 8 : 0)) * FRAME)
++    samples.set(this.audio.subarray(0, end * FRAME))
+     const job = {
+       samples,
+-      recorded,
+-      offset,
++      recorded: end * FRAME,
+       generation: this.generation,
+       final,
+       percentages: this.percentages
+@@ -207,7 +178,7 @@
+     this.frames -= cut
+     this.context = 0
+     this.silent = Math.min(this.silent, this.frames)
+-    this.next = Math.max(FIRST, this.frames)
++    this.next = Math.max(22, this.frames)
+     this.quickUntil = 0
+   }
+ 
+@@ -226,7 +197,7 @@
+       const speech = !result.event || /Speech|UNK/.test(result.event)
+       let text = speech ? (result.text ?? '').trim() : ''
+       let tokens = result.tokens
+-      if (!job.offset && /\d/.test(text) && (job.final || !this.finals.length)) {
++      if (/\d/.test(text) && (job.final || !this.finals.length)) {
+         const confirmed = await confirmPercentage(
+           text,
+           tokens,
+@@ -249,18 +220,10 @@
+       }
+       if (job.final) this.emit('final', text)
+       else if (!this.finals.length) {
+-        // Only a full decode has timestamps relative to the original buffer.
+-        if (!job.offset && this.finishSentence(text, tokens, result.timestamps)) return
+-        // A single short filler can be a decoder artefact in room noise.
+-        // It must not use up the fast cadence before the speaker starts.
+-        const shortKana = /^[ぁ-ん]{2}$/.test(text)
+-        const anchored =
+-          !shortKana || (this.lastReading === text && !/^(はい|ああ|ええ|うん|いい)$/.test(text))
++        if (this.finishSentence(text, tokens, result.timestamps)) return
+         this.lastReading = text
+-        if (!this.quickUntil && anchored && /[ぁ-んァ-ヶ一-鿿0-9]{2}/.test(text)) {
+-          this.quickUntil = Math.min(320, this.frames + 50)
+-          this.previewStart = job.offset
+-        }
++        if (!this.quickUntil && /[ぁ-んァ-ヶ一-鿿]{2}/.test(text))
++          this.quickUntil = Math.min(200, this.frames + 50)
+         this.emit('partial', text)
+       }
+     } catch (error) {
+--- a/src/main/pipeline/CaptionPipeline.ts
++++ b/src/main/pipeline/CaptionPipeline.ts
+@@ -1,7 +1,5 @@
+-import { agreedOpening, alignWeekday, datedTopic, japaneseOpening, sustainedOpening } from './JapaneseOpening'
+ import { JapaneseRecognizer } from '../asr/JapaneseRecognizer'
+ import {
+-  agreedJapaneseHead,
+   confirmJapaneseTopic,
+   expandedJapaneseDraft,
+   invalidJapaneseTranslation,
+@@ -11,10 +9,7 @@
+   japaneseRegion,
+   japaneseInput,
+   rephrasedDraft,
+-  simplifyJapaneseTranslation,
+-  singleJapaneseNoun,
+-  usefulJapaneseUpdate,
+-  wordForEarlyCheck
++  usefulJapaneseUpdate
+ } from './Japanese'
+ import { leadingPhrase } from './Phrases'
+ import { EventEmitter } from 'events'
+@@ -43,17 +38,12 @@
+   numbers?: JapaneseNumbers
+   draftOnly?: boolean
+   probedTopic?: boolean
+-  prefetched?: number
+-  repetitions?: number
+-  localOpening?: boolean
+ }
+ 
+ interface Work {
+   segment: Segment
+   text: string
+   final: boolean
+-  sustained?: string
+-  probing?: boolean
+ }
+ 
+ export interface PipelineConfig {
+@@ -101,18 +91,7 @@
+   private readonly audio = new StreamingAudio()
+   private readonly translator: Pick<LlamaTranslator, 'translate'>
+   private readonly phraseTranslator?: Pick<LlamaTranslator, 'translate'>
+-  private readonly nounTranslator?: Pick<LlamaTranslator, 'translate'>
+   private readonly japaneseRetry?: Pick<LlamaTranslator, 'translate'>
+-  private readonly personContext?: Pick<LlamaTranslator, 'translate'>
+-  private readonly personName?: Pick<LlamaTranslator, 'translate'>
+-  private tentative?: {
+-    segment: Segment
+-    text: string
+-    controller: AbortController
+-    result: Promise<string>
+-    interruptions: number
+-    preview?: { word?: string; onWord?: (word: string) => void }
+-  }
+   private sequence = 0
+   private current?: Segment
+   private draft?: Work
+@@ -148,23 +127,10 @@
+           '将日语词组译成简体中文，只输出中文词组。例如“駅の前で”译为“车站前”，“来週の会議は”译为“下周的会议”。不要解释或续写。',
+         timeoutMs: 1500
+       })
+-      this.nounTranslator = new LlamaTranslator(config.llamaUrl, {
+-        apiKey: config.llamaApiKey,
+-        system: '将日语名词翻译成现代汉语常用词。例如：道→道路，星→星星，歯→牙齿。只写译文。',
+-        timeoutMs: 1000
+-      })
+       this.japaneseRetry = new LlamaTranslator(config.llamaUrl, {
+         apiKey: config.llamaApiKey,
+         japaneseFallback: true,
+         timeoutMs: 1500
+-      })
+-      this.personContext = new LlamaTranslator(config.llamaUrl, {
+-        apiKey: config.llamaApiKey,
+-        system: '日语片段中的片假名是人名。请用简体中文音译这个人名。只写中文姓名，省略代词、助词和标点，不续写句子。'
+-      })
+-      this.personName = new LlamaTranslator(config.llamaUrl, {
+-        apiKey: config.llamaApiKey,
+-        system: '把日语人名音译成中文。只写人名。'
+       })
+     }
+     this.pauseMs = config.pauseMs ?? 160
+@@ -266,8 +232,6 @@
+     this.current = undefined
+     this.draft = undefined
+     this.finals = []
+-    this.tentative?.controller.abort()
+-    this.tentative = undefined
+     this.active?.controller.abort()
+     this.active = undefined
+     this.japanese?.reset()
+@@ -304,10 +268,6 @@
+     // SenseVoice sometimes hears a single lower-case Latin letter in
+     // trailing room noise. It must not supersede an earlier valid caption.
+     if (this.japanese && /^[a-z]$/.test(source)) source = ''
+-    if (this.tentative && (final || !source)) {
+-      this.tentative.controller.abort()
+-      this.tentative = undefined
+-    }
+     if (this.japanese && !source) {
+       this.draft = undefined
+       if (this.current) {
+@@ -362,12 +322,7 @@
+       }
+       const pending = this.active
+       if (pending && !pending.work.final) {
+-        if (
+-          pending.work.segment === seg &&
+-          pending.work.text === source &&
+-          !pending.work.probing &&
+-          !(this.japanese && (pending.work.sustained || japaneseOpening(source) || datedTopic(source) || singleJapaneseNoun(source)))
+-        ) {
++        if (pending.work.segment === seg && pending.work.text === source) {
+           pending.work.final = true
+           return
+         }
+@@ -381,13 +336,7 @@
+     } else if (this.japanese) {
+       seg.numbers ??= new JapaneseNumbers()
+       seg.numbers.observe(source)
+-      seg.repetitions = source === previous ? (seg.repetitions ?? 0) + 1 : 1
+-      const opening =
+-        (!seg.displayedSource || seg.localOpening) && agreedOpening(previous, source, seg.repetitions)
+-      const text =
+-        (opening && !(opening === seg.displayedSource && /^[0-9]+(?:ある|いる)$/.test(opening)) ? opening : '') ||
+-        japaneseDraft(previous, source) ||
+-        (!seg.displayedSource ? agreedJapaneseHead(previous, source) : '')
++      const text = japaneseDraft(previous, source)
+       const pending = this.active?.work
+       // A corrected recognition tail can invalidate requested while the
+       // longer translation is still on screen. Track displayed text separately.
+@@ -395,56 +344,8 @@
+         pending?.segment === seg && source.startsWith(pending.text)
+           ? pending.text
+           : (seg.displayedSource ?? '')
+-      // A short deictic may become a connective or acquire a plural suffix.
+-      // Let a confirmed, more specific reading replace it immediately.
+-      const refinement =
+-        !!opening && seg.localOpening && !!current && text.startsWith(current) &&
+-        text !== current && japaneseOpening(text) !== seg.translated
+-      const covered = text === seg.lastAttempt || (!refinement && !usefulJapaneseUpdate(current, text))
+-      this.draft = text && !covered
+-        ? { segment: seg, text, final: false, sustained: opening ? sustainedOpening(source, seg.repetitions) : undefined }
+-        : undefined
+-      // Overlap generation with the second acoustic read. Never publish
+-      // a speculative result until the normal agreement check selects it.
+-      if (this.tentative && this.draft?.text !== this.tentative.text) {
+-        // A brief kana-only alternative can oscillate with a noun. Keep
+-        // one private result across at most three such reads. It still
+-        // needs two *consecutive* agreeing reads to enter the draft queue.
+-        const candidate = this.tentative
+-        const transient =
+-          !this.draft && !pending && candidate.segment === seg &&
+-          (source === candidate.text || (/^[ぁ-ん]{1,3}$/.test(source) && ++candidate.interruptions <= 3))
+-        if (!transient) {
+-          candidate.controller.abort()
+-          this.tentative = undefined
+-        }
+-      }
+-      const noun = singleJapaneseNoun(source)
+-      const prefetch = noun ? this.nounTranslator : this.phraseTranslator
+-      if (
+-        prefetch && !this.tentative && !this.draft && !pending && !this.finals.length &&
+-        (seg.prefetched ?? 0) < 2 && !seg.displayedSource && (noun || /^[一-鿿]{2,5}$/.test(source)) &&
+-        !japaneseOpening(source) && japaneseDraft(source, source) === source
+-      ) {
+-        // Allow one replacement after a revised first reading, never a queue.
+-        seg.prefetched = (seg.prefetched ?? 0) + 1
+-        const controller = new AbortController()
+-        const expected = !noun && wordForEarlyCheck(source)
+-        const preview: { word?: string; onWord?: (word: string) => void } = {}
+-        const onText = expected
+-          ? (generated: string) => {
+-              if (controller.signal.aborted) return
+-              // Hold the model output privately until a second acoustic
+-              // read selects this exact word. No arbitrary SSE fragments.
+-              preview.word = generated === expected ? generated : undefined
+-              if (preview.word) preview.onWord?.(preview.word)
+-            }
+-          : undefined
+-        const result = prefetch.translate(noun ?? source, onText, controller.signal)
+-        // An unconfirmed request can reject before a consumer exists.
+-        result.catch(() => {})
+-        this.tentative = { segment: seg, text: source, controller, result, interruptions: 0, preview }
+-      }
++      const covered = text === seg.lastAttempt || !usefulJapaneseUpdate(current, text)
++      this.draft = text && !covered ? { segment: seg, text, final: false } : undefined
+     } else {
+       // The main decoder can still be catching up to a verified preview.
+       if (seg.probe?.startsWith(source)) return
+@@ -475,13 +376,7 @@
+     const work = this.finals.shift() ?? this.draft
+     if (!work) return
+     if (work === this.draft) this.draft = undefined
+-    const ready =
+-      !work.final && this.tentative?.segment === work.segment && this.tentative.text === work.text
+-        ? this.tentative
+-        : undefined
+-    if (!ready) this.tentative?.controller.abort()
+-    this.tentative = undefined
+-    const controller = ready?.controller ?? new AbortController()
++    const controller = new AbortController()
+     this.active = { work, controller }
+     const seg = work.segment
+     const eligible = () =>
+@@ -492,51 +387,17 @@
+             seg.source.startsWith(this.japanese ? work.text : work.text + ' ') ||
+             (seg.probe === work.text && work.text.startsWith(seg.source)))))
+     const phrase = !!this.japanese && !work.final && isJapanesePhrase(work.text)
+-    const single = phrase && this.nounTranslator ? singleJapaneseNoun(work.text) : undefined
+-    const translator = single ? this.nounTranslator! : phrase && this.phraseTranslator ? this.phraseTranslator : this.translator
++    const translator = phrase && this.phraseTranslator ? this.phraseTranslator : this.translator
+     if (this.japanese && !work.final) seg.lastAttempt = work.text
+-    const opening =
+-      phrase && (!seg.displayedSource || seg.localOpening)
+-        ? work.sustained ?? japaneseOpening(work.text)
+-        : undefined
+     const region = phrase ? japaneseRegion(work.text) : undefined
+     const input = this.japanese ? japaneseInput(work.text) : work.text
+-    const dated = phrase ? datedTopic(work.text) : undefined
+-    const direct = opening ?? region
+-    let provisional = false
+-    if (ready?.preview && !direct) {
+-      const show = (word: string) => {
+-        if (work.final || !eligible() || seg.displayedSource || this.finals.length || this.draft)
+-          return
+-        provisional = true
+-        seg.requested = seg.displayedSource = work.text
+-        seg.draftOnly = true
+-        seg.translated = word
+-        this.publish(seg, false)
+-      }
+-      ready.preview.onWord = show
+-      if (ready.preview.word) show(ready.preview.word)
+-    }
+-    const translation = direct
+-      ? Promise.resolve(direct)
+-      : (ready?.result ?? translator.translate(single ?? dated?.noun ?? input, undefined, controller.signal))
++    const translation = region
++      ? Promise.resolve(region)
++      : translator.translate(input, undefined, controller.signal)
+     translation
+       .then(async (text) => {
+-        if (!eligible()) {
+-          // A temporary homophone may have invalidated the draft mid-flight.
+-          // A future pair of agreeing reads can authorize a new request.
+-          if (this.japanese && !seg.done && !seg.source.startsWith(work.text))
+-            seg.lastAttempt = undefined
+-          return
+-        }
+-        if (single && !/^[一-鿿]{1,4}$/.test(text.trim())) return
+-        let topicOnly = !!single
+-        if (dated) {
+-          const word = text.trim().replace(/[。.]$/, '')
+-          if (!/^[一-鿿]{2,8}$/.test(word) || word.length > dated.noun.length + 2) return
+-          text = dated.date + '，' + word
+-          topicOnly = true
+-        }
++        if (!eligible()) return
++        let topicOnly = false
+         // A small phrase model sometimes copies the input verbatim. Try the
+         // regular prompt once for a missing first draft if no fresher work waits.
+         if (
+@@ -548,60 +409,28 @@
+           this.phraseTranslator &&
+           /[ぁ-んァ-ヶ]/.test(text)
+         ) {
+-          const first = text.trim()
+-          const echo = first === work.text
++          const echo = text.trim() === work.text
+           text = await this.translator.translate(input, undefined, controller.signal)
+           if (!eligible()) return
+           const waiting = () =>
+             eligible() && !work.final && !this.finals.length && !this.draft
+-          const topic =
++          if (
+             echo &&
+             text.trim() === work.text &&
++            !seg.probedTopic &&
+             /^[一-鿿]{2,4}は$/.test(work.text) &&
+-            !/[一二三四五六七八九十百千万億兆零〇]/.test(work.text)
+-          // If both prompts copied a pronoun and a name verbatim (possibly
+-          // losing は), check the same name in context and in isolation.
+-          // Never infer a name from a bare loanword or a partial spelling.
+-          const person = /^(彼女?)([ァ-ヶ][ァ-ヶー]{2,10})は$/.exec(work.text)
+-          const copied = (value: string) =>
+-            value === work.text || value === work.text.slice(0, -1)
+-          const contextual = this.personContext
+-          const isolated = this.personName
+-          const name = person && contextual && isolated && copied(first) && copied(text.trim())
+-          if ((topic || name) && !seg.probedTopic && waiting()) {
++            !/[一二三四五六七八九十百千万億兆零〇]/.test(work.text) &&
++            waiting()
++          ) {
+             seg.probedTopic = true
+-            work.probing = true
+             const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(650)])
+-            const valid = () => !signal.aborted && waiting()
+             try {
+-              let word: string | undefined
+-              if (name && person && contextual && isolated) {
+-                const marked = person[1] + '（' + person[2] + '）は'
+-                const guess = (await contextual.translate(marked, undefined, signal)).trim()
+-                if (valid() && /^[一-鿿]{2,8}$/.test(guess) &&
+-                    !/^(?:彼|他|她|无法|不能|不确定|请|抱歉)|[是叫]$/.test(guess)) {
+-                  const check = await isolated.translate(person[2], undefined, signal)
+-                  if (check.trim() === guess) word = guess
+-                }
+-              } else {
+-                word = await confirmJapaneseTopic(
+-                  work.text,
+-                  (prompt) => this.translator.translate(prompt, undefined, signal),
+-                  valid
+-                )
+-              }
+-              // The last check can finish while a longer translation is
+-              // queued. A matching continuation still supports this name.
+-              // Don't start extra work or consume that queued continuation.
+-              const continued = () =>
+-                name &&
+-                !signal.aborted &&
+-                eligible() &&
+-                !work.final &&
+-                !this.finals.length &&
+-                this.draft?.segment === seg &&
+-                this.draft.text.startsWith(work.text)
+-              if (word && (valid() || continued())) {
++              const word = await confirmJapaneseTopic(
++                work.text,
++                (prompt) => this.translator.translate(prompt, undefined, signal),
++                () => !signal.aborted && waiting()
++              )
++              if (word && waiting()) {
+                 text = word
+                 topicOnly = true
+               }
+@@ -656,7 +485,6 @@
+         )
+           return
+         if (this.japanese) {
+-          text = alignWeekday(work.text, simplifyJapaneseTranslation(text))
+           if (input !== work.text) text = text.replace(/([一-鿿]{2,})[（(]\1[）)]/gu, '$1')
+           if (
+             !work.final &&
+@@ -666,17 +494,14 @@
+           )
+             return
+           const shown = work.final ? text : (seg.numbers?.preview(work.text, text) ?? text)
+-          if (!shown || (opening && shown === '共有…')) return
+-          seg.localOpening = !!opening
+-          seg.draftOnly = shown !== text || topicOnly || !!opening
++          if (!shown) return
++          seg.draftOnly = shown !== text || topicOnly
+           text = shown
+           seg.displayedSource = work.text
+         }
+-        const unchanged = provisional && text === seg.translated && !work.final
+-        provisional = false
+         seg.requested = work.text
+         seg.translated = text
+-        if (!unchanged) this.publish(seg, work.final)
++        this.publish(seg, work.final)
+       })
+       .catch(() => {
+         if (!eligible() || !work.final) return
+@@ -686,21 +511,7 @@
+         this.emit('unavailable')
+       })
+       .finally(() => {
+-        if (ready?.preview) ready.preview.onWord = undefined
+         if (this.active?.controller !== controller) return
+-        // A malformed completion or a correction cannot leave a speculative
+-        // word on screen after its evidence was withdrawn.
+-        if (provisional && this.current === seg && !seg.done && !controller.signal.aborted) {
+-          seg.requested = seg.translated = ''
+-          seg.displayedSource = seg.lastAttempt = undefined
+-          this.emit('caption', {
+-            segment: seg.id,
+-            original: '',
+-            translated: '',
+-            isFinal: false,
+-            reset: true
+-          })
+-        }
+         this.active = undefined
+         this.pump()
+       })
+--- a/src/main/pipeline/Japanese.ts
++++ b/src/main/pipeline/Japanese.ts
+@@ -1,52 +1,12 @@
+ /// <reference lib="es2022.intl" />
+-import { Converter } from 'opencc-js/t2cn'
+-
+-// Limit orthographic conversion to accepted translations. Neither the
+-// transcript nor the tokens used for agreement are modified.
+-export const simplifyJapaneseTranslation = Converter({ from: 't', to: 'cn' })
+-
+-// Orthography is only a veto, never a translator. A preview must also be
+-// generated by Qwen and be a single word in both segmentation dictionaries.
+-const normalizeKanji = Converter({ from: 'jp', to: 'cn' })
+-const chineseWords = new Intl.Segmenter('zh-Hans', { granularity: 'word' })
+ const words = new Intl.Segmenter('ja', { granularity: 'word' })
+-export function wordForEarlyCheck(source: string): string | undefined {
+-  if (!/^[一-鿿]{2,5}$/.test(source) || words.segment(source).containing(0)?.segment !== source)
+-    return
+-  const value = normalizeKanji(source)
+-  if (chineseWords.segment(value).containing(0)?.segment === value) return value
+-}
+-
+ const particle =
+   /^(?:は|が|を|へ|に|で|から|まで|より|ので|ため|による|によって|として|について|[。、！？])$/
+ const predicate = /(?:でした|です|ました|ませんでした|ません|ます|ない|なかった)$/
+ 
+-// Only a confirmed case marker authorizes this short preview. Retain it
+-// in the source for acoustic agreement, not in the noun translation prompt.
+-const caseNoun = /^(?![一二三四五六七八九十百千万億兆零〇私僕俺彼])[一-鿿][をがは]$/
+-export function singleJapaneseNoun(source: string) {
+-  return caseNoun.test(source) ? source[0] : undefined
+-}
+-
+-// The end of a growing compound may change between reads. A complete
+-// first ICU word is safe to request only if the same boundary persists.
+-// Never detach a number, a verb stem or part of a name.
+-export function agreedJapaneseHead(previous: string, current: string): string {
+-  if (!/^[一-鿿]{2}/.test(previous) || !/^[一-鿿]{2}/.test(current)) return ''
+-  const head = words.segment(previous).containing(0)?.segment
+-  if (!head || !/^[一-鿿]{2,5}$/.test(head) || /[一二三四五六七八九十百千万億兆零〇]/.test(head))
+-    return ''
+-  if (words.segment(current).containing(0)?.segment !== head) return ''
+-  const tails = [previous.slice(head.length), current.slice(head.length)]
+-  if (tails.some((rest) => rest && !/^[一-鿿ァ-ヶのはをがでにへ]/.test(rest))) return ''
+-  return head
+-}
+-
+ // Only offer complete words in the common prefix of two consecutive reads.
+ // A copula or negative adverb needs its predicate before we know the polarity.
+ export function japaneseDraft(previous: string, current: string): string {
+-  // まで can still turn into までもない and reverse the apparent meaning.
+-  if (/^(?:言う|いう|説明する|述べる|確認する)まで(?:も|もな)?$/.test(current)) return ''
+   let length = 0
+   while (length < previous.length && previous[length] === current[length]) length++
+   if (length < 2) return ''
+@@ -54,20 +14,11 @@
+   // Avoid granting the same shortcut to numerals and growing katakana names.
+   if (
+     previous === current &&
+-    // A split pair of isolated kanji is often a transient homophone.
+-    // Wait for a boundary before asking Qwen to interpret it as a noun.
+-    (!/^[一-鿿]{2}$/.test(current) || words.segment(current).containing(0)?.segment === current) &&
+     /^(?:この|その|あの|しかし|つまり)?[一-鿿]{2,6}$/.test(current) &&
+     !/[一二三四五六七八九十百千万億兆零〇]/.test(current)
+   )
+     return current
+   if (previous === current && japaneseRegion(current)) return current
+-  // A one-character noun needs its case marker on both reads. Exclude
+-  // pronouns and numeric expressions.
+-  if (current.length <= 3 && singleJapaneseNoun(current.slice(0, 2))) return current.slice(0, 2)
+-  // A region may span multiple ICU tokens. Keep the full place name,
+-  // requiring agreement and a boundary before translating it in context.
+-  const place = /^(?:ここ|そこ|あそこ)は([一-鿿]*[ァ-ヶー]{3,})(?=[のにでがはを])/.exec(current)
+   let prefix = ''
+   for (const { index, segment } of words.segment(current)) {
+     const end = index + segment.length
+@@ -129,8 +80,6 @@
+       continue
+     prefix = phrase
+   }
+-  if (place && length >= place[0].length && place[0].length > prefix.length && japaneseRegion(place[1]))
+-    prefix = place[0]
+   // Long isolated loans and names often sound like everyday nouns to a
+   // small translator. Wait for a content word unless we can resolve the name.
+   if (/^[ァ-ヶー]{7,}[はにがを]$/.test(prefix) && !japaneseRegion(prefix)) return ''
+@@ -146,23 +95,12 @@
+   return prefix
+ }
+ 
+-// A polite ending can express an obligation rather than a negative.
+-// Strip only that construction, so a separate negative still needs evidence.
++// Narrow guard for common explicit negatives. This is not a semantic score.
++// A Japanese apology may translate naturally without an explicit negative.
+ export function lostNegation(source: string, translation: string): boolean {
+-  const clause = source.replace(/申し訳ありません|すみません|かもしれません/g, ' ')
+-  const rest = clause.replace(/(?:なければ|なくては)(?:なりません|いけません)/g, ' ')
+-  if (rest !== clause) {
+-    // Require a positive obligation. "不需要" must not match "需要".
+-    const positive = translation.replace(
+-      /(?:并不|不是|不再|没有|无需|无须|未必|不|没)(?:必须|务必|需要|应当|应该|须要|一定要)/g,
+-      ' '
+-    )
+-    if (!/(?:必须|务必|需要|应当|应该|须要|一定要|不得不|不能不|方可|才可|才能)/.test(positive))
+-      return true
+-    translation = translation.replace(/不得不|不能不/g, ' ')
+-  }
+   return (
+-    /(?:ません|ではない|じゃない|なかった|ていない|くない|必要ない)/.test(rest) &&
++    /(?:ません|ではない|じゃない|なかった|ていない|くない|必要ない)/.test(source) &&
++    !/(?:申し訳ありません|すみません|かもしれません)/.test(source) &&
+     !/(?:[不没无未非否勿难莫免]|禁止|别再|别去)/.test(translation)
+   )
+ }
+@@ -179,13 +117,6 @@
+     /^(?:抱歉[，,]?)?(?:无法翻译|请提供(?:更多|完整).{0,8}(?:原文|内容|文本))[。！! ]*$/.test(translated) &&
+     !/(?:翻訳|通訳|訳せ|訳す|原文)/.test(source)
+   ) return true
+-  // A translation can start plausibly and then append a request for
+-  // context. Reject the whole draft, including the seemingly valid prefix.
+-  if (
+-    /(?:原文|句子|语句|文本|上下文|译文).{0,12}(?:不完整|有误|缺失|应为|未完|请补充)|请(?:您)?(?:提供|补充).{0,10}(?:后续内容|上下文|原文|完整.{0,4}(?:句子|文本))/.test(translated) &&
+-    !/(?:翻訳|通訳|原文|文脈|訳文|未完|不完全|補足|文章)/.test(source)
+-  )
+-    return true
+   // Reject a clear origin/destination reversal. Skip round trips, unknown
+   // names and sentences where the same country occurs more than once.
+   for (const [, name] of source.matchAll(/([ァ-ヶー]{3,})から/gu)) {
+@@ -206,25 +137,16 @@
+ 
+ export function expandedJapaneseDraft(source: string, translated: string): boolean {
+   if (!isJapanesePhrase(source)) return false
+-  // A partial number gives no evidence for a currency or percentage.
+-  if (/[0-9０-９]/.test(translated)) {
+-    if (/[％%]|百分之/.test(translated) && !/[%％]|パーセント/.test(source)) return true
+-    if (/(?:日元|日圆|人民币|美元|欧元|英镑|韩元|美金|[¥￥$€£])/.test(translated) &&
+-        !/(?:円|元|人民幣|ドル|ユーロ|ポンド|ウォン|[¥￥$€£])/.test(source)) return true
+-  }
+-  // Reject an invented negative predicate after a bare noun topic.
+-  if (/[はがを]$/.test(source) && /(?:不再|没有|不存在|不能|无法)/.test(translated) &&
+-      !/(?:ない|なく|なし|ません|不|無|非|未)/.test(source)) return true
+   const compact = translated.replace(/[\s，。,.]/gu, '')
+   return compact.length > Math.max(8, source.length * 2) || /[?？]$/.test(translated)
+ }
+ 
+ // CLDR provides localised region names on both Node and Electron. Only
+-// match complete names containing katakana, avoiding ambiguous kanji-only words.
++// isolated katakana names are safe here: many short kanji names are polysemous.
+ let regions: Map<string, string> | undefined
+ export function japaneseRegion(phrase: string): string | undefined {
+-  const name = phrase.replace(/[はがをにへの]$/, '')
+-  if (!/^[一-鿿]*[ァ-ヶー]{3,}(?:諸島)?$/.test(name)) return
++  const name = phrase.replace(/[はがをにへ]$/, '')
++  if (!/^[ァ-ヶー]{3,}$/.test(name)) return
+   if (!regions) {
+     const from = new Intl.DisplayNames('ja', { type: 'region', fallback: 'none' })
+     const to = new Intl.DisplayNames('zh-Hans', { type: 'region', fallback: 'none' })
+@@ -234,20 +156,7 @@
+         const code = String.fromCharCode(a, b)
+         const original = from.of(code)
+         const translated = to.of(code)
+-        if (!original || !translated || !/[一-鿿]/.test(translated)) continue
+-        regions.set(original, translated)
+-        // Spoken forms can omit an administrative suffix. Restrict to a
+-        // complete katakana name. Never extrapolate from a partial spelling.
+-        const spoken = /^([ァ-ヶー]{3,})(?:市国|合衆国)$/.exec(original)
+-        if (spoken) regions.set(spoken[1], translated)
+-        // Some ICU releases append a second island name in parentheses.
+-        // Only strip a terminal alias from a complete pair of island names.
+-        const islands = /^([ァ-ヶー]{4,})諸島(?:\s*[（(][ァ-ヶー]+諸島[)）])?$/.exec(original)
+-        const target = /^([一-鿿]{2,})群岛(?:\s*[（(][一-鿿]+群岛[)）])?$/.exec(translated)
+-        if (islands && target) {
+-          regions.set(islands[1] + '諸島', target[1] + '群岛')
+-          if (!regions.has(islands[1])) regions.set(islands[1], target[1])
+-        }
++        if (original && translated && /[一-鿿]/.test(translated)) regions.set(original, translated)
+       }
+     }
+   }
+@@ -281,19 +190,7 @@
+   if (prior.startsWith(value)) return false
+   if (predicate.test(value) && !predicate.test(prior)) return true
+   if (/(?:ません|ない|なかった)/.test(prior) !== /(?:ません|ない|なかった)/.test(value)) return true
+-  // A short, contradicted noun must not linger until the verb arrives.
+-  // A tail extension still follows the normal anti-rewrite policy.
+-  if (prior.length <= 6 && value.length >= prior.length && !value.startsWith(prior))
+-    return true
+   if (value.length < prior.length) return false
+-  // If the ASR corrected a noun in an otherwise identical clause, the
+-  // earlier translation is now misleading even at precisely the same length.
+-  // Require a shared grammatical boundary and an unchanged tail.
+-  if (prior.length === value.length && prior.length >= 7) {
+-    const topic = /^([一-鿿]{2,5})([のはがをにで].{2,})$/.exec(prior)
+-    if (topic && value.endsWith(topic[2]) && /^[一-鿿]+$/.test(value.slice(0, topic[1].length)))
+-      return true
+-  }
+   // Once a substantial phrase is on screen, short extensions frequently
+   // rewrite the whole page without advancing the meaning.
+   const extension = prior.length >= 14 && value.startsWith(prior) ? 8 : 3
+--- a/src/main/pipeline/JapaneseOpening.ts
++++ /dev/null
+@@ -1,223 +0,0 @@
+-import { extendsLoan, lexicalOpening, modifierOpening, isAttribute, termOpening } from './JapaneseWords'
+-
+-// Closed grammatical classes can be translated before the verb. These are
+-// replaceable captions, never assertions about the rest of the utterance.
+-const locations = new Map([
+-  ['ここ', '这里'],
+-  ['そこ', '那里'],
+-  ['あそこ', '那边'],
+-  ['どこ', '哪里']
+-])
+-const demonstratives = new Map([
+-  ['こ', '这样'],
+-  ['そ', '那样'],
+-  ['あ', '那样'],
+-  ['ど', '怎样']
+-])
+-const persons = new Map([
+-  ['私', '我'], ['わたし', '我'], ['僕', '我'], ['ぼく', '我'], ['俺', '我'],
+-  ['あなた', '你'], ['彼', '他'], ['彼女', '她'], ['皆さん', '大家']
+-])
+-const timeUnits = new Map([
+-  ['秒', '秒'], ['分間', '分钟'], ['時間', '小时'], ['晩', '晚'], ['日間', '天'],
+-  ['週間', '周'], ['か月', '个月'], ['ヶ月', '个月'], ['年間', '年']
+-])
+-
+-// Use only the lexical (numeric:auto) forms from the local ICU data. A lone
+-// numeral never supplies its own unit or an assumed relationship to today.
+-const relative = new Map([
+-  ['今では', '如今'], ['当時は', '当时'], ['その後に', '随后'], ['後に', '后来'],
+-  ['最近', '最近'], ['今後', '今后'], ['これまでに', '截至目前'], ['年々', '逐年'],
+-  ['今朝', '今天早上'], ['今晩', '今晚'], ['今夜', '今晚'], ['昨夜', '昨晚'],
+-  ['昨晩', '昨晚'], ['本日', '今天'], ['先日', '前几天'], ['毎日', '每天'],
+-  ['毎週', '每周'], ['毎月', '每月'], ['毎年', '每年'], ['去年', '去年'],
+-  ['翌日', '第二天'], ['翌年', '次年'], ['先ほど', '刚才'], ['現在', '目前']
+-])
+-const ja = new Intl.RelativeTimeFormat('ja', { numeric: 'auto' })
+-const zh = new Intl.RelativeTimeFormat('zh-Hans', { numeric: 'auto' })
+-for (const unit of ['day', 'week', 'month', 'year'] as const) {
+-  for (const n of [-2, -1, 0, 1, 2]) {
+-    const from = ja.format(n, unit)
+-    const to = zh.format(n, unit)
+-    if (/^[一-鿿]{2,}$/.test(from) && /^[一-鿿]{2,}$/.test(to)) relative.set(from, to)
+-  }
+-}
+-
+-// Frequent written abbreviations are not the names returned by Intl.DisplayNames.
+-const countries = new Map([
+-  ['米国', '美国'], ['英国', '英国'], ['中国', '中国'], ['日本', '日本'], ['韓国', '韩国'],
+-  ['台湾', '台湾'], ['香港', '香港'], ['北朝鮮', '朝鲜'], ['豪州', '澳大利亚'],
+-  ['欧州', '欧洲'], ['欧米', '欧美'], ['中東', '中东'], ['中南米', '拉丁美洲'],
+-  ['東南アジア', '东南亚'], ['北米', '北美'], ['南米', '南美']
+-])
+-
+-// Standalone deictics are easily confused with the beginning of another
+-// word. Wait one more read here. A bare attributive この/その is not a noun.
+-const shortWords = new Map([
+-  ['これ', '这个'], ['それ', '那个'], ['ここ', '这里'], ['そこ', '那里'],
+-  ['まず', '首先'], ['次は', '接下来'], ['では次に', '接下来']
+-])
+-
+-const discourse = new Map([
+-  ['我々', '我们'], ['我われ', '我们'], ['皆様', '各位'], ['みなさん', '大家'],
+-  ['それにより', '由此'], ['これにより', '由此'], ['これによって', '由此'],
+-  ['その一方で', '另一方面'], ['これに対し', '相比之下'], ['一方では', '另一方面'],
+-  ['ところで', '话说回来'], ['むしろ', '倒是'], ['同時に', '同时'], ['ただし', '不过'],
+-  ['また一方で', '另一方面'], ['および', '以及'], ['またしても', '再次'],
+-  ['そのために', '为此'], ['その後も', '之后仍然'], ['その前に', '在那之前'],
+-  ['ちなみに', '顺便一提'], ['いわゆる', '所谓'], ['要するに', '总之'], ['もちろん', '当然'],
+-  ['とりわけ', '尤其'], ['具体的には', '具体而言'], ['続いて', '接着'], ['どうやら', '看来'],
+-  ['幸い', '幸好'], ['幸いにも', '幸好'], ['残念', '遗憾'], ['残念ながら', '遗憾的是'],
+-  ['もともと', '原本'], ['元々', '原本'], ['以前は', '以前'], ['当初', '当初'],
+-  ['しばしば', '经常'], ['まもなく', '不久'], ['現在の', '目前的'],
+-  ['最初', '最初'], ['最後', '最后'], ['最新', '最新'], ['最初の', '最初的'], ['最後の', '最后的'],
+-  ['最新の', '最新的'], ['初めて', '首次'], ['再び', '再次'], ['初めに', '首先'],
+-  ['このほかにも', '此外'], ['このほか', '此外'], ['ほかにも', '此外'],
+-  ['なかでも', '其中'], ['中でも', '其中'], ['主に', '主要'], ['それ以外', '除此之外'],
+-  ['これら', '这些'], ['それら', '那些'], ['多くの', '许多'], ['いくつかの', '一些'],
+-  ['いくつもの', '许多'], ['数多くの', '许多'], ['すべての', '所有'], ['全ての', '所有'],
+-  ['それぞれ', '各自'], ['ほとんどの', '大多数'], ['一部の', '部分'], ['別の', '别的'],
+-  ['様々な', '各种'], ['さまざまな', '各种'], ['他の', '其他'], ['ほかの', '其他'],
+-  ['およそ', '大约'], ['少なくとも', '至少'], ['おそらく', '可能'], ['このよう', '这样'],
+-  ['そのよう', '那样'], ['あのよう', '那样'], ['どのよう', '怎样'], ['その結果', '结果'],
+-  ['しかし', '但是'], ['ところが', '然而'], ['したがって', '因此'], ['そのため', '因此'],
+-  ['一方', '另一方面'], ['いっぽう', '另一方面'], ['つまり', '也就是说'], ['例えば', '例如'], ['たとえば', '例如'],
+-  ['このように', '这样'], ['それでも', '即便如此'], ['さらに', '此外'], ['または', '或者'],
+-  ['そして', '然后'], ['一方で', '另一方面'], ['特に', '尤其'], ['実に', '实在'],
+-  ['実際に', '实际上'], ['実際は', '实际上'], ['実は', '其实'], ['一般に', '通常'],
+-  ['最初に', '首先'], ['最後に', '最后'], ['すでに', '已经'], ['すなわち', '也就是'],
+-  ['まずは', '首先'], ['次に', '接下来'], ['なぜなら', '因为'], ['その後', '之后'],
+-  ['これまで', '迄今为止'], ['これから', '接下来'], ['この時', '这时'], ['その時', '那时'],
+-  ['もちろんのこと', '当然'], ['言うまでもなく', '不用说'], ['言うまでもない', '不言而喻'],
+-  ['いうまでもなく', '不用说'], ['いうまでもない', '不言而喻'],
+-  ['この場合', '这种情况下'], ['その場合', '那种情况下'], ['このため', '因此']
+-])
+-
+-function calendarDate(source: string): string | undefined {
+-  const match = /^([12][0-9]{3})年(0?[1-9]|1[0-2])月(?:(0?[1-9]|[12][0-9]|3[01])日)?(?:に|は|の)?$/.exec(source)
+-  if (!match) return
+-  const [, year, month, day] = match
+-  if (day && Number(day) > new Date(Date.UTC(+year, +month, 0)).getUTCDate()) return
+-  return year + '年' + month + '月' + (day ? day + '日' : '')
+-}
+-
+-// Repeated syllables are particularly ambiguous before the next word
+-// (また / または / またがる). Only a long unchanged reading can stand alone.
+-export function sustainedOpening(source: string, repeats: number): string | undefined {
+-  if (source === 'また' && repeats >= 10) return '另外'
+-}
+-
+-export function japaneseOpening(source: string): string | undefined {
+-  const count = /^([1-9][0-9]{0,5})(?:ある|いる)$/.exec(source)
+-  if (count) return '共有' + count[1]
+-  const gloss = lexicalOpening(source) ?? modifierOpening(source) ?? termOpening(source)
+-  if (gloss) return gloss
+-  if (shortWords.has(source)) return shortWords.get(source)
+-  const place = countries.get(source.replace(/[のがはをにへ]$/, ''))
+-  if (place) return place
+-  if (discourse.has(source)) return discourse.get(source)
+-  const when = relative.get(source) ?? relative.get(source.replace(/[はのにがも]$/, ''))
+-  if (when) return when
+-  if (/^[12][0-9]{3}年.*月/.test(source)) return calendarDate(source)
+-  const decade = /^([12][0-9]{2}0)年代(?:は|に|の)?$/.exec(source)
+-  if (decade) return decade[1] + '年代'
+-  const century = /^([1-9]|[1-9][0-9])世紀(?:は|に|の)?$/.exec(source)
+-  if (century) return century[1] + '世纪'
+-  const object = /^(これ|それ|あれ|どれ)(?:は|が|を|も)$/.exec(source)
+-  if (object) return object[1] === 'これ' ? '这个' : object[1] === 'どれ' ? '哪个' : '那个'
+-  // Both 曜 and 曜日 mark a weekday in speech. Require the marker,
+-  // never translate a single kanji such as 火 or 水 as a day.
+-  const day = /^([月火水木金土日])曜日?(?:は|の|に|が|を)?$/.exec(source)
+-  if (day) return '周' + '一二三四五六日'['月火水木金土日'.indexOf(day[1])]
+-  const location = /^(ここ|そこ|あそこ|どこ)(?:は|が|に|で|から|まで|を)$/.exec(source)
+-  if (location) {
+-    const word = locations.get(location[1])!
+-    if (source.endsWith('から')) return '从' + word
+-    if (source.endsWith('まで')) return '到' + word
+-    return word
+-  }
+-  const modifier = /^([こそあど])のような$/.exec(source)
+-  if (modifier) return demonstratives.get(modifier[1])! + '的'
+-  const person = /^(.+?)(たち|達|ら)?(?:は|が|の)?$/.exec(source)
+-  if (person && persons.has(person[1])) {
+-    if (person[1] === '皆さん' && person[2]) return
+-    const word = persons.get(person[1])! + (person[2] ? '们' : '')
+-    if (source.endsWith('の')) return word + '的'
+-    return word.length > 1 ? word : undefined
+-  }
+-  // Do not predict the quantity, polarity, or a verb. A complete counter
+-  // must follow a bounded integer. Exclude calendar dates and ambiguous 分.
+-  const duration = /^([一二三四五六七八九十]|[1-9][0-9]{0,2})(秒|分間|時間|晩|日間|週間|か月|ヶ月|年間)(?:で|に|は|を|も)?$/.exec(source)
+-  if (duration) {
+-    const count = duration[1] === '二' ? '两' : duration[1]
+-    return count + timeUnits.get(duration[2])
+-  }
+-  const year = /^([12][0-9]{3})年(以降|以前|以来|から|まで|には|に|は)$/.exec(source)
+-  if (year) {
+-    const date = year[1] + '年'
+-    if (year[2] === '以来') return date + '以来'
+-    if (year[2] === '以降') return '从' + date + '起'
+-    if (year[2] === '以前') return date + '以前'
+-    if (year[2] === 'から') return '从' + date
+-    if (year[2] === 'まで') return '到' + date
+-    return date
+-  }
+-}
+-
+-// Separate a complete date from a following noun. Translating a topic
+-// marked は as a sentence can lead the model to invent the missing verb.
+-export function datedTopic(source: string) {
+-  const parts = /^([12][0-9]{3}年(?:以降|以前|以来|から|まで|には|に|は))([一-鿿]{2,6})(?:は|が)?$/.exec(source)
+-  if (!parts || /[一二三四五六七八九十百千万億兆零〇]/.test(parts[2])) return
+-  const date = japaneseOpening(parts[1])
+-  if (date) return { date, noun: parts[2] }
+-}
+-
+-// Preserve the quantity when a longer noun is still oscillating. Require
+-// the existential and evidence of a following noun on both reads: あるいは
+-// means "or", not a count. Neither a unit nor the object is inferred.
+-export function confirmedCount(previous: string, current: string): string {
+-  const head = /^([1-9][0-9]{0,5}(?:ある|いる))(?=[一-鿿ァ-ヶ])/
+-  const count = head.exec(previous)?.[1]
+-  return count && count === head.exec(current)?.[1] ? count : ''
+-}
+-
+-export function agreedOpening(previous: string, current: string, repeats = 2): string {
+-  if (/^[0-9]/.test(previous)) {
+-    const count = confirmedCount(previous, current)
+-    if (count) return count
+-    if (/^[0-9]+(?:ある|いる)$/.test(previous)) return ''
+-  }
+-  if (previous.length < 2 || previous.length > 12 || !current.startsWith(previous)) return ''
+-  // Do not label a growing place name or a connective as a completed word.
+-  if (extendsLoan(previous, current)) return ''
+-  if (countries.has(previous) && /^[一-鿿ァ-ヶー]/.test(current.slice(previous.length))) return ''
+-  if (previous === current && sustainedOpening(current, repeats)) return current
+-  // Revisit bare adjectives that compete with acoustically similar
+-  // numerals. Require a following noun or at least four identical reads.
+-  if (isAttribute(previous) && repeats < 4 && !/^[一-鿿ァ-ヶ]/.test(current.slice(previous.length))) return ''
+-  if (previous === '一方' && (repeats < 3 || previous !== current)) return ''
+-  const minReads = previous === 'まず' ? 5 : 3
+-  if (shortWords.has(previous) && (repeats < minReads || previous !== current)) return ''
+-  return japaneseOpening(previous) ? previous : ''
+-}
+-
+-// Keep an explicit, unambiguous weekday consistent with the full source.
+-// Do not add an omitted day, infer a relative date or reorder a list.
+-export function alignWeekday(source: string, translation: string): string {
+-  if (!source.includes('曜')) return translation
+-  const dates = source.match(/[月火水木金土日]曜日?/gu)
+-  if (dates?.length !== 1 || /(?:昨日|明日|翌日|前日|来週|今週|先週|週末|[一二三四五六七0-9]日後)/.test(source))
+-    return translation
+-  if (/(?:今天|昨天|明天|后天|下周|上周|本周|周末|星期[一二三四五六日天]和)/.test(translation)) return translation
+-  const days = translation.match(/(?:星期|礼拜|周)[一二三四五六日天]|[月火水木金土日]曜日?/gu)
+-  if (days?.length !== 1) return translation
+-  const expected = japaneseOpening(dates[0])!
+-  const actual = days[0]
+-  if (actual.includes('曜')) return translation.replace(actual, expected)
+-  if (actual.endsWith(expected[1]) || (expected === '周日' && actual.endsWith('天')))
+-    return translation
+-  // Do not change durations such as “每周一天” or “一周三次”.
+-  if (/(?:每|一|两|[0-9])周|周[一二三四五六](?:个|天|日|次|小时|周)/.test(translation)) return translation
+-  return translation.replace(actual, actual.slice(0, -1) + expected[1])
+-}
+--- a/src/main/pipeline/JapaneseWords.ts
++++ /dev/null
+@@ -1,133 +0,0 @@
+-// Closed classes of short phrases that need no guessed subject or predicate.
+-// These glosses are for replaceable openings, never for translation of a final.
+-const modifiers = new Map([
+-  ['同じ', '相同的'], ['同じく', '同样'], ['異なる', '不同的'],
+-  ['いろいろな', '各种'], ['いろんな', '各种'], ['あらゆる', '各种'],
+-  ['こんな', '这样的'], ['そんな', '那样的'], ['どんな', '怎样的'],
+-  ['多く', '许多'], ['多くは', '大多'], ['数多く', '许多'], ['大部分', '大部分'],
+-  ['大半', '大半'], ['全体', '整体'], ['全員', '所有人'], ['双方', '双方'],
+-  ['両方', '两者'], ['一人ひとり', '每个人'],
+-  ['非常に', '非常'], ['とても', '非常'], ['かなり', '相当'],
+-  ['より多く', '更多'], ['より少なく', '更少'], ['ますます', '越来越'],
+-  ['もう一度', '再一次'], ['ときどき', '有时'], ['常に', '总是'],
+-  ['たいてい', '通常'], ['通常', '通常'], ['一般的に', '一般来说'],
+-  ['しばらく', '一段时间'], ['以前', '以前'], ['以後', '以后'],
+-  ['当時', '当时'], ['当日', '当天'], ['同日', '同一天'], ['同年', '同年'],
+-  ['同月', '同月'], ['翌朝', '第二天早上'], ['翌月', '下个月'],
+-  ['午前', '上午'], ['午後', '下午'], ['正午', '中午'], ['深夜', '深夜'],
+-  ['週末', '周末'], ['平日', '工作日'], ['毎朝', '每天早上'], ['毎晩', '每天晚上'],
+-  ['年末', '年底'], ['年始', '年初'], ['古代', '古代'], ['中世', '中世纪'],
+-  ['近代', '近代'], ['現代', '现代'], ['長年', '多年来'], ['近年', '近年来'],
+-  ['春に', '春天'], ['夏に', '夏天'], ['秋に', '秋天'], ['冬に', '冬天']
+-])
+-
+-// A loan may occur as the first word of a compound with no spaces. Match
+-// only complete acoustic readings. A prefix of an unknown name cannot match.
+-const loans = new Map([
+-  ['キャンセル', '取消'], ['チケット', '票券'], ['ホテル', '酒店'],
+-  ['レストラン', '餐厅'], ['メニュー', '菜单'], ['サービス', '服务'],
+-  ['タクシー', '出租车'], ['バス停', '公交站'], ['メトロ', '地铁'],
+-  ['モノレール', '单轨铁路'], ['トンネル', '隧道'], ['トラック', '卡车'],
+-  ['バイク', '摩托车'], ['ヘリコプター', '直升机'], ['レンタカー', '租车'],
+-  ['エレベーター', '电梯'], ['エスカレーター', '自动扶梯'],
+-  ['コンサート', '音乐会'], ['ギター', '吉他'], ['ピアノ', '钢琴'],
+-  ['ショッピング', '购物'], ['コンビニ', '便利店'],
+-  ['パスポート', '护照'], ['スーツケース', '行李箱'], ['トイレ', '洗手间'],
+-  ['コーヒー', '咖啡'], ['ジュース', '果汁'], ['チョコレート', '巧克力'],
+-  ['テレビ', '电视'], ['ラジオ', '广播'], ['ビデオ', '视频'],
+-  ['カメラ', '相机'], ['イヤホン', '耳机'],
+-  ['ニュース', '新闻'], ['スポーツ', '体育'], ['サッカー', '足球'],
+-  ['テニス', '网球'], ['ゴルフ', '高尔夫'], ['バスケットボール', '篮球'],
+-  ['オリンピック', '奥运会'], ['インタビュー', '采访'], ['イベント', '活动'],
+-  ['アプリ', '应用'], ['パソコン', '电脑'], ['コンピューター', '计算机'],
+-  ['インターネット', '互联网'], ['ネットワーク', '网络'], ['システム', '系统'],
+-  ['ソフトウェア', '软件'], ['ハードウェア', '硬件'],
+-  ['データ', '数据'], ['オンライン', '在线'],
+-  ['ダウンロード', '下载'], ['アップロード', '上传'], ['ログイン', '登录'],
+-  ['パスワード', '密码'], ['メッセージ', '消息'], ['ファイル', '文件'],
+-  ['ビジネス', '商业'], ['プロジェクト', '项目'],
+-  ['デザイン', '设计'], ['グループ', '群体'], ['ブランド', '品牌']
+-])
+-
+-export function lexicalOpening(source: string): string | undefined {
+-  return modifiers.get(source) ?? loans.get(source)
+-}
+-
+-export function extendsLoan(word: string, current: string): boolean {
+-  return loans.has(word) && /^[ァ-ヶー]/.test(current.slice(word.length))
+-}
+-
+-// A genitive explicitly marks the end of a noun. One bare character is
+-// never sufficient, and the following noun is deliberately left open.
+-const genitiveHeads = new Map([
+-  ['犬', '狗'], ['猫', '猫'], ['鳥', '鸟'], ['馬', '马'], ['牛', '牛'], ['羊', '羊'],
+-  ['魚', '鱼'], ['象', '大象'], ['虎', '老虎'], ['熊', '熊'], ['猿', '猴子'],
+-  ['山', '山'], ['川', '河流'], ['海', '大海'], ['島', '岛屿'], ['森', '森林'],
+-  ['空', '天空'], ['星', '星星'], ['雪', '雪'], ['雨', '雨'], ['風', '风'],
+-  ['水', '水'], ['火', '火'], ['花', '花'], ['葉', '叶子'], ['木', '树'],
+-  ['父', '父亲'], ['母', '母亲'], ['兄', '哥哥'], ['姉', '姐姐'], ['弟', '弟弟'],
+-  ['妹', '妹妹'], ['妻', '妻子'], ['夫', '丈夫'], ['人', '人'], ['王', '国王'],
+-  ['頭', '头部'], ['目', '眼睛'], ['耳', '耳朵'], ['鼻', '鼻子'], ['歯', '牙齿'],
+-  ['口', '嘴'], ['手', '手'], ['心', '心'], ['体', '身体'], ['声', '声音'],
+-  ['車', '车'], ['船', '船'], ['駅', '车站'], ['道', '道路'], ['橋', '桥'],
+-  ['村', '村庄'], ['町', '城镇'], ['国', '国家'], ['城', '城堡'], ['窓', '窗户']
+-])
+-
+-// Translate a complete attributive adjective. Do not complete a stem, a
+-// conditional, or a negative. Every candidate is replaceable in context.
+-const attributes = new Map([
+-  ['新しい', '新的'], ['古い', '旧的'], ['大きい', '大的'], ['大きな', '大的'],
+-  ['小さい', '小的'], ['小さな', '小的'], ['長い', '长的'], ['短い', '短的'],
+-  ['高い', '高的'], ['低い', '低的'], ['広い', '宽广的'], ['狭い', '狭窄的'],
+-  ['若い', '年轻的'], ['強い', '强大的'], ['弱い', '弱的'], ['美しい', '美丽的'],
+-  ['暖かい', '温暖的'], ['温かい', '温热的'], ['寒い', '寒冷的'], ['冷たい', '冰冷的'],
+-  ['暑い', '炎热的'], ['熱い', '热的'], ['涼しい', '凉爽的'], ['難しい', '困难的'],
+-  ['明るい', '明亮的'], ['暗い', '昏暗的'], ['赤い', '红色的'], ['青い', '蓝色的'],
+-  ['白い', '白色的'], ['黒い', '黑色的'], ['黄色い', '黄色的'], ['緑色の', '绿色的'],
+-  ['有名な', '著名的'], ['重要な', '重要的'], ['特別な', '特别的'], ['必要な', '必要的'],
+-  ['さまざまな', '各种'], ['主な', '主要的'], ['新たな', '新的'], ['唯一の', '唯一的']
+-])
+-
+-export function modifierOpening(source: string): string | undefined {
+-  if (source.length === 2 && source.endsWith('の')) {
+-    const noun = genitiveHeads.get(source[0])
+-    if (noun) return noun + '的'
+-  }
+-  return attributes.get(source)
+-}
+-
+-// Common terms whose short stand-alone translations differ from the
+-// individual kanji. Closed dictionary, no phonetic guessing or completion.
+-const terms = new Map([
+-  ['科学者', '科学家'], ['研究者', '研究人员'], ['著者', '作者'], ['記者', '记者'],
+-  ['読者', '读者'], ['視聴者', '观众'], ['旅行者', '旅行者'], ['観光客', '游客'],
+-  ['利用者', '使用者'], ['技術者', '技术人员'], ['作家', '作家'], ['専門家', '专家'],
+-  ['政治家', '政治家'], ['経済学者', '经济学家'], ['歴史家', '历史学家'],
+-  ['歴史学者', '历史学家'], ['物理学者', '物理学家'], ['数学者', '数学家'],
+-  ['発明家', '发明家'], ['音楽家', '音乐家'], ['芸術家', '艺术家'],
+-  ['建築家', '建筑师'], ['作曲家', '作曲家'], ['俳優', '演员'], ['選手', '选手'],
+-  ['従業員', '员工'], ['会社員', '公司职员'], ['公務員', '公务员'], ['教師', '教师'],
+-  ['医師', '医生'], ['看護師', '护士'], ['弁護士', '律师'], ['警察官', '警察'],
+-  ['乗客', '乘客'], ['運転手', '司机'], ['乗員', '乘员'], ['運転者', '驾驶员'],
+-  ['発表', '公布'], ['出発', '出发'], ['到着', '到达'], ['出入国', '出入境'],
+-  ['入国', '入境'], ['出国', '出境'], ['再入国', '再次入境'], ['帰国', '回国'],
+-  ['入場', '入场'], ['退場', '退场'], ['入学', '入学'], ['卒業', '毕业'],
+-  ['再開', '恢复'], ['再建', '重建'], ['再確認', '再次确认'], ['再選', '再次当选'],
+-  ['再利用', '再利用'], ['再放送', '重播'], ['再起動', '重新启动'],
+-  ['離島', '离岛'], ['半島', '半岛'], ['群島', '群岛'], ['諸島', '群岛'],
+-  ['島々', '各岛'], ['大陸', '大陆'], ['海岸', '海岸'], ['海辺', '海边'],
+-  ['太平洋', '太平洋'], ['大西洋', '大西洋'], ['北極', '北极'], ['南極', '南极'],
+-  ['北側', '北侧'], ['南側', '南侧'], ['東側', '东侧'], ['西側', '西侧'],
+-  ['北部', '北部'], ['南部', '南部'], ['東部', '东部'], ['西部', '西部'],
+-  ['中心部', '中心地区'], ['首都', '首都'], ['市内', '市内'], ['市街地', '市区'],
+-  ['空港', '机场'], ['鉄道', '铁路'], ['地下鉄', '地铁'], ['高速道路', '高速公路'],
+-  ['国内', '国内'], ['国外', '国外'], ['海外', '海外'], ['世界中', '世界各地']
+-])
+-
+-export function termOpening(source: string): string | undefined {
+-  return terms.get(source)
+-}
+-
+-export function isAttribute(source: string): boolean {
+-  return attributes.has(source)
+-}
+--- a/src/renderer/overlay/Overlay.tsx
++++ b/src/renderer/overlay/Overlay.tsx
+@@ -1,5 +1,5 @@
+ import { useEffect, useRef, useState } from 'react'
+-import { joinedEnding, pages } from './pages'
++import { pages } from './pages'
+ import './overlay.css'
+ 
+ interface Caption {
+@@ -19,7 +19,7 @@
+ const api = (window as unknown as { api: OverlayAPI }).api
+ 
+ export default function Overlay() {
+-  const [row, setRow] = useState<Caption & { text: string; page: number; cut: number }>()
++  const [row, setRow] = useState<Caption & { text: string; page: number }>()
+   const [english, setEnglish] = useState(false)
+   const drag = useRef<number | undefined>(undefined)
+   useEffect(() => {
+@@ -45,7 +45,6 @@
+     api.control('ready')
+     let active: Caption | undefined,
+       page = 0,
+-      cut = 0,
+       shownAt = 0,
+       lines: string[] = []
+     let reading: { segment: number; page: number; letters: string[]; ends: number[] } | undefined
+@@ -62,7 +61,7 @@
+       if (!active) return
+       window.clearTimeout(timer)
+       const text = lines[page]
+-      setRow({ ...active, text, page, cut })
++      setRow({ ...active, text, page })
+       const more = page + 1 < lines.length
+       const dwell = Math.max(900, Math.min(2000, text.length * 125))
+       let untilNextPage = Math.max(0, shownAt + dwell - performance.now())
+@@ -107,11 +106,6 @@
+       const prior = lines[page]
+       lines = pages(event.translated || event.original)
+       if (!lines.length) return
+-      cut =
+-        event.sourceLanguage === 'ja' && event.translated && (!same || page === 0)
+-          ? joinedEnding(event.translated, lines, event.isFinal)
+-          : 0
+-      if (cut) lines = [event.translated]
+       // A source-only final has different page boundaries from a Chinese draft.
+       if (!same || (event.sourceLanguage === 'ja' && !event.translated)) {
+         page = 0
+@@ -147,7 +141,6 @@
+     <div className="overlay-container">
+       <div
+         className="caption-item caption-current"
+-        data-language={row.sourceLanguage}
+         data-segment={row.segment}
+         data-page={row.page}
+         data-final={row.isFinal}
+@@ -164,14 +157,7 @@
+           )
+         }}
+       >
+-        <div className="caption-translated">
+-          {row.cut ? (
+-            <>
+-              <span>{row.text.slice(0, row.cut)}</span>
+-              <span>{row.text.slice(row.cut)}</span>
+-            </>
+-          ) : row.text}
+-        </div>
++        <div className="caption-translated">{row.text}</div>
+         {english && row.translated && row.original !== row.translated && (
+           <div className="caption-original">{row.original}</div>
+         )}
+--- a/src/renderer/overlay/overlay.css
++++ b/src/renderer/overlay/overlay.css
+@@ -23,24 +23,6 @@
+     0 2px 8px #0003,
+     inset 0 0 0 1px #ffffff17;
+ }
+-/* Reserve room on the right for a growing Japanese translation. The
+-   bubble keeps its intrinsic width and its existing drag target. */
+-.caption-item[data-language='ja'] {
+-  text-align: left;
+-  align-self: flex-start;
+-  margin-top: 19px;
+-  margin-left: clamp(0px, 50% - 128px, 100% - 428px);
+-  margin-right: auto;
+-  min-width: 0;
+-}
+-/* Keep the first baseline fixed when a short predicate would otherwise
+-   move to an unseen page. Leave room for the optional original line. */
+-.caption-item[data-language='ja']:has(.caption-original) {
+-  margin-top: 8px;
+-}
+-.caption-translated > span {
+-  display: block;
+-}
+ .caption-item:active {
+   cursor: grabbing;
+ }
+--- a/src/renderer/overlay/pages.ts
++++ b/src/renderer/overlay/pages.ts
+@@ -33,29 +33,3 @@
+   }
+   return lines
+ }
+-
+-// A following segment preempts every remaining page. If a short ending would
+-// be orphaned, keep a completed sentence together in two balanced lines.
+-// For a draft only do this after a dangling function word or before negation.
+-export function joinedEnding(text: string, lines: string[], final: boolean): number {
+-  if (lines.length !== 2 || text.length > 20 || lines[1].length > 5 ||
+-      !/^[一-鿿，、]+[。！？]$/.test(text) || /[，、]$/.test(lines[0])) return 0
+-  if (!final && !/[在将正要会能应没不把被向从到的]$/.test(lines[0]) &&
+-      !/^(?:不|没|未|禁止|无法)/.test(lines[1])) return 0
+-
+-  let cut = 0
+-  let best = Infinity
+-  for (const item of wordBreaker.segment(text)) {
+-    const i = item.index
+-    if (i < 6 || text.length - i < 6 || Math.max(i, text.length - i) > 13) continue
+-    if (/^[，、。！？]/.test(item.segment) || /[从把被向与和]$/.test(text.slice(0, i))) continue
+-    // Favor punctuation and natural starts of prepositional phrases.
+-    const bonus = /[，、]/.test(text[i - 1]) ? 5 : /[从把被向]/.test(text[i]) ? 3 : 0
+-    const cost = Math.abs(text.length / 2 - i) - bonus
+-    if (cost < best) {
+-      cut = i
+-      best = cost
+-    }
+-  }
+-  return cut
+-}

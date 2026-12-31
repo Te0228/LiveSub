@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1438,
+      "p95": 2841
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 2551,
+      "p95": 3174
+    },
+    "firstTopicMs": {
+      "n": 5,
+      "p50": 1474,
+      "p95": 2841
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3099,
+      "p95": 7833
+    },
+    "finalPages": {
+      "total": 14,
+      "visible": 11,
+      "readable": 6
+    },
+    "topicHits": 15,
+    "checks": 24,
+    "translationRequests": 69,
+    "pages": 24,
+    "shortPages": {
+      "5": 14,
+      "7": 14,
+      "9": 14
+    },
+    "shortPct": {
+      "5": 58.33,
+      "7": 58.33,
+      "9": 58.33
+    },
+    "erasedPer100": 50.94,
+    "shifts": 20,
+    "cer": 10.95,
+    "chrFpp": 6.47,
+    "bleu": 3.93,
+    "sourceOnly": 3,
+    "finalSegments": 12,
+    "empty": 1,
+    "worstFeedMs": 19,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1889,
+        "firstReadMs": 578,
+        "firstDrawMs": 2841,
+        "firstTranslation": "列车及其他",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          2841,
+          null,
+          4458
+        ],
+        "longestUpdateGapMs": 1617,
+        "requests": 4
+      },
+      {
+        "id": 1784,
+        "firstReadMs": 588,
+        "firstDrawMs": 1313,
+        "firstTranslation": "绿岛",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          null,
+          2696,
+          8863
+        ],
+        "longestUpdateGapMs": 5017,
+        "requests": 23
+      },
+      {
+        "id": 1986,
+        "firstReadMs": 548,
+        "firstDrawMs": 1474,
+        "firstTranslation": "看不见的",
+        "dispatchToDrawMs": 13,
+        "anchorMs": [
+          1474,
+          8691,
+          8508
+        ],
+        "longestUpdateGapMs": 7033,
+        "requests": 5
+      },
+      {
+        "id": 1978,
+        "firstReadMs": 505,
+        "firstDrawMs": 1438,
+        "firstTranslation": "滑石粉",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          null,
+          3055,
+          3688
+        ],
+        "longestUpdateGapMs": 1617,
+        "requests": 3
+      },
+      {
+        "id": 1803,
+        "firstReadMs": 354,
+        "firstDrawMs": 1534,
+        "firstTranslation": "手沾湿的水分",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          1534,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 7833,
+        "requests": 10
+      },
+      {
+        "id": 1739,
+        "firstReadMs": 295,
+        "firstDrawMs": 797,
+        "firstTranslation": "洞穴",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          797,
+          3197,
+          3197
+        ],
+        "longestUpdateGapMs": 3099,
+        "requests": 10
+      },
+      {
+        "id": 1817,
+        "firstReadMs": 554,
+        "firstDrawMs": 2475,
+        "firstTranslation": "然而，支源权",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 2950,
+        "requests": 5
+      },
+      {
+        "id": 1775,
+        "firstReadMs": 434,
+        "firstDrawMs": 1155,
+        "firstTranslation": "视频录制",
+        "dispatchToDrawMs": 11,
+        "anchorMs": [
+          1155,
+          6688,
+          null
+        ],
+        "longestUpdateGapMs": 4933,
+        "requests": 9
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 1444,
+      "p95": 9436
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 2922,
+      "p95": 9444
+    },
+    "firstTopicMs": {
+      "n": 5,
+      "p50": 1419,
+      "p95": 2946
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 2317,
+      "p95": 8250
+    },
+    "finalPages": {
+      "total": 15,
+      "visible": 11,
+      "readable": 8
+    },
+    "topicHits": 12,
+    "checks": 24,
+    "translationRequests": 76,
+    "pages": 21,
+    "shortPages": {
+      "5": 12,
+      "7": 11,
+      "9": 11
+    },
+    "shortPct": {
+      "5": 57.14,
+      "7": 52.38,
+      "9": 52.38
+    },
+    "erasedPer100": 57.14,
+    "shifts": 11,
+    "cer": 10.95,
+    "chrFpp": 7.81,
+    "bleu": 7.22,
+    "sourceOnly": 3,
+    "finalSegments": 12,
+    "empty": 1,
+    "worstFeedMs": 8,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1889,
+        "firstReadMs": 581,
+        "firstDrawMs": 2946,
+        "firstTranslation": "列车车及其他",
+        "dispatchToDrawMs": 8,
+        "anchorMs": [
+          2946,
+          4579,
+          4579
+        ],
+        "longestUpdateGapMs": 1633,
+        "requests": 4
+      },
+      {
+        "id": 1784,
+        "firstReadMs": 586,
+        "firstDrawMs": 1419,
+        "firstTranslation": "格陵兰岛",
+        "dispatchToDrawMs": 3,
+        "anchorMs": [
+          1419,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 3917,
+        "requests": 11
+      },
+      {
+        "id": 1986,
+        "firstReadMs": 546,
+        "firstDrawMs": 1444,
+        "firstTranslation": "看不见",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          1444,
+          9694,
+          null
+        ],
+        "longestUpdateGapMs": 8250,
+        "requests": 5
+      },
+      {
+        "id": 1978,
+        "firstReadMs": 502,
+        "firstDrawMs": 1539,
+        "firstTranslation": "无印良品",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          null,
+          3239,
+          null
+        ],
+        "longestUpdateGapMs": 1700,
+        "requests": 9
+      },
+      {
+        "id": 1803,
+        "firstReadMs": 377,
+        "firstDrawMs": 9436,
+        "firstTranslation": "像蛋壳一样的东西",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 250,
+        "requests": 25
+      },
+      {
+        "id": 1739,
+        "firstReadMs": 317,
+        "firstDrawMs": 895,
+        "firstTranslation": "洞穴",
+        "dispatchToDrawMs": 16,
+        "anchorMs": [
+          895,
+          3211,
+          3211
+        ],
+        "longestUpdateGapMs": 2317,
+        "requests": 9
+      },
+      {
+        "id": 1817,
+        "firstReadMs": 569,
+        "firstDrawMs": 2535,
+        "firstTranslation": "但是，支源权",
+        "dispatchToDrawMs": 3,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 2933,
+        "requests": 4
+      },
+      {
+        "id": 1775,
+        "firstReadMs": 345,
+        "firstDrawMs": 1150,
+        "firstTranslation": "视频录制",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          1150,
+          6583,
+          null
+        ],
+        "longestUpdateGapMs": 4817,
+        "requests": 9
+      }
+    ]
+  }
+]

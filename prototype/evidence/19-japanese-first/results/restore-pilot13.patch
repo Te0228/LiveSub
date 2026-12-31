@@ -1,0 +1,30 @@
+--- a/src/main/pipeline/Japanese.ts
++++ b/src/main/pipeline/Japanese.ts
+@@ -146,23 +146,12 @@
+   return prefix
+ }
+ 
+-// A polite ending can express an obligation rather than a negative.
+-// Strip only that construction, so a separate negative still needs evidence.
++// Narrow guard for common explicit negatives. This is not a semantic score.
++// A Japanese apology may translate naturally without an explicit negative.
+ export function lostNegation(source: string, translation: string): boolean {
+-  const clause = source.replace(/申し訳ありません|すみません|かもしれません/g, ' ')
+-  const rest = clause.replace(/(?:なければ|なくては)(?:なりません|いけません)/g, ' ')
+-  if (rest !== clause) {
+-    // Require a positive obligation. "不需要" must not match "需要".
+-    const positive = translation.replace(
+-      /(?:并不|不是|不再|没有|无需|无须|未必|不|没)(?:必须|务必|需要|应当|应该|须要|一定要)/g,
+-      ' '
+-    )
+-    if (!/(?:必须|务必|需要|应当|应该|须要|一定要|不得不|不能不|方可|才可|才能)/.test(positive))
+-      return true
+-    translation = translation.replace(/不得不|不能不/g, ' ')
+-  }
+   return (
+-    /(?:ません|ではない|じゃない|なかった|ていない|くない|必要ない)/.test(rest) &&
++    /(?:ません|ではない|じゃない|なかった|ていない|くない|必要ない)/.test(source) &&
++    !/(?:申し訳ありません|すみません|かもしれません)/.test(source) &&
+     !/(?:[不没无未非否勿难莫免]|禁止|别再|别去)/.test(translation)
+   )
+ }

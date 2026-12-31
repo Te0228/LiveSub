@@ -1,0 +1,194 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 3,
+      "p50": 1920,
+      "p95": 2743
+    },
+    "firstRMSms": {
+      "n": 3,
+      "p50": 1868,
+      "p95": 5279
+    },
+    "firstTopicMs": {
+      "n": 1,
+      "p50": 1092,
+      "p95": 1092
+    },
+    "gapMs": {
+      "n": 3,
+      "p50": 3601,
+      "p95": 4832
+    },
+    "finalPages": {
+      "total": 8,
+      "visible": 6,
+      "readable": 5
+    },
+    "topicHits": 5,
+    "checks": 9,
+    "translationRequests": 22,
+    "pages": 8,
+    "shortPages": {
+      "5": 3,
+      "7": 1,
+      "9": 0
+    },
+    "shortPct": {
+      "5": 37.5,
+      "7": 12.5,
+      "9": 0
+    },
+    "erasedPer100": 106.1,
+    "shifts": 0,
+    "cer": 16.13,
+    "chrFpp": 7.34,
+    "bleu": 7.58,
+    "sourceOnly": 0,
+    "finalSegments": 6,
+    "empty": 0,
+    "worstFeedMs": 31,
+    "lateFrames": 1,
+    "details": [
+      {
+        "id": 1850,
+        "firstReadMs": 138,
+        "firstDrawMs": 2743,
+        "firstTranslation": "此举导致新闻局",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 4832,
+        "requests": 6
+      },
+      {
+        "id": 1866,
+        "firstReadMs": 256,
+        "firstDrawMs": 1920,
+        "firstTranslation": "大多数乘客都",
+        "dispatchToDrawMs": 9,
+        "anchorMs": [
+          null,
+          7270,
+          6220
+        ],
+        "longestUpdateGapMs": 3601,
+        "requests": 6
+      },
+      {
+        "id": 1726,
+        "firstReadMs": 178,
+        "firstDrawMs": 409,
+        "firstTranslation": "事业",
+        "dispatchToDrawMs": 5,
+        "anchorMs": [
+          1092,
+          5826,
+          4460
+        ],
+        "longestUpdateGapMs": 2933,
+        "requests": 10
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 3,
+      "p50": 2048,
+      "p95": 2851
+    },
+    "firstRMSms": {
+      "n": 3,
+      "p50": 1996,
+      "p95": 5387
+    },
+    "firstTopicMs": {
+      "n": 1,
+      "p50": 1127,
+      "p95": 1127
+    },
+    "gapMs": {
+      "n": 3,
+      "p50": 3683,
+      "p95": 4883
+    },
+    "finalPages": {
+      "total": 8,
+      "visible": 6,
+      "readable": 4
+    },
+    "topicHits": 5,
+    "checks": 9,
+    "translationRequests": 25,
+    "pages": 8,
+    "shortPages": {
+      "5": 5,
+      "7": 2,
+      "9": 1
+    },
+    "shortPct": {
+      "5": 62.5,
+      "7": 25,
+      "9": 12.5
+    },
+    "erasedPer100": 118.56,
+    "shifts": 0,
+    "cer": 16.13,
+    "chrFpp": 7.48,
+    "bleu": 8.63,
+    "sourceOnly": 0,
+    "finalSegments": 6,
+    "empty": 0,
+    "worstFeedMs": 44,
+    "lateFrames": 2,
+    "details": [
+      {
+        "id": 1850,
+        "firstReadMs": 130,
+        "firstDrawMs": 2851,
+        "firstTranslation": "由此，新闻局",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 4883,
+        "requests": 9
+      },
+      {
+        "id": 1866,
+        "firstReadMs": 260,
+        "firstDrawMs": 2048,
+        "firstTranslation": "首先，大部分乘务员",
+        "dispatchToDrawMs": 10,
+        "anchorMs": [
+          null,
+          8898,
+          6365
+        ],
+        "longestUpdateGapMs": 3683,
+        "requests": 6
+      },
+      {
+        "id": 1726,
+        "firstReadMs": 178,
+        "firstDrawMs": 477,
+        "firstTranslation": "事业",
+        "dispatchToDrawMs": 1,
+        "anchorMs": [
+          1127,
+          5877,
+          4543
+        ],
+        "longestUpdateGapMs": 1667,
+        "requests": 10
+      }
+    ]
+  }
+]

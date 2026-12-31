@@ -1,0 +1,8 @@
+# Context lines in unified diffs need their leading space, even for empty lines.
+19-japanese-first/results/restore-*.patch whitespace=-blank-at-eol
+20-streaming/results/restore-*.patch whitespace=-blank-at-eol
+# Keep numerical evidence available for download without expanding generated tables in reviews.
+1[6-9]-*/results/*.json linguist-generated=true
+1[6-9]-*/results/*.jsonl linguist-generated=true
+20-streaming/results/*.json linguist-generated=true
+20-streaming/results/*.jsonl linguist-generated=true

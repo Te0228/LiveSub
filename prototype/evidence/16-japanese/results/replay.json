@@ -1,0 +1,208 @@
+[
+  {
+    "profile": "0.8B",
+    "n": 8,
+    "firstChineseFromEstimatedOnsetMs": {
+      "n": 8,
+      "p50": 2727,
+      "p95": 3758
+    },
+    "firstChineseFromFileStartMs": {
+      "n": 8,
+      "p50": 3338,
+      "p95": 5946
+    },
+    "cerPercent": 10.85,
+    "chrFpp": 11.32,
+    "bleuZh": 13.59,
+    "finalSegments": 14,
+    "fellBackToSource": 1,
+    "emptyRecordings": 1,
+    "worstFeedLatenessMs": 21,
+    "details": [
+      {
+        "id": 1704,
+        "onsetMs": 180,
+        "firstMs": 3338,
+        "firstAfterOnsetMs": 3158,
+        "finalSegments": 2,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 2
+      },
+      {
+        "id": 1937,
+        "onsetMs": 0,
+        "firstMs": 2727,
+        "firstAfterOnsetMs": 2727,
+        "finalSegments": 3,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 2
+      },
+      {
+        "id": 1995,
+        "onsetMs": 3020,
+        "firstMs": 5946,
+        "firstAfterOnsetMs": 2926,
+        "finalSegments": 2,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 5
+      },
+      {
+        "id": 1828,
+        "onsetMs": 180,
+        "firstMs": 2916,
+        "firstAfterOnsetMs": 2736,
+        "finalSegments": 1,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 14
+      },
+      {
+        "id": 1675,
+        "onsetMs": 1800,
+        "firstMs": 2920,
+        "firstAfterOnsetMs": 1120,
+        "finalSegments": 2,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 3
+      },
+      {
+        "id": 1805,
+        "onsetMs": 3460,
+        "firstMs": 4953,
+        "firstAfterOnsetMs": 1493,
+        "finalSegments": 1,
+        "fallback": 1,
+        "empty": true,
+        "maxFeedLateMs": 3
+      },
+      {
+        "id": 1880,
+        "onsetMs": 240,
+        "firstMs": 3998,
+        "firstAfterOnsetMs": 3758,
+        "finalSegments": 1,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 11
+      },
+      {
+        "id": 1757,
+        "onsetMs": 4200,
+        "firstMs": 5911,
+        "firstAfterOnsetMs": 1711,
+        "finalSegments": 2,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 21
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "n": 8,
+    "firstChineseFromEstimatedOnsetMs": {
+      "n": 8,
+      "p50": 2788,
+      "p95": 3885
+    },
+    "firstChineseFromFileStartMs": {
+      "n": 8,
+      "p50": 3724,
+      "p95": 6067
+    },
+    "cerPercent": 10.85,
+    "chrFpp": 14.4,
+    "bleuZh": 17.04,
+    "finalSegments": 14,
+    "fellBackToSource": 2,
+    "emptyRecordings": 0,
+    "worstFeedLatenessMs": 43,
+    "details": [
+      {
+        "id": 1704,
+        "onsetMs": 180,
+        "firstMs": 3384,
+        "firstAfterOnsetMs": 3204,
+        "finalSegments": 2,
+        "fallback": 1,
+        "empty": false,
+        "maxFeedLateMs": 2
+      },
+      {
+        "id": 1937,
+        "onsetMs": 0,
+        "firstMs": 2847,
+        "firstAfterOnsetMs": 2847,
+        "finalSegments": 3,
+        "fallback": 1,
+        "empty": false,
+        "maxFeedLateMs": 18
+      },
+      {
+        "id": 1995,
+        "onsetMs": 3020,
+        "firstMs": 6053,
+        "firstAfterOnsetMs": 3033,
+        "finalSegments": 2,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 3
+      },
+      {
+        "id": 1828,
+        "onsetMs": 180,
+        "firstMs": 2968,
+        "firstAfterOnsetMs": 2788,
+        "finalSegments": 1,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 9
+      },
+      {
+        "id": 1675,
+        "onsetMs": 1800,
+        "firstMs": 3724,
+        "firstAfterOnsetMs": 1924,
+        "finalSegments": 2,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 43
+      },
+      {
+        "id": 1805,
+        "onsetMs": 3460,
+        "firstMs": 5037,
+        "firstAfterOnsetMs": 1577,
+        "finalSegments": 1,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 7
+      },
+      {
+        "id": 1880,
+        "onsetMs": 240,
+        "firstMs": 4125,
+        "firstAfterOnsetMs": 3885,
+        "finalSegments": 1,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 9
+      },
+      {
+        "id": 1757,
+        "onsetMs": 4200,
+        "firstMs": 6067,
+        "firstAfterOnsetMs": 1867,
+        "finalSegments": 2,
+        "fallback": 0,
+        "empty": false,
+        "maxFeedLateMs": 2
+      }
+    ]
+  }
+]

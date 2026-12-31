@@ -1,0 +1,926 @@
+{
+  "0.8B": {
+    "raw": {
+      "seven": [
+        {
+          "id": 1979,
+          "ms": 1076,
+          "text": "森林边缘",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1679,
+          "ms": 1146,
+          "text": "埃尔斯史密斯",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2004,
+          "ms": 1620,
+          "text": "同样的制作方式",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1915,
+          "ms": 1173,
+          "text": "至此的出行",
+          "lateFrames": 0,
+          "maxLate": 8
+        },
+        {
+          "id": 1860,
+          "ms": 611,
+          "text": "时事室",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1938,
+          "ms": 593,
+          "text": "医院",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1827,
+          "ms": 1505,
+          "text": "近处的厚度",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1822,
+          "ms": 1166,
+          "text": "城市",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1859,
+          "ms": 613,
+          "text": "中世",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2003,
+          "ms": 660,
+          "text": "香港",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1907,
+          "ms": 619,
+          "text": "敌对",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1946,
+          "ms": 3804,
+          "text": "取消通知种类繁多，",
+          "lateFrames": 0,
+          "maxLate": 8
+        },
+        {
+          "id": 1740,
+          "ms": 793,
+          "text": "金字塔",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1864,
+          "ms": 734,
+          "text": "吉尔希",
+          "lateFrames": 0,
+          "maxLate": 14
+        },
+        {
+          "id": 1783,
+          "ms": 3396,
+          "text": "气候恶劣的季节性天气现象",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1719,
+          "ms": 548,
+          "text": "恶劣天气",
+          "lateFrames": 0,
+          "maxLate": 5
+        }
+      ],
+      "eight": [
+        {
+          "id": 1979,
+          "ms": 743,
+          "text": "福冈岛",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1679,
+          "ms": 1083,
+          "text": "空袭事故",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2004,
+          "ms": 1657,
+          "text": "同样的制作方式",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1915,
+          "ms": 487,
+          "text": "到这里",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1860,
+          "ms": 528,
+          "text": "时事室",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1938,
+          "ms": 408,
+          "text": "医院",
+          "lateFrames": 0,
+          "maxLate": 6
+        },
+        {
+          "id": 1827,
+          "ms": 1506,
+          "text": "近处的厚度",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1822,
+          "ms": 383,
+          "text": "城市",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1859,
+          "ms": 500,
+          "text": "中世",
+          "lateFrames": 0,
+          "maxLate": 4
+        },
+        {
+          "id": 2003,
+          "ms": 510,
+          "text": "香港",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1907,
+          "ms": 486,
+          "text": "敌对",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1946,
+          "ms": 3870,
+          "text": "取消通知种类繁多，",
+          "lateFrames": 0,
+          "maxLate": 11
+        },
+        {
+          "id": 1740,
+          "ms": 862,
+          "text": "金字塔",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1864,
+          "ms": 715,
+          "text": "吉尔希",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1783,
+          "ms": 393,
+          "text": "地域",
+          "lateFrames": 0,
+          "maxLate": 16
+        },
+        {
+          "id": 1719,
+          "ms": 231,
+          "text": "恶劣天气",
+          "lateFrames": 0,
+          "maxLate": 4
+        }
+      ],
+      "pilot06": [
+        {
+          "id": 1979,
+          "ms": 753,
+          "text": "福冈岛",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1679,
+          "ms": 1038,
+          "text": "空袭事故",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2004,
+          "ms": 1590,
+          "text": "同样的制作方式",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1915,
+          "ms": 435,
+          "text": "到这里",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1860,
+          "ms": 474,
+          "text": "事实",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1938,
+          "ms": 372,
+          "text": "医院",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1827,
+          "ms": 1636,
+          "text": "近处的厚度",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1822,
+          "ms": 331,
+          "text": "城市",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1859,
+          "ms": 532,
+          "text": "中世",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2003,
+          "ms": 409,
+          "text": "香港",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1907,
+          "ms": 467,
+          "text": "敌对",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1946,
+          "ms": 3822,
+          "text": "取消通知种类繁多，",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1740,
+          "ms": 760,
+          "text": "金字塔",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1864,
+          "ms": 2182,
+          "text": "吉尔希尼夫人",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1783,
+          "ms": 376,
+          "text": "地域",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1719,
+          "ms": 528,
+          "text": "恶劣天气",
+          "lateFrames": 0,
+          "maxLate": 5
+        }
+      ]
+    },
+    "pairs": {
+      "seven": {
+        "before": {
+          "n": 16,
+          "p50": 793,
+          "p95": 3804,
+          "median": 934.5,
+          "within1s": 8,
+          "values": [
+            1076,
+            1146,
+            1620,
+            1173,
+            611,
+            593,
+            1505,
+            1166,
+            613,
+            660,
+            619,
+            3804,
+            793,
+            734,
+            3396,
+            548
+          ]
+        },
+        "after": {
+          "n": 16,
+          "p50": 528,
+          "p95": 3822,
+          "median": 530.0,
+          "within1s": 11,
+          "values": [
+            753,
+            1038,
+            1590,
+            435,
+            474,
+            372,
+            1636,
+            331,
+            532,
+            409,
+            467,
+            3822,
+            760,
+            2182,
+            376,
+            528
+          ]
+        },
+        "matched": 16,
+        "faster": 13,
+        "slower": 3,
+        "reduction": 33.42,
+        "half": false
+      },
+      "eight": {
+        "before": {
+          "n": 16,
+          "p50": 510,
+          "p95": 3870,
+          "median": 519.0,
+          "within1s": 12,
+          "values": [
+            743,
+            1083,
+            1657,
+            487,
+            528,
+            408,
+            1506,
+            383,
+            500,
+            510,
+            486,
+            3870,
+            862,
+            715,
+            393,
+            231
+          ]
+        },
+        "after": {
+          "n": 16,
+          "p50": 528,
+          "p95": 3822,
+          "median": 530.0,
+          "within1s": 11,
+          "values": [
+            753,
+            1038,
+            1590,
+            435,
+            474,
+            372,
+            1636,
+            331,
+            532,
+            409,
+            467,
+            3822,
+            760,
+            2182,
+            376,
+            528
+          ]
+        },
+        "matched": 16,
+        "faster": 11,
+        "slower": 5,
+        "reduction": -3.53,
+        "half": false
+      }
+    }
+  },
+  "2B": {
+    "raw": {
+      "seven": [
+        {
+          "id": 1979,
+          "ms": 882,
+          "text": "福克兰",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1679,
+          "ms": 1415,
+          "text": "Air 洛士米斯",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2004,
+          "ms": 1669,
+          "text": "同样的制作质量",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1915,
+          "ms": 1246,
+          "text": "到此为止的行程",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1860,
+          "ms": 643,
+          "text": "时事室",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1938,
+          "ms": 628,
+          "text": "医院",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1827,
+          "ms": 1536,
+          "text": "近处的厚度",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1822,
+          "ms": 1199,
+          "text": "城市",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1859,
+          "ms": 650,
+          "text": "中世",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2003,
+          "ms": 679,
+          "text": "香港",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1907,
+          "ms": 634,
+          "text": "敌对",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1946,
+          "ms": 6540,
+          "text": "大部分的冠状病毒相关取消政策在",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1740,
+          "ms": 893,
+          "text": "金字塔",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1864,
+          "ms": 1430,
+          "text": "池上夫人",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1783,
+          "ms": 3482,
+          "text": "区域的季节性严酷气象现象",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1719,
+          "ms": 5495,
+          "text": "恶劣天气导致严重的人身伤害，",
+          "lateFrames": 0,
+          "maxLate": 5
+        }
+      ],
+      "eight": [
+        {
+          "id": 1979,
+          "ms": 825,
+          "text": "福克兰",
+          "lateFrames": 0,
+          "maxLate": 16
+        },
+        {
+          "id": 1679,
+          "ms": 1321,
+          "text": "Air 洛士米斯",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2004,
+          "ms": 1705,
+          "text": "同样的制作质量",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1915,
+          "ms": 491,
+          "text": "到这里",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1860,
+          "ms": 795,
+          "text": "支室",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1938,
+          "ms": 428,
+          "text": "医院",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1827,
+          "ms": 1537,
+          "text": "近处的厚度",
+          "lateFrames": 0,
+          "maxLate": 6
+        },
+        {
+          "id": 1822,
+          "ms": 418,
+          "text": "城市",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1859,
+          "ms": 548,
+          "text": "中世",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2003,
+          "ms": 546,
+          "text": "香港",
+          "lateFrames": 0,
+          "maxLate": 8
+        },
+        {
+          "id": 1907,
+          "ms": 535,
+          "text": "敌对",
+          "lateFrames": 0,
+          "maxLate": 7
+        },
+        {
+          "id": 1946,
+          "ms": 6525,
+          "text": "大部分的冠状病毒相关取消政策在",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1740,
+          "ms": 909,
+          "text": "金字塔",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1864,
+          "ms": 2447,
+          "text": "库尔希内尔夫人是",
+          "lateFrames": 0,
+          "maxLate": 6
+        },
+        {
+          "id": 1783,
+          "ms": 412,
+          "text": "区域",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1719,
+          "ms": 266,
+          "text": "恶劣天气",
+          "lateFrames": 0,
+          "maxLate": 5
+        }
+      ],
+      "pilot06": [
+        {
+          "id": 1979,
+          "ms": 837,
+          "text": "福克兰",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1679,
+          "ms": 1281,
+          "text": "Air 洛士米斯",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2004,
+          "ms": 1654,
+          "text": "同样的制作质量",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1915,
+          "ms": 420,
+          "text": "到这里",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1860,
+          "ms": 339,
+          "text": "知事",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1938,
+          "ms": 409,
+          "text": "医院",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1827,
+          "ms": 1537,
+          "text": "近处的厚度",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1822,
+          "ms": 335,
+          "text": "城市",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1859,
+          "ms": 545,
+          "text": "中世",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 2003,
+          "ms": 444,
+          "text": "香港",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1907,
+          "ms": 499,
+          "text": "敌对",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1946,
+          "ms": 6525,
+          "text": "大部分的冠状病毒相关取消政策在",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1740,
+          "ms": 828,
+          "text": "金字塔",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1864,
+          "ms": 2265,
+          "text": "库尔希内尔夫人是",
+          "lateFrames": 0,
+          "maxLate": 5
+        },
+        {
+          "id": 1783,
+          "ms": 411,
+          "text": "区域",
+          "lateFrames": 2,
+          "maxLate": 33
+        },
+        {
+          "id": 1719,
+          "ms": 497,
+          "text": "恶劣天气",
+          "lateFrames": 0,
+          "maxLate": 6
+        }
+      ]
+    },
+    "pairs": {
+      "seven": {
+        "before": {
+          "n": 16,
+          "p50": 1199,
+          "p95": 6540,
+          "median": 1222.5,
+          "within1s": 7,
+          "values": [
+            882,
+            1415,
+            1669,
+            1246,
+            643,
+            628,
+            1536,
+            1199,
+            650,
+            679,
+            634,
+            6540,
+            893,
+            1430,
+            3482,
+            5495
+          ]
+        },
+        "after": {
+          "n": 16,
+          "p50": 499,
+          "p95": 6525,
+          "median": 522.0,
+          "within1s": 11,
+          "values": [
+            837,
+            1281,
+            1654,
+            420,
+            339,
+            409,
+            1537,
+            335,
+            545,
+            444,
+            499,
+            6525,
+            828,
+            2265,
+            411,
+            497
+          ]
+        },
+        "matched": 16,
+        "faster": 14,
+        "slower": 2,
+        "reduction": 58.38,
+        "half": true
+      },
+      "eight": {
+        "before": {
+          "n": 16,
+          "p50": 548,
+          "p95": 6525,
+          "median": 671.5,
+          "within1s": 11,
+          "values": [
+            825,
+            1321,
+            1705,
+            491,
+            795,
+            428,
+            1537,
+            418,
+            548,
+            546,
+            535,
+            6525,
+            909,
+            2447,
+            412,
+            266
+          ]
+        },
+        "after": {
+          "n": 16,
+          "p50": 499,
+          "p95": 6525,
+          "median": 522.0,
+          "within1s": 11,
+          "values": [
+            837,
+            1281,
+            1654,
+            420,
+            339,
+            409,
+            1537,
+            335,
+            545,
+            444,
+            499,
+            6525,
+            828,
+            2265,
+            411,
+            497
+          ]
+        },
+        "matched": 16,
+        "faster": 12,
+        "slower": 2,
+        "reduction": 8.94,
+        "half": false
+      }
+    }
+  }
+}

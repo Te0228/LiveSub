@@ -1,0 +1,194 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 3,
+      "p50": 285,
+      "p95": 365
+    },
+    "firstRMSms": {
+      "n": 3,
+      "p50": 793,
+      "p95": 2704
+    },
+    "firstTopicMs": {
+      "n": 1,
+      "p50": 1832,
+      "p95": 1832
+    },
+    "gapMs": {
+      "n": 3,
+      "p50": 2100,
+      "p95": 4850
+    },
+    "finalPages": {
+      "total": 8,
+      "visible": 6,
+      "readable": 5
+    },
+    "topicHits": 5,
+    "checks": 9,
+    "translationRequests": 26,
+    "pages": 8,
+    "shortPages": {
+      "5": 3,
+      "7": 1,
+      "9": 1
+    },
+    "shortPct": {
+      "5": 37.5,
+      "7": 12.5,
+      "9": 12.5
+    },
+    "erasedPer100": 112.2,
+    "shifts": 0,
+    "cer": 16.13,
+    "chrFpp": 7.34,
+    "bleu": 7.58,
+    "sourceOnly": 0,
+    "finalSegments": 6,
+    "empty": 0,
+    "worstFeedMs": 7,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1850,
+        "firstReadMs": 122,
+        "firstDrawMs": 168,
+        "firstTranslation": "这个",
+        "dispatchToDrawMs": 4,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 4850,
+        "requests": 8
+      },
+      {
+        "id": 1866,
+        "firstReadMs": 230,
+        "firstDrawMs": 285,
+        "firstTranslation": "首先",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          null,
+          7202,
+          6168
+        ],
+        "longestUpdateGapMs": 2100,
+        "requests": 6
+      },
+      {
+        "id": 1726,
+        "firstReadMs": 269,
+        "firstDrawMs": 365,
+        "firstTranslation": "事业",
+        "dispatchToDrawMs": 16,
+        "anchorMs": [
+          1832,
+          5449,
+          5449
+        ],
+        "longestUpdateGapMs": 1983,
+        "requests": 12
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 3,
+      "p50": 280,
+      "p95": 414
+    },
+    "firstRMSms": {
+      "n": 3,
+      "p50": 842,
+      "p95": 2712
+    },
+    "firstTopicMs": {
+      "n": 1,
+      "p50": 1898,
+      "p95": 1898
+    },
+    "gapMs": {
+      "n": 3,
+      "p50": 3066,
+      "p95": 4950
+    },
+    "finalPages": {
+      "total": 8,
+      "visible": 6,
+      "readable": 4
+    },
+    "topicHits": 5,
+    "checks": 9,
+    "translationRequests": 30,
+    "pages": 8,
+    "shortPages": {
+      "5": 4,
+      "7": 2,
+      "9": 1
+    },
+    "shortPct": {
+      "5": 50,
+      "7": 25,
+      "9": 12.5
+    },
+    "erasedPer100": 104.12,
+    "shifts": 0,
+    "cer": 16.13,
+    "chrFpp": 7.48,
+    "bleu": 8.63,
+    "sourceOnly": 0,
+    "finalSegments": 6,
+    "empty": 0,
+    "worstFeedMs": 6,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1850,
+        "firstReadMs": 121,
+        "firstDrawMs": 176,
+        "firstTranslation": "这个",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 4950,
+        "requests": 11
+      },
+      {
+        "id": 1866,
+        "firstReadMs": 228,
+        "firstDrawMs": 280,
+        "firstTranslation": "首先",
+        "dispatchToDrawMs": 10,
+        "anchorMs": [
+          null,
+          8813,
+          6313
+        ],
+        "longestUpdateGapMs": 3066,
+        "requests": 7
+      },
+      {
+        "id": 1726,
+        "firstReadMs": 267,
+        "firstDrawMs": 414,
+        "firstTranslation": "事业",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          1898,
+          5481,
+          5481
+        ],
+        "longestUpdateGapMs": 1750,
+        "requests": 12
+      }
+    ]
+  }
+]

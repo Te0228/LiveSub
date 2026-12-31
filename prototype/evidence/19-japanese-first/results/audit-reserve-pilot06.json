@@ -1,0 +1,816 @@
+{
+  "0.8B": {
+    "seven": {
+      "matched": 8,
+      "cues": 0,
+      "matchingNonCue": 8,
+      "details": [
+        {
+          "id": 1979,
+          "source": "フォークラウンド",
+          "reference": "フォークランドの公式通貨はフォークランド",
+          "text": "森林边缘",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1679,
+          "source": "エアルスミスは",
+          "reference": "エアロスミスはツアーで予定していたコンサ",
+          "text": "埃尔斯史密斯",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2004,
+          "source": "同じ作りマシハ",
+          "reference": "同じ月に、マシュハドの滑走路で別の旅客機",
+          "text": "同样的制作方式",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1915,
+          "source": "ここまでの移動に",
+          "reference": "ゴマでの移動にはボダボダ（バイクタクシー",
+          "text": "至此的出行",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1860,
+          "source": "時事室",
+          "reference": "知事室の報道によれば、負傷者のうち19人",
+          "text": "时事室",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1938,
+          "source": "病院",
+          "reference": "病院では、感染管理手順書に従い、他人への",
+          "text": "医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1827,
+          "source": "近くの厚さは",
+          "reference": "地殻の厚さは、手前側が約70 km、奥側",
+          "text": "近处的厚度",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1822,
+          "source": "都市は",
+          "reference": "都市はモロッコのスルタンによってダルル・",
+          "text": "城市",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1859,
+          "source": "中世",
+          "reference": "中世の終焉に向かって、西ヨーロッパは独自",
+          "text": "中世",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2003,
+          "source": "香港",
+          "reference": "香港の最高の景色を見るには、島から出て九",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1907,
+          "source": "敵対",
+          "reference": "敵対行為が始まってまもなく、イギリスはド",
+          "text": "敌对",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1946,
+          "source": "キャンセルフォリシーは様々ですが3月下旬の時点で",
+          "reference": "キャンセルポリシーはさまざまですが、3月",
+          "text": "取消通知种类繁多，",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1740,
+          "source": "ピラミッド",
+          "reference": "ピラミッドの音と光のショーは、この観光地",
+          "text": "金字塔",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1864,
+          "source": "キルヒ",
+          "reference": "キルヒネル夫人は、アルゼンチン劇場で大統",
+          "text": "吉尔希",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1783,
+          "source": "地域的季節的な厳しい気象自現象",
+          "reference": "地域的・季節的な厳しい気象現象としては、",
+          "text": "气候恶劣的季节性天气现象",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1719,
+          "source": "悪天候",
+          "reference": "悪天候とは、物理的被害、深刻な社会的混乱",
+          "text": "恶劣天气",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 11,
+      "cues": 0,
+      "matchingNonCue": 11,
+      "details": [
+        {
+          "id": 1979,
+          "source": "フォークランド",
+          "reference": "フォークランドの公式通貨はフォークランド",
+          "text": "福冈岛",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1679,
+          "source": "エアロスミス",
+          "reference": "エアロスミスはツアーで予定していたコンサ",
+          "text": "空袭事故",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2004,
+          "source": "同じ作りマシハ",
+          "reference": "同じ月に、マシュハドの滑走路で別の旅客機",
+          "text": "同样的制作方式",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1915,
+          "source": "ここまで",
+          "reference": "ゴマでの移動にはボダボダ（バイクタクシー",
+          "text": "到这里",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1860,
+          "source": "時事室",
+          "reference": "知事室の報道によれば、負傷者のうち19人",
+          "text": "时事室",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1938,
+          "source": "病院",
+          "reference": "病院では、感染管理手順書に従い、他人への",
+          "text": "医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1827,
+          "source": "近くの厚さは",
+          "reference": "地殻の厚さは、手前側が約70 km、奥側",
+          "text": "近处的厚度",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1822,
+          "source": "都市",
+          "reference": "都市はモロッコのスルタンによってダルル・",
+          "text": "城市",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1859,
+          "source": "中世",
+          "reference": "中世の終焉に向かって、西ヨーロッパは独自",
+          "text": "中世",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2003,
+          "source": "香港",
+          "reference": "香港の最高の景色を見るには、島から出て九",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1907,
+          "source": "敵対",
+          "reference": "敵対行為が始まってまもなく、イギリスはド",
+          "text": "敌对",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1946,
+          "source": "キャンセルフォリシーは様々ですが3月下旬の時点で",
+          "reference": "キャンセルポリシーはさまざまですが、3月",
+          "text": "取消通知种类繁多，",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1740,
+          "source": "ピラミッド",
+          "reference": "ピラミッドの音と光のショーは、この観光地",
+          "text": "金字塔",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1864,
+          "source": "キルヒ",
+          "reference": "キルヒネル夫人は、アルゼンチン劇場で大統",
+          "text": "吉尔希",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1783,
+          "source": "地域",
+          "reference": "地域的・季節的な厳しい気象現象としては、",
+          "text": "地域",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1719,
+          "source": "悪天",
+          "reference": "悪天候とは、物理的被害、深刻な社会的混乱",
+          "text": "恶劣天气",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "pilot06": {
+      "matched": 11,
+      "cues": 0,
+      "matchingNonCue": 11,
+      "details": [
+        {
+          "id": 1979,
+          "source": "フォークランド",
+          "reference": "フォークランドの公式通貨はフォークランド",
+          "text": "福冈岛",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1679,
+          "source": "エアロスミス",
+          "reference": "エアロスミスはツアーで予定していたコンサ",
+          "text": "空袭事故",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2004,
+          "source": "同じ作りマシハ",
+          "reference": "同じ月に、マシュハドの滑走路で別の旅客機",
+          "text": "同样的制作方式",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1915,
+          "source": "ここまで",
+          "reference": "ゴマでの移動にはボダボダ（バイクタクシー",
+          "text": "到这里",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1860,
+          "source": "事実",
+          "reference": "知事室の報道によれば、負傷者のうち19人",
+          "text": "事实",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1938,
+          "source": "病院",
+          "reference": "病院では、感染管理手順書に従い、他人への",
+          "text": "医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1827,
+          "source": "近くの厚さは",
+          "reference": "地殻の厚さは、手前側が約70 km、奥側",
+          "text": "近处的厚度",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1822,
+          "source": "都市",
+          "reference": "都市はモロッコのスルタンによってダルル・",
+          "text": "城市",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1859,
+          "source": "中世",
+          "reference": "中世の終焉に向かって、西ヨーロッパは独自",
+          "text": "中世",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2003,
+          "source": "香港",
+          "reference": "香港の最高の景色を見るには、島から出て九",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1907,
+          "source": "敵対",
+          "reference": "敵対行為が始まってまもなく、イギリスはド",
+          "text": "敌对",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1946,
+          "source": "キャンセルフォリシーは様々ですが3月下旬の時点で",
+          "reference": "キャンセルポリシーはさまざまですが、3月",
+          "text": "取消通知种类繁多，",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1740,
+          "source": "ピラミッド",
+          "reference": "ピラミッドの音と光のショーは、この観光地",
+          "text": "金字塔",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1864,
+          "source": "キルヒネル夫人は",
+          "reference": "キルヒネル夫人は、アルゼンチン劇場で大統",
+          "text": "吉尔希尼夫人",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1783,
+          "source": "地域",
+          "reference": "地域的・季節的な厳しい気象現象としては、",
+          "text": "地域",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1719,
+          "source": "悪天候",
+          "reference": "悪天候とは、物理的被害、深刻な社会的混乱",
+          "text": "恶劣天气",
+          "match": true,
+          "cue": false
+        }
+      ]
+    }
+  },
+  "2B": {
+    "seven": {
+      "matched": 8,
+      "cues": 0,
+      "matchingNonCue": 8,
+      "details": [
+        {
+          "id": 1979,
+          "source": "フォークランド",
+          "reference": "フォークランドの公式通貨はフォークランド",
+          "text": "福克兰",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1679,
+          "source": "エアロスミスは",
+          "reference": "エアロスミスはツアーで予定していたコンサ",
+          "text": "Air 洛士米斯",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2004,
+          "source": "同じ作りマシハ",
+          "reference": "同じ月に、マシュハドの滑走路で別の旅客機",
+          "text": "同样的制作质量",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1915,
+          "source": "ここまでの移動に",
+          "reference": "ゴマでの移動にはボダボダ（バイクタクシー",
+          "text": "到此为止的行程",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1860,
+          "source": "時事室",
+          "reference": "知事室の報道によれば、負傷者のうち19人",
+          "text": "时事室",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1938,
+          "source": "病院",
+          "reference": "病院では、感染管理手順書に従い、他人への",
+          "text": "医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1827,
+          "source": "近くの厚さは",
+          "reference": "地殻の厚さは、手前側が約70 km、奥側",
+          "text": "近处的厚度",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1822,
+          "source": "都市は",
+          "reference": "都市はモロッコのスルタンによってダルル・",
+          "text": "城市",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1859,
+          "source": "中世",
+          "reference": "中世の終焉に向かって、西ヨーロッパは独自",
+          "text": "中世",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2003,
+          "source": "香港",
+          "reference": "香港の最高の景色を見るには、島から出て九",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1907,
+          "source": "敵対",
+          "reference": "敵対行為が始まってまもなく、イギリスはド",
+          "text": "敌对",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1946,
+          "source": "キャンセルポリシーは様々ですが3月下旬の時点でほとんどのコロナウイルス関連のキャンセルポリシーは",
+          "reference": "キャンセルポリシーはさまざまですが、3月",
+          "text": "大部分的冠状病毒相关取消政策在",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1740,
+          "source": "ピラミッド",
+          "reference": "ピラミッドの音と光のショーは、この観光地",
+          "text": "金字塔",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1864,
+          "source": "キルヒねる夫人は",
+          "reference": "キルヒネル夫人は、アルゼンチン劇場で大統",
+          "text": "池上夫人",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1783,
+          "source": "地域的季節的な厳しい気象自現象",
+          "reference": "地域的・季節的な厳しい気象現象としては、",
+          "text": "区域的季节性严酷气象现象",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1719,
+          "source": "悪天候とは物霊的被害深刻な社会的混難人命に",
+          "reference": "悪天候とは、物理的被害、深刻な社会的混乱",
+          "text": "恶劣天气导致严重的人身伤害，",
+          "match": false,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 11,
+      "cues": 0,
+      "matchingNonCue": 11,
+      "details": [
+        {
+          "id": 1979,
+          "source": "フォークランド",
+          "reference": "フォークランドの公式通貨はフォークランド",
+          "text": "福克兰",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1679,
+          "source": "エアロスミスは",
+          "reference": "エアロスミスはツアーで予定していたコンサ",
+          "text": "Air 洛士米斯",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2004,
+          "source": "同じ作りマシハ",
+          "reference": "同じ月に、マシュハドの滑走路で別の旅客機",
+          "text": "同样的制作质量",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1915,
+          "source": "ここまで",
+          "reference": "ゴマでの移動にはボダボダ（バイクタクシー",
+          "text": "到这里",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1860,
+          "source": "支事室",
+          "reference": "知事室の報道によれば、負傷者のうち19人",
+          "text": "支室",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1938,
+          "source": "病院",
+          "reference": "病院では、感染管理手順書に従い、他人への",
+          "text": "医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1827,
+          "source": "近くの厚さは",
+          "reference": "地殻の厚さは、手前側が約70 km、奥側",
+          "text": "近处的厚度",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1822,
+          "source": "都市",
+          "reference": "都市はモロッコのスルタンによってダルル・",
+          "text": "城市",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1859,
+          "source": "中世",
+          "reference": "中世の終焉に向かって、西ヨーロッパは独自",
+          "text": "中世",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2003,
+          "source": "香港",
+          "reference": "香港の最高の景色を見るには、島から出て九",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1907,
+          "source": "敵対",
+          "reference": "敵対行為が始まってまもなく、イギリスはド",
+          "text": "敌对",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1946,
+          "source": "キャンセルポリシーは様々ですが3月下旬の時点でほとんどのコロナウイルス関連のキャンセルポリシーは",
+          "reference": "キャンセルポリシーはさまざまですが、3月",
+          "text": "大部分的冠状病毒相关取消政策在",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1740,
+          "source": "ピラミッド",
+          "reference": "ピラミッドの音と光のショーは、この観光地",
+          "text": "金字塔",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1864,
+          "source": "キルヒネル夫人は",
+          "reference": "キルヒネル夫人は、アルゼンチン劇場で大統",
+          "text": "库尔希内尔夫人是",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1783,
+          "source": "地域",
+          "reference": "地域的・季節的な厳しい気象現象としては、",
+          "text": "区域",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1719,
+          "source": "悪天",
+          "reference": "悪天候とは、物理的被害、深刻な社会的混乱",
+          "text": "恶劣天气",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "pilot06": {
+      "matched": 11,
+      "cues": 0,
+      "matchingNonCue": 11,
+      "details": [
+        {
+          "id": 1979,
+          "source": "フォークランド",
+          "reference": "フォークランドの公式通貨はフォークランド",
+          "text": "福克兰",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1679,
+          "source": "エアロスミスは",
+          "reference": "エアロスミスはツアーで予定していたコンサ",
+          "text": "Air 洛士米斯",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2004,
+          "source": "同じ作りマシハ",
+          "reference": "同じ月に、マシュハドの滑走路で別の旅客機",
+          "text": "同样的制作质量",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1915,
+          "source": "ここまで",
+          "reference": "ゴマでの移動にはボダボダ（バイクタクシー",
+          "text": "到这里",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1860,
+          "source": "知事",
+          "reference": "知事室の報道によれば、負傷者のうち19人",
+          "text": "知事",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1938,
+          "source": "病院",
+          "reference": "病院では、感染管理手順書に従い、他人への",
+          "text": "医院",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1827,
+          "source": "近くの厚さは",
+          "reference": "地殻の厚さは、手前側が約70 km、奥側",
+          "text": "近处的厚度",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1822,
+          "source": "都市",
+          "reference": "都市はモロッコのスルタンによってダルル・",
+          "text": "城市",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1859,
+          "source": "中世",
+          "reference": "中世の終焉に向かって、西ヨーロッパは独自",
+          "text": "中世",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2003,
+          "source": "香港",
+          "reference": "香港の最高の景色を見るには、島から出て九",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1907,
+          "source": "敵対",
+          "reference": "敵対行為が始まってまもなく、イギリスはド",
+          "text": "敌对",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1946,
+          "source": "キャンセルポリシーは様々ですが3月下旬の時点でほとんどのコロナウイルス関連のキャンセルポリシーは",
+          "reference": "キャンセルポリシーはさまざまですが、3月",
+          "text": "大部分的冠状病毒相关取消政策在",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1740,
+          "source": "ピラミッド",
+          "reference": "ピラミッドの音と光のショーは、この観光地",
+          "text": "金字塔",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1864,
+          "source": "キルヒネル夫人は",
+          "reference": "キルヒネル夫人は、アルゼンチン劇場で大統",
+          "text": "库尔希内尔夫人是",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1783,
+          "source": "地域",
+          "reference": "地域的・季節的な厳しい気象現象としては、",
+          "text": "区域",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1719,
+          "source": "悪天校",
+          "reference": "悪天候とは、物理的被害、深刻な社会的混乱",
+          "text": "恶劣天气",
+          "match": false,
+          "cue": false
+        }
+      ]
+    }
+  }
+}

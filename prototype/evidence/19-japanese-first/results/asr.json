@@ -1,0 +1,1067 @@
+{
+  "online": {
+    "first": {
+      "n": 48,
+      "p50": 840,
+      "p95": 1160
+    },
+    "correct": {
+      "n": 15,
+      "p50": 936,
+      "p95": 1128
+    },
+    "match": 15,
+    "negative": 1,
+    "by500": 0,
+    "by1000": 9,
+    "cost": 8866,
+    "details": [
+      {
+        "id": 1889,
+        "first": 1224,
+        "firstText": "でっしゃ",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1784,
+        "first": 680,
+        "firstText": "gre",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1986,
+        "first": 840,
+        "firstText": "芯の",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1978,
+        "first": 1000,
+        "firstText": "スボリン",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1803,
+        "first": 712,
+        "firstText": "嗯手に",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1739,
+        "first": 808,
+        "firstText": "洞窟",
+        "correct": 808,
+        "aligned": true
+      },
+      {
+        "id": 1817,
+        "first": 1064,
+        "firstText": "しかし",
+        "correct": 1064,
+        "aligned": true
+      },
+      {
+        "id": 1775,
+        "first": 744,
+        "firstText": "ビデオ",
+        "correct": 744,
+        "aligned": true
+      },
+      {
+        "id": 1686,
+        "first": 712,
+        "firstText": "その",
+        "correct": 712,
+        "aligned": true
+      },
+      {
+        "id": 1664,
+        "first": 1000,
+        "firstText": "乾いた粉",
+        "correct": 1000,
+        "aligned": true
+      },
+      {
+        "id": 1766,
+        "first": 840,
+        "firstText": "現地",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1956,
+        "first": 808,
+        "firstText": "hsem泊",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1820,
+        "first": 360,
+        "firstText": "في",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1914,
+        "first": 1000,
+        "firstText": "二十世紀",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1792,
+        "first": 680,
+        "firstText": "これ",
+        "correct": 680,
+        "aligned": true
+      },
+      {
+        "id": 1973,
+        "first": 680,
+        "firstText": "しかし",
+        "correct": 680,
+        "aligned": true
+      },
+      {
+        "id": 1875,
+        "first": 1064,
+        "firstText": "地球上",
+        "correct": 1064,
+        "aligned": true
+      },
+      {
+        "id": 1985,
+        "first": -1272,
+        "firstText": "フッ",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1809,
+        "first": 936,
+        "firstText": "枕木",
+        "correct": 936,
+        "aligned": true
+      },
+      {
+        "id": 1844,
+        "first": 1096,
+        "firstText": "月面は",
+        "correct": 1096,
+        "aligned": true
+      },
+      {
+        "id": 1904,
+        "first": 1128,
+        "firstText": "しかし",
+        "correct": 1128,
+        "aligned": true
+      },
+      {
+        "id": 1779,
+        "first": 648,
+        "firstText": "home",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1665,
+        "first": 936,
+        "firstText": "これ",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1690,
+        "first": 1064,
+        "firstText": "私たち",
+        "correct": 1064,
+        "aligned": true
+      },
+      {
+        "id": 1941,
+        "first": 776,
+        "firstText": "嗯この",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1829,
+        "first": 1160,
+        "firstText": "ễn",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1795,
+        "first": 1032,
+        "firstText": "千九百",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1707,
+        "first": 712,
+        "firstText": "ここは",
+        "correct": 712,
+        "aligned": true
+      },
+      {
+        "id": 1776,
+        "first": 808,
+        "firstText": "hand",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1749,
+        "first": 840,
+        "firstText": "โทษเฉย",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1782,
+        "first": 776,
+        "firstText": "это",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1765,
+        "first": 744,
+        "firstText": "千五",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1972,
+        "first": 776,
+        "firstText": "嗯羽",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1920,
+        "first": 616,
+        "firstText": "火事",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1799,
+        "first": 1064,
+        "firstText": "水曜日の",
+        "correct": 1064,
+        "aligned": true
+      },
+      {
+        "id": 1838,
+        "first": 520,
+        "firstText": "kita",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1954,
+        "first": 712,
+        "firstText": "嗯彼ら",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1967,
+        "first": 936,
+        "firstText": "leyton",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1953,
+        "first": 872,
+        "firstText": "打ち",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1871,
+        "first": 712,
+        "firstText": "中東",
+        "correct": 712,
+        "aligned": true
+      },
+      {
+        "id": 1976,
+        "first": 936,
+        "firstText": "習築",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1854,
+        "first": 1160,
+        "firstText": "ฉะนน",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1903,
+        "first": 1160,
+        "firstText": "har",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1877,
+        "first": 584,
+        "firstText": "sao",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1993,
+        "first": 936,
+        "firstText": "thay",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1735,
+        "first": 904,
+        "firstText": "警告",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1680,
+        "first": 1128,
+        "firstText": "嗯実",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1705,
+        "first": 840,
+        "firstText": "千九",
+        "correct": null,
+        "aligned": false
+      }
+    ]
+  },
+  "reazon": {
+    "first": {
+      "n": 48,
+      "p50": -1736,
+      "p95": -520
+    },
+    "correct": {
+      "n": 42,
+      "p50": 312,
+      "p95": 840
+    },
+    "match": 0,
+    "negative": 48,
+    "by500": 34,
+    "by1000": 40,
+    "cost": 52196,
+    "details": [
+      {
+        "id": 1889,
+        "first": -776,
+        "firstText": "はい",
+        "correct": 664,
+        "aligned": false
+      },
+      {
+        "id": 1784,
+        "first": -1560,
+        "firstText": "はい",
+        "correct": 280,
+        "aligned": false
+      },
+      {
+        "id": 1986,
+        "first": -1800,
+        "firstText": "はい",
+        "correct": 600,
+        "aligned": false
+      },
+      {
+        "id": 1978,
+        "first": -1640,
+        "firstText": "はい",
+        "correct": 1880,
+        "aligned": false
+      },
+      {
+        "id": 1803,
+        "first": -1608,
+        "firstText": "はい",
+        "correct": 312,
+        "aligned": false
+      },
+      {
+        "id": 1739,
+        "first": -1432,
+        "firstText": "はい",
+        "correct": 328,
+        "aligned": false
+      },
+      {
+        "id": 1817,
+        "first": -1576,
+        "firstText": "はい",
+        "correct": 104,
+        "aligned": false
+      },
+      {
+        "id": 1775,
+        "first": -1576,
+        "firstText": "はい",
+        "correct": 184,
+        "aligned": false
+      },
+      {
+        "id": 1686,
+        "first": -2888,
+        "firstText": "はい",
+        "correct": 152,
+        "aligned": false
+      },
+      {
+        "id": 1664,
+        "first": -1960,
+        "firstText": "はい",
+        "correct": 280,
+        "aligned": false
+      },
+      {
+        "id": 1766,
+        "first": -2680,
+        "firstText": "はい",
+        "correct": 840,
+        "aligned": false
+      },
+      {
+        "id": 1956,
+        "first": -2472,
+        "firstText": "はい",
+        "correct": 328,
+        "aligned": false
+      },
+      {
+        "id": 1820,
+        "first": -3880,
+        "firstText": "はい",
+        "correct": 280,
+        "aligned": false
+      },
+      {
+        "id": 1914,
+        "first": -4520,
+        "firstText": "はい",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1792,
+        "first": -1880,
+        "firstText": "はい",
+        "correct": 120,
+        "aligned": false
+      },
+      {
+        "id": 1973,
+        "first": -1000,
+        "firstText": "はい",
+        "correct": 40,
+        "aligned": false
+      },
+      {
+        "id": 1875,
+        "first": -1576,
+        "firstText": "はい",
+        "correct": 424,
+        "aligned": false
+      },
+      {
+        "id": 1985,
+        "first": -3832,
+        "firstText": "はい",
+        "correct": 408,
+        "aligned": false
+      },
+      {
+        "id": 1809,
+        "first": -2984,
+        "firstText": "はい",
+        "correct": 376,
+        "aligned": false
+      },
+      {
+        "id": 1844,
+        "first": -1864,
+        "firstText": "はい",
+        "correct": 456,
+        "aligned": false
+      },
+      {
+        "id": 1904,
+        "first": -1512,
+        "firstText": "はい",
+        "correct": 168,
+        "aligned": false
+      },
+      {
+        "id": 1779,
+        "first": -4872,
+        "firstText": "はい",
+        "correct": 328,
+        "aligned": false
+      },
+      {
+        "id": 1665,
+        "first": -1304,
+        "firstText": "はい",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1690,
+        "first": -1416,
+        "firstText": "はい",
+        "correct": 264,
+        "aligned": false
+      },
+      {
+        "id": 1941,
+        "first": -1864,
+        "firstText": "はい",
+        "correct": 216,
+        "aligned": false
+      },
+      {
+        "id": 1829,
+        "first": -760,
+        "firstText": "うん",
+        "correct": 360,
+        "aligned": false
+      },
+      {
+        "id": 1795,
+        "first": -1288,
+        "firstText": "はい",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1707,
+        "first": -1528,
+        "firstText": "はい",
+        "correct": 152,
+        "aligned": false
+      },
+      {
+        "id": 1776,
+        "first": -3752,
+        "firstText": "はい",
+        "correct": 248,
+        "aligned": false
+      },
+      {
+        "id": 1749,
+        "first": -4680,
+        "firstText": "はい",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1782,
+        "first": -1544,
+        "firstText": "はい",
+        "correct": 216,
+        "aligned": false
+      },
+      {
+        "id": 1765,
+        "first": -1256,
+        "firstText": "はい",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1972,
+        "first": -1864,
+        "firstText": "はい",
+        "correct": 1016,
+        "aligned": false
+      },
+      {
+        "id": 1920,
+        "first": -264,
+        "firstText": "いや",
+        "correct": 696,
+        "aligned": false
+      },
+      {
+        "id": 1799,
+        "first": -1736,
+        "firstText": "はい",
+        "correct": 184,
+        "aligned": false
+      },
+      {
+        "id": 1838,
+        "first": -1800,
+        "firstText": "はい",
+        "correct": 600,
+        "aligned": false
+      },
+      {
+        "id": 1954,
+        "first": -1608,
+        "firstText": "はい",
+        "correct": 312,
+        "aligned": false
+      },
+      {
+        "id": 1967,
+        "first": -2024,
+        "firstText": "はい",
+        "correct": 216,
+        "aligned": false
+      },
+      {
+        "id": 1953,
+        "first": -1768,
+        "firstText": "はい",
+        "correct": 552,
+        "aligned": false
+      },
+      {
+        "id": 1871,
+        "first": -1608,
+        "firstText": "はい",
+        "correct": 232,
+        "aligned": false
+      },
+      {
+        "id": 1976,
+        "first": -1704,
+        "firstText": "はい",
+        "correct": 376,
+        "aligned": false
+      },
+      {
+        "id": 1854,
+        "first": -440,
+        "firstText": "あれ",
+        "correct": 280,
+        "aligned": false
+      },
+      {
+        "id": 1903,
+        "first": -520,
+        "firstText": "あれ",
+        "correct": 280,
+        "aligned": false
+      },
+      {
+        "id": 1877,
+        "first": -3976,
+        "firstText": "はい",
+        "correct": 424,
+        "aligned": false
+      },
+      {
+        "id": 1993,
+        "first": -1384,
+        "firstText": "はい",
+        "correct": 456,
+        "aligned": false
+      },
+      {
+        "id": 1735,
+        "first": -1736,
+        "firstText": "はい",
+        "correct": 344,
+        "aligned": false
+      },
+      {
+        "id": 1680,
+        "first": -2472,
+        "firstText": "はい",
+        "correct": 408,
+        "aligned": false
+      },
+      {
+        "id": 1705,
+        "first": -2120,
+        "firstText": "はい",
+        "correct": null,
+        "aligned": false
+      }
+    ]
+  },
+  "sense": {
+    "first": {
+      "n": 48,
+      "p50": 296,
+      "p95": 456
+    },
+    "correct": {
+      "n": 45,
+      "p50": 424,
+      "p95": 760
+    },
+    "match": 22,
+    "negative": 4,
+    "by500": 33,
+    "by1000": 45,
+    "cost": 82036,
+    "details": [
+      {
+        "id": 1889,
+        "first": 344,
+        "firstText": "です",
+        "correct": 664,
+        "aligned": false
+      },
+      {
+        "id": 1784,
+        "first": 360,
+        "firstText": "グリー",
+        "correct": 360,
+        "aligned": true
+      },
+      {
+        "id": 1986,
+        "first": -1240,
+        "firstText": "ああ",
+        "correct": 520,
+        "aligned": false
+      },
+      {
+        "id": 1978,
+        "first": 280,
+        "firstText": "すご",
+        "correct": 600,
+        "aligned": false
+      },
+      {
+        "id": 1803,
+        "first": 312,
+        "firstText": "手に",
+        "correct": 312,
+        "aligned": true
+      },
+      {
+        "id": 1739,
+        "first": 168,
+        "firstText": "どう",
+        "correct": 328,
+        "aligned": false
+      },
+      {
+        "id": 1817,
+        "first": 264,
+        "firstText": "しか",
+        "correct": 264,
+        "aligned": true
+      },
+      {
+        "id": 1775,
+        "first": 264,
+        "firstText": "ビデ",
+        "correct": 264,
+        "aligned": true
+      },
+      {
+        "id": 1686,
+        "first": -248,
+        "firstText": "the",
+        "correct": 152,
+        "aligned": false
+      },
+      {
+        "id": 1664,
+        "first": -1240,
+        "firstText": "ああ",
+        "correct": 440,
+        "aligned": false
+      },
+      {
+        "id": 1766,
+        "first": 360,
+        "firstText": "原し",
+        "correct": 520,
+        "aligned": false
+      },
+      {
+        "id": 1956,
+        "first": 328,
+        "firstText": "先輩",
+        "correct": 408,
+        "aligned": false
+      },
+      {
+        "id": 1820,
+        "first": 360,
+        "firstText": "今で",
+        "correct": 360,
+        "aligned": true
+      },
+      {
+        "id": 1914,
+        "first": 440,
+        "firstText": "二十世",
+        "correct": 600,
+        "aligned": false
+      },
+      {
+        "id": 1792,
+        "first": 120,
+        "firstText": "これ",
+        "correct": 120,
+        "aligned": true
+      },
+      {
+        "id": 1973,
+        "first": 120,
+        "firstText": "しか",
+        "correct": 120,
+        "aligned": true
+      },
+      {
+        "id": 1875,
+        "first": 424,
+        "firstText": "地球",
+        "correct": 424,
+        "aligned": true
+      },
+      {
+        "id": 1985,
+        "first": 168,
+        "firstText": "あれ",
+        "correct": 488,
+        "aligned": false
+      },
+      {
+        "id": 1809,
+        "first": 456,
+        "firstText": "枕木",
+        "correct": 456,
+        "aligned": true
+      },
+      {
+        "id": 1844,
+        "first": 376,
+        "firstText": "月明",
+        "correct": 456,
+        "aligned": false
+      },
+      {
+        "id": 1904,
+        "first": 248,
+        "firstText": "しか",
+        "correct": 248,
+        "aligned": true
+      },
+      {
+        "id": 1779,
+        "first": 328,
+        "firstText": "本家",
+        "correct": 408,
+        "aligned": false
+      },
+      {
+        "id": 1665,
+        "first": 456,
+        "firstText": "俺き",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1690,
+        "first": -1816,
+        "firstText": "はい",
+        "correct": 424,
+        "aligned": false
+      },
+      {
+        "id": 1941,
+        "first": 216,
+        "firstText": "この",
+        "correct": 216,
+        "aligned": true
+      },
+      {
+        "id": 1829,
+        "first": 440,
+        "firstText": "税金",
+        "correct": 440,
+        "aligned": true
+      },
+      {
+        "id": 1795,
+        "first": 632,
+        "firstText": "90",
+        "correct": 952,
+        "aligned": false
+      },
+      {
+        "id": 1707,
+        "first": 232,
+        "firstText": "ここ",
+        "correct": 232,
+        "aligned": true
+      },
+      {
+        "id": 1776,
+        "first": 248,
+        "firstText": "一晩",
+        "correct": 248,
+        "aligned": true
+      },
+      {
+        "id": 1749,
+        "first": 280,
+        "firstText": "当り",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1782,
+        "first": 216,
+        "firstText": "また",
+        "correct": 216,
+        "aligned": true
+      },
+      {
+        "id": 1765,
+        "first": 424,
+        "firstText": "15",
+        "correct": 424,
+        "aligned": true
+      },
+      {
+        "id": 1972,
+        "first": 296,
+        "firstText": "羽を",
+        "correct": 296,
+        "aligned": true
+      },
+      {
+        "id": 1920,
+        "first": 296,
+        "firstText": "家の",
+        "correct": 776,
+        "aligned": false
+      },
+      {
+        "id": 1799,
+        "first": 264,
+        "firstText": "す曜",
+        "correct": 344,
+        "aligned": false
+      },
+      {
+        "id": 1838,
+        "first": 280,
+        "firstText": "ギタ",
+        "correct": 600,
+        "aligned": false
+      },
+      {
+        "id": 1954,
+        "first": 312,
+        "firstText": "彼ら",
+        "correct": 312,
+        "aligned": true
+      },
+      {
+        "id": 1967,
+        "first": 376,
+        "firstText": "レト",
+        "correct": 616,
+        "aligned": false
+      },
+      {
+        "id": 1953,
+        "first": 152,
+        "firstText": "ない",
+        "correct": 472,
+        "aligned": false
+      },
+      {
+        "id": 1871,
+        "first": 312,
+        "firstText": "中東",
+        "correct": 312,
+        "aligned": true
+      },
+      {
+        "id": 1976,
+        "first": 376,
+        "firstText": "中知",
+        "correct": null,
+        "aligned": false
+      },
+      {
+        "id": 1854,
+        "first": 440,
+        "firstText": "車でした",
+        "correct": 600,
+        "aligned": false
+      },
+      {
+        "id": 1903,
+        "first": 200,
+        "firstText": "利用",
+        "correct": 200,
+        "aligned": true
+      },
+      {
+        "id": 1877,
+        "first": 424,
+        "firstText": "昨晩",
+        "correct": 424,
+        "aligned": true
+      },
+      {
+        "id": 1993,
+        "first": 216,
+        "firstText": "たい",
+        "correct": 616,
+        "aligned": false
+      },
+      {
+        "id": 1735,
+        "first": 264,
+        "firstText": "でこ",
+        "correct": 424,
+        "aligned": false
+      },
+      {
+        "id": 1680,
+        "first": 408,
+        "firstText": "実に",
+        "correct": 408,
+        "aligned": true
+      },
+      {
+        "id": 1705,
+        "first": 600,
+        "firstText": "94",
+        "correct": 760,
+        "aligned": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,334 @@
+[
+  {
+    "profile": "0.8B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 852,
+      "p95": 2575
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1406,
+      "p95": 4035
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 852,
+      "p95": 1398
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 2483,
+      "p95": 7600
+    },
+    "finalPages": {
+      "total": 20,
+      "visible": 13,
+      "readable": 8
+    },
+    "topicHits": 18,
+    "checks": 24,
+    "translationRequests": 49,
+    "pages": 19,
+    "shortPages": {
+      "5": 9,
+      "7": 5,
+      "9": 5
+    },
+    "shortPct": {
+      "5": 47.37,
+      "7": 26.32,
+      "9": 26.32
+    },
+    "erasedPer100": 56.94,
+    "shifts": 18,
+    "cer": 10.36,
+    "chrFpp": 9.75,
+    "bleu": 11.05,
+    "sourceOnly": 0,
+    "finalSegments": 13,
+    "empty": 0,
+    "worstFeedMs": 15,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1889,
+        "firstReadMs": 361,
+        "firstDrawMs": 852,
+        "firstTranslation": "列车",
+        "dispatchToDrawMs": 3,
+        "anchorMs": [
+          852,
+          null,
+          4352
+        ],
+        "longestUpdateGapMs": 2033,
+        "requests": 5
+      },
+      {
+        "id": 1784,
+        "firstReadMs": 451,
+        "firstDrawMs": 875,
+        "firstTranslation": "格陵兰",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          875,
+          2742,
+          10142
+        ],
+        "longestUpdateGapMs": 2483,
+        "requests": 10
+      },
+      {
+        "id": 1986,
+        "firstReadMs": 451,
+        "firstDrawMs": 1094,
+        "firstTranslation": "看不见的",
+        "dispatchToDrawMs": 7,
+        "anchorMs": [
+          1094,
+          8594,
+          null
+        ],
+        "longestUpdateGapMs": 7401,
+        "requests": 5
+      },
+      {
+        "id": 1978,
+        "firstReadMs": 285,
+        "firstDrawMs": 2575,
+        "firstTranslation": "斯布鲁恩堡队遭遇了5连败。",
+        "dispatchToDrawMs": 15,
+        "anchorMs": [
+          null,
+          2575,
+          3608
+        ],
+        "longestUpdateGapMs": 1033,
+        "requests": 2
+      },
+      {
+        "id": 1803,
+        "firstReadMs": 378,
+        "firstDrawMs": 1398,
+        "firstTranslation": "手沾湿的水分",
+        "dispatchToDrawMs": 8,
+        "anchorMs": [
+          1398,
+          8998,
+          8998
+        ],
+        "longestUpdateGapMs": 7600,
+        "requests": 6
+      },
+      {
+        "id": 1739,
+        "firstReadMs": 255,
+        "firstDrawMs": 599,
+        "firstTranslation": "洞穴",
+        "dispatchToDrawMs": 6,
+        "anchorMs": [
+          599,
+          2966,
+          2966
+        ],
+        "longestUpdateGapMs": 2367,
+        "requests": 6
+      },
+      {
+        "id": 1817,
+        "firstReadMs": 267,
+        "firstDrawMs": 530,
+        "firstTranslation": "然而",
+        "dispatchToDrawMs": 7,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 5484,
+        "requests": 6
+      },
+      {
+        "id": 1775,
+        "firstReadMs": 262,
+        "firstDrawMs": 688,
+        "firstTranslation": "视频",
+        "dispatchToDrawMs": 7,
+        "anchorMs": [
+          688,
+          6488,
+          7422
+        ],
+        "longestUpdateGapMs": 4633,
+        "requests": 9
+      }
+    ]
+  },
+  {
+    "profile": "2B",
+    "firstVADms": {
+      "n": 8,
+      "p50": 865,
+      "p95": 2739
+    },
+    "firstRMSms": {
+      "n": 8,
+      "p50": 1680,
+      "p95": 4199
+    },
+    "firstTopicMs": {
+      "n": 6,
+      "p50": 865,
+      "p95": 1672
+    },
+    "gapMs": {
+      "n": 8,
+      "p50": 3167,
+      "p95": 8350
+    },
+    "finalPages": {
+      "total": 23,
+      "visible": 13,
+      "readable": 8
+    },
+    "topicHits": 16,
+    "checks": 24,
+    "translationRequests": 50,
+    "pages": 18,
+    "shortPages": {
+      "5": 7,
+      "7": 5,
+      "9": 5
+    },
+    "shortPct": {
+      "5": 38.89,
+      "7": 27.78,
+      "9": 27.78
+    },
+    "erasedPer100": 60.54,
+    "shifts": 15,
+    "cer": 10.36,
+    "chrFpp": 10.54,
+    "bleu": 13.33,
+    "sourceOnly": 0,
+    "finalSegments": 13,
+    "empty": 0,
+    "worstFeedMs": 8,
+    "lateFrames": 0,
+    "details": [
+      {
+        "id": 1889,
+        "firstReadMs": 360,
+        "firstDrawMs": 933,
+        "firstTranslation": "列车",
+        "dispatchToDrawMs": 14,
+        "anchorMs": [
+          933,
+          4450,
+          4450
+        ],
+        "longestUpdateGapMs": 2083,
+        "requests": 5
+      },
+      {
+        "id": 1784,
+        "firstReadMs": 450,
+        "firstDrawMs": 865,
+        "firstTranslation": "格陵兰",
+        "dispatchToDrawMs": 13,
+        "anchorMs": [
+          865,
+          null,
+          10299
+        ],
+        "longestUpdateGapMs": 5717,
+        "requests": 10
+      },
+      {
+        "id": 1986,
+        "firstReadMs": 447,
+        "firstDrawMs": 1112,
+        "firstTranslation": "看不见",
+        "dispatchToDrawMs": 12,
+        "anchorMs": [
+          1112,
+          9662,
+          null
+        ],
+        "longestUpdateGapMs": 8350,
+        "requests": 5
+      },
+      {
+        "id": 1978,
+        "firstReadMs": 284,
+        "firstDrawMs": 2739,
+        "firstTranslation": "斯布林格博克特 5 连败",
+        "dispatchToDrawMs": 8,
+        "anchorMs": [
+          null,
+          2739,
+          5889
+        ],
+        "longestUpdateGapMs": 3150,
+        "requests": 4
+      },
+      {
+        "id": 1803,
+        "firstReadMs": 374,
+        "firstDrawMs": 1672,
+        "firstTranslation": "手上的水分",
+        "dispatchToDrawMs": 7,
+        "anchorMs": [
+          1672,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 7783,
+        "requests": 6
+      },
+      {
+        "id": 1739,
+        "firstReadMs": 252,
+        "firstDrawMs": 661,
+        "firstTranslation": "洞穴",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          661,
+          3028,
+          3028
+        ],
+        "longestUpdateGapMs": 2367,
+        "requests": 6
+      },
+      {
+        "id": 1817,
+        "firstReadMs": 265,
+        "firstDrawMs": 585,
+        "firstTranslation": "但是",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          null,
+          null,
+          null
+        ],
+        "longestUpdateGapMs": 3167,
+        "requests": 5
+      },
+      {
+        "id": 1775,
+        "firstReadMs": 266,
+        "firstDrawMs": 754,
+        "firstTranslation": "视频",
+        "dispatchToDrawMs": 2,
+        "anchorMs": [
+          754,
+          6671,
+          7587
+        ],
+        "longestUpdateGapMs": 4750,
+        "requests": 9
+      }
+    ]
+  }
+]

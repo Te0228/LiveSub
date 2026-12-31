@@ -1,0 +1,816 @@
+{
+  "0.8B": {
+    "seven": {
+      "matched": 11,
+      "cues": 0,
+      "matchingNonCue": 11,
+      "details": [
+        {
+          "id": 1999,
+          "source": "1960年代",
+          "reference": "1960年代を通して、ブレジンスキーはジ",
+          "text": "…年代",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1807,
+          "source": "バチカン",
+          "reference": "バチカン市国で働く人々のほとんどが日常的",
+          "text": "梵蒂冈",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1890,
+          "source": "最新",
+          "reference": "最新式の研究用望遠鏡の多くは、良好な大気",
+          "text": "最新",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1850,
+          "source": "これにより記事局が",
+          "reference": "これにより、基地局がデュアルバンド無線を",
+          "text": "此举导致新闻局",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1866,
+          "source": "まずほとんどの乗り手は",
+          "reference": "まず、ほとんどの乗り手は、踵と滑らかでか",
+          "text": "大多数乘客都",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1798,
+          "source": "当社番組",
+          "reference": "当初、番組はトークラジオに特化したインタ",
+          "text": "本节目",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1847,
+          "source": "シンガポール",
+          "reference": "シンガポールを訪れた彼は、ウォン・カン・",
+          "text": "新加坡",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1726,
+          "source": "授業",
+          "reference": "授業の大部分は郊外学習です。教師は、バス",
+          "text": "课堂",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1987,
+          "source": "この墜落",
+          "reference": "この墜落事故は山間部の高台で発生し、敵対",
+          "text": "此坠",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1977,
+          "source": "フライドは",
+          "reference": "プライドは、1～3頭の血縁関係にあるオス",
+          "text": "炸酱面",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2000,
+          "source": "冬夜に",
+          "reference": "冬に北バルト海を横断する場合は、船室の位",
+          "text": "冬夜",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1806,
+          "source": "最も被害",
+          "reference": "最も被害が大きかった頃の公害は現在とは問",
+          "text": "最严重的受害",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1980,
+          "source": "残念",
+          "reference": "残念ながら、運転手の行動を100%の確率",
+          "text": "遗憾",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2001,
+          "source": "旅行",
+          "reference": "旅行計画に影響を及ぼすことがあるので、旅",
+          "text": "旅行",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1832,
+          "source": "人気",
+          "reference": "人気のスポーツは、サッカー、バスケットボ",
+          "text": "人气",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1796,
+          "source": "この土社は",
+          "reference": "この土砂は、野生生物の生息地となる砂州や",
+          "text": "此土社",
+          "match": false,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 10,
+      "cues": 0,
+      "matchingNonCue": 10,
+      "details": [
+        {
+          "id": 1999,
+          "source": "1960年代",
+          "reference": "1960年代を通して、ブレジンスキーはジ",
+          "text": "1960年代",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1807,
+          "source": "バチカン",
+          "reference": "バチカン市国で働く人々のほとんどが日常的",
+          "text": "梵蒂冈",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1890,
+          "source": "最初",
+          "reference": "最新式の研究用望遠鏡の多くは、良好な大気",
+          "text": "最初",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1850,
+          "source": "これにより記事局が",
+          "reference": "これにより、基地局がデュアルバンド無線を",
+          "text": "此举导致新闻局",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1866,
+          "source": "まずほとんどの乗り手は",
+          "reference": "まず、ほとんどの乗り手は、踵と滑らかでか",
+          "text": "大多数乘客都",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1798,
+          "source": "当初番",
+          "reference": "当初、番組はトークラジオに特化したインタ",
+          "text": "最初",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1847,
+          "source": "シンガポール",
+          "reference": "シンガポールを訪れた彼は、ウォン・カン・",
+          "text": "新加坡",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1726,
+          "source": "事業",
+          "reference": "授業の大部分は郊外学習です。教師は、バス",
+          "text": "事业",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1987,
+          "source": "この墜落",
+          "reference": "この墜落事故は山間部の高台で発生し、敵対",
+          "text": "此坠",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1977,
+          "source": "フライドは",
+          "reference": "プライドは、1～3頭の血縁関係にあるオス",
+          "text": "炸酱面",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2000,
+          "source": "冬湯に",
+          "reference": "冬に北バルト海を横断する場合は、船室の位",
+          "text": "冬天喝汤",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1806,
+          "source": "最も被害",
+          "reference": "最も被害が大きかった頃の公害は現在とは問",
+          "text": "最严重的受害",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1980,
+          "source": "残念",
+          "reference": "残念ながら、運転手の行動を100%の確率",
+          "text": "遗憾",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2001,
+          "source": "旅行",
+          "reference": "旅行計画に影響を及ぼすことがあるので、旅",
+          "text": "旅行",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1832,
+          "source": "人気",
+          "reference": "人気のスポーツは、サッカー、バスケットボ",
+          "text": "人气",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1796,
+          "source": "この土社は",
+          "reference": "この土砂は、野生生物の生息地となる砂州や",
+          "text": "此土社",
+          "match": false,
+          "cue": false
+        }
+      ]
+    },
+    "pilot06": {
+      "matched": 11,
+      "cues": 3,
+      "matchingNonCue": 9,
+      "details": [
+        {
+          "id": 1999,
+          "source": "1960年代",
+          "reference": "1960年代を通して、ブレジンスキーはジ",
+          "text": "1960年代",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1807,
+          "source": "バチカン",
+          "reference": "バチカン市国で働く人々のほとんどが日常的",
+          "text": "梵蒂冈",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1890,
+          "source": "最新",
+          "reference": "最新式の研究用望遠鏡の多くは、良好な大気",
+          "text": "最新",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1850,
+          "source": "これ",
+          "reference": "これにより、基地局がデュアルバンド無線を",
+          "text": "这个",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1866,
+          "source": "まず",
+          "reference": "まず、ほとんどの乗り手は、踵と滑らかでか",
+          "text": "首先",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1798,
+          "source": "当社",
+          "reference": "当初、番組はトークラジオに特化したインタ",
+          "text": "本公司",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1847,
+          "source": "シンガポール",
+          "reference": "シンガポールを訪れた彼は、ウォン・カン・",
+          "text": "新加坡",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1726,
+          "source": "事業",
+          "reference": "授業の大部分は郊外学習です。教師は、バス",
+          "text": "事业",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1987,
+          "source": "この墜落",
+          "reference": "この墜落事故は山間部の高台で発生し、敵対",
+          "text": "此坠",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1977,
+          "source": "フライドは",
+          "reference": "プライドは、1～3頭の血縁関係にあるオス",
+          "text": "炸酱面",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2000,
+          "source": "冬夜に",
+          "reference": "冬に北バルト海を横断する場合は、船室の位",
+          "text": "冬夜",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1806,
+          "source": "最も被害",
+          "reference": "最も被害が大きかった頃の公害は現在とは問",
+          "text": "最严重的受害",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1980,
+          "source": "残念",
+          "reference": "残念ながら、運転手の行動を100%の確率",
+          "text": "遗憾",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2001,
+          "source": "旅行",
+          "reference": "旅行計画に影響を及ぼすことがあるので、旅",
+          "text": "旅行",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1832,
+          "source": "人気",
+          "reference": "人気のスポーツは、サッカー、バスケットボ",
+          "text": "人气",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1796,
+          "source": "これ",
+          "reference": "この土砂は、野生生物の生息地となる砂州や",
+          "text": "这个",
+          "match": false,
+          "cue": true
+        }
+      ]
+    }
+  },
+  "2B": {
+    "seven": {
+      "matched": 11,
+      "cues": 0,
+      "matchingNonCue": 11,
+      "details": [
+        {
+          "id": 1999,
+          "source": "1960年代",
+          "reference": "1960年代を通して、ブレジンスキーはジ",
+          "text": "… 年代",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1807,
+          "source": "バチカン",
+          "reference": "バチカン市国で働く人々のほとんどが日常的",
+          "text": "梵蒂冈",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1890,
+          "source": "最新",
+          "reference": "最新式の研究用望遠鏡の多くは、良好な大気",
+          "text": "最新",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1850,
+          "source": "これにより記事局が",
+          "reference": "これにより、基地局がデュアルバンド無線を",
+          "text": "由此，新闻局",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1866,
+          "source": "まずほとんどの乗り手は",
+          "reference": "まず、ほとんどの乗り手は、踵と滑らかでか",
+          "text": "首先，大部分乘务员",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1798,
+          "source": "当初番組",
+          "reference": "当初、番組はトークラジオに特化したインタ",
+          "text": "当初的节目",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1847,
+          "source": "シンガポール",
+          "reference": "シンガポールを訪れた彼は、ウォン・カン・",
+          "text": "新加坡",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1726,
+          "source": "授業",
+          "reference": "授業の大部分は郊外学習です。教師は、バス",
+          "text": "上课",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1987,
+          "source": "この墜落",
+          "reference": "この墜落事故は山間部の高台で発生し、敵対",
+          "text": "这次坠落",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1977,
+          "source": "フライドは",
+          "reference": "プライドは、1～3頭の血縁関係にあるオス",
+          "text": "炸物",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2000,
+          "source": "冬夜に",
+          "reference": "冬に北バルト海を横断する場合は、船室の位",
+          "text": "冬夜",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1806,
+          "source": "最も被害",
+          "reference": "最も被害が大きかった頃の公害は現在とは問",
+          "text": "最严重的损害",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1980,
+          "source": "残念ながら運転士",
+          "reference": "残念ながら、運転手の行動を100%の確率",
+          "text": "可惜的司机",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2001,
+          "source": "旅行",
+          "reference": "旅行計画に影響を及ぼすことがあるので、旅",
+          "text": "旅行",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1832,
+          "source": "人気",
+          "reference": "人気のスポーツは、サッカー、バスケットボ",
+          "text": "人气",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1796,
+          "source": "この土社は",
+          "reference": "この土砂は、野生生物の生息地となる砂州や",
+          "text": "这个土社",
+          "match": false,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 9,
+      "cues": 0,
+      "matchingNonCue": 9,
+      "details": [
+        {
+          "id": 1999,
+          "source": "1960年代",
+          "reference": "1960年代を通して、ブレジンスキーはジ",
+          "text": "1960 年代",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1807,
+          "source": "バチカン",
+          "reference": "バチカン市国で働く人々のほとんどが日常的",
+          "text": "梵蒂冈",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1890,
+          "source": "最初",
+          "reference": "最新式の研究用望遠鏡の多くは、良好な大気",
+          "text": "最初",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1850,
+          "source": "これにより記事局が",
+          "reference": "これにより、基地局がデュアルバンド無線を",
+          "text": "由此，新闻局",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1866,
+          "source": "まずほとんどの乗り手は",
+          "reference": "まず、ほとんどの乗り手は、踵と滑らかでか",
+          "text": "首先，大部分乘务员",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1798,
+          "source": "当初番組",
+          "reference": "当初、番組はトークラジオに特化したインタ",
+          "text": "当初的节目",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1847,
+          "source": "シンガポール",
+          "reference": "シンガポールを訪れた彼は、ウォン・カン・",
+          "text": "新加坡",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1726,
+          "source": "事業",
+          "reference": "授業の大部分は郊外学習です。教師は、バス",
+          "text": "事业",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1987,
+          "source": "この墜落",
+          "reference": "この墜落事故は山間部の高台で発生し、敵対",
+          "text": "这次坠落",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1977,
+          "source": "フライドは",
+          "reference": "プライドは、1～3頭の血縁関係にあるオス",
+          "text": "炸物",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2000,
+          "source": "冬湯に",
+          "reference": "冬に北バルト海を横断する場合は、船室の位",
+          "text": "冬汤",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1806,
+          "source": "最も被害",
+          "reference": "最も被害が大きかった頃の公害は現在とは問",
+          "text": "最严重的损害",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1980,
+          "source": "残念ながら運転士",
+          "reference": "残念ながら、運転手の行動を100%の確率",
+          "text": "可惜的司机",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2001,
+          "source": "旅行",
+          "reference": "旅行計画に影響を及ぼすことがあるので、旅",
+          "text": "旅行",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1832,
+          "source": "人気",
+          "reference": "人気のスポーツは、サッカー、バスケットボ",
+          "text": "人气",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1796,
+          "source": "この土社は",
+          "reference": "この土砂は、野生生物の生息地となる砂州や",
+          "text": "这个土社",
+          "match": false,
+          "cue": false
+        }
+      ]
+    },
+    "pilot06": {
+      "matched": 11,
+      "cues": 3,
+      "matchingNonCue": 9,
+      "details": [
+        {
+          "id": 1999,
+          "source": "1960年代",
+          "reference": "1960年代を通して、ブレジンスキーはジ",
+          "text": "1960年代",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1807,
+          "source": "バチカン",
+          "reference": "バチカン市国で働く人々のほとんどが日常的",
+          "text": "梵蒂冈",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1890,
+          "source": "最新",
+          "reference": "最新式の研究用望遠鏡の多くは、良好な大気",
+          "text": "最新",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1850,
+          "source": "これ",
+          "reference": "これにより、基地局がデュアルバンド無線を",
+          "text": "这个",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1866,
+          "source": "まず",
+          "reference": "まず、ほとんどの乗り手は、踵と滑らかでか",
+          "text": "首先",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1798,
+          "source": "当社",
+          "reference": "当初、番組はトークラジオに特化したインタ",
+          "text": "我们公司",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1847,
+          "source": "シンガポール",
+          "reference": "シンガポールを訪れた彼は、ウォン・カン・",
+          "text": "新加坡",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1726,
+          "source": "事業",
+          "reference": "授業の大部分は郊外学習です。教師は、バス",
+          "text": "事业",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1987,
+          "source": "この墜落",
+          "reference": "この墜落事故は山間部の高台で発生し、敵対",
+          "text": "这次坠落",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1977,
+          "source": "フライドは",
+          "reference": "プライドは、1～3頭の血縁関係にあるオス",
+          "text": "炸物",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 2000,
+          "source": "冬夜に",
+          "reference": "冬に北バルト海を横断する場合は、船室の位",
+          "text": "冬夜",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1806,
+          "source": "最も被害",
+          "reference": "最も被害が大きかった頃の公害は現在とは問",
+          "text": "最严重的损害",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1980,
+          "source": "残念",
+          "reference": "残念ながら、運転手の行動を100%の確率",
+          "text": "遗憾",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2001,
+          "source": "旅行",
+          "reference": "旅行計画に影響を及ぼすことがあるので、旅",
+          "text": "旅行",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1832,
+          "source": "人気",
+          "reference": "人気のスポーツは、サッカー、バスケットボ",
+          "text": "人气",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1796,
+          "source": "これ",
+          "reference": "この土砂は、野生生物の生息地となる砂州や",
+          "text": "这个",
+          "match": false,
+          "cue": true
+        }
+      ]
+    }
+  }
+}

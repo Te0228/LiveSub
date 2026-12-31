@@ -1,0 +1,31 @@
+{
+  "cer": 0.081988,
+  "0.8B": {
+    "chrFpp": {
+      "delta": 2.853,
+      "lo": -0.724,
+      "hi": 5.779,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1"
+    },
+    "bleuZh": {
+      "delta": 6.765,
+      "lo": 2.93,
+      "hi": 10.851,
+      "signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+    }
+  },
+  "2B": {
+    "chrFpp": {
+      "delta": 5.973,
+      "lo": 1.375,
+      "hi": 11.169,
+      "signature": "nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1"
+    },
+    "bleuZh": {
+      "delta": 3.96,
+      "lo": 0.996,
+      "hi": 7.034,
+      "signature": "nrefs:1|case:mixed|eff:no|tok:zh|smooth:exp|version:2.5.1"
+    }
+  }
+}

@@ -1,0 +1,1584 @@
+{
+  "0.8B": {
+    "seven": {
+      "matched": 23,
+      "cues": 1,
+      "matchingNonCue": 22,
+      "details": [
+        {
+          "id": 1928,
+          "source": "待ち道は",
+          "reference": "マチュピチュは1976年の時点で30%ま",
+          "text": "等待道",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1764,
+          "source": "散列",
+          "reference": "参列者の数が多すぎて、全員がサンピエトロ",
+          "text": "散列",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1800,
+          "source": "橋の全面回数は",
+          "reference": "橋の全面開通は2017年9月の予定で、ブ",
+          "text": "桥的总通行量是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1845,
+          "source": "馬車に",
+          "reference": "馬車に乗った彼らは、国王と王妃に向かって",
+          "text": "马车",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1901,
+          "source": "エアイは",
+          "reference": "AIはSF的な意味合いが強いものの、コン",
+          "text": "艾莉丝",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1857,
+          "source": "しかし",
+          "reference": "「しかし、発展段階、責任、能力を超えた義",
+          "text": "然而",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1949,
+          "source": "昆虫",
+          "reference": "昆虫学者は、この昆虫群について昆虫という",
+          "text": "昆虫",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1882,
+          "source": "科学",
+          "reference": "科学者たちは、はるか昔に彗星が地球と衝突",
+          "text": "科学",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1794,
+          "source": "文明",
+          "reference": "文明とは、共同で生活や仕事を営む人々の大",
+          "text": "文明",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1808,
+          "source": "終戦",
+          "reference": "終戦から2年でかつての同盟国は敵国同士と",
+          "text": "第二次世界大战",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1825,
+          "source": "実治に",
+          "reference": "実地に体験したければ、早めに到着して演奏",
+          "text": "实治",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1898,
+          "source": "彼ウェールスは",
+          "reference": "「彼（ウェールズ）は基本的に最初から嘘を",
+          "text": "彼威尔斯是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1671,
+          "source": "連邦",
+          "reference": "連邦議会は2005年度から猥褻物取締法へ",
+          "text": "联邦",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1910,
+          "source": "パリジャンは",
+          "reference": "パリジャンは、自己中心的で横柄で失礼な人",
+          "text": "巴黎人队",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1801,
+          "source": "香港",
+          "reference": "香港の地平線を描いて立ち並ぶビル群は、ビ",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1669,
+          "source": "警察",
+          "reference": "警察のチャンドラ・シェカール・ソランキ総",
+          "text": "警察",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1930,
+          "source": "子供",
+          "reference": "子供と高齢者を含めた人質6名が早期に解放",
+          "text": "儿童",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1964,
+          "source": "現存",
+          "reference": "現存することが知られている25枚のダンラ",
+          "text": "现存的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1991,
+          "source": "ヨーロッパ",
+          "reference": "ヨーロッパ史において経済的に豊かで強大な",
+          "text": "欧洲",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2006,
+          "source": "カルシウムやカリウムなどの原素は",
+          "reference": "カルシウムやカリウムなどの元素は金属とさ",
+          "text": "钙、钾等元素",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1662,
+          "source": "合金",
+          "reference": "合金とは、基本的には2種類以上の金属の混",
+          "text": "合金",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1695,
+          "source": "特に夏場",
+          "reference": "特に夏場には、オリーブオイルを塗ったパン",
+          "text": "特别是夏天",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1760,
+          "source": "モササウルスは",
+          "reference": "モササウルスはその時代の頂点捕食者であっ",
+          "text": "莫萨苏尔是",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1762,
+          "source": "この病気",
+          "reference": "この病気は豚によって運ばれ、その後、蚊を",
+          "text": "此病",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1933,
+          "source": "最後に",
+          "reference": "最後に、昆虫、げっ歯類、トカゲ、鳥といっ",
+          "text": "最后",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1823,
+          "source": "交水流",
+          "reference": "交通流研究とは、2点間にいる個々の運転手",
+          "text": "水流交",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1767,
+          "source": "この現象",
+          "reference": "この現象によってほぼ24時間空が暗くなる",
+          "text": "此现象",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1770,
+          "source": "地球",
+          "reference": "地球が動いていようには感じないので、これ",
+          "text": "地球",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1851,
+          "source": "離顔料",
+          "reference": "離岸流とは、砕けて浜辺に戻ってくる引き波",
+          "text": "离颜料",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1835,
+          "source": "津波",
+          "reference": "津波警報は発令されませんでした。ジャカル",
+          "text": "海啸",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1692,
+          "source": "日本",
+          "reference": "日本の原子力庁によれば、原発内で放射性セ",
+          "text": "日本",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1883,
+          "source": "橋下",
+          "reference": "橋下の上方空間は15メートルです。201",
+          "text": "桥下",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 19,
+      "cues": 1,
+      "matchingNonCue": 18,
+      "details": [
+        {
+          "id": 1928,
+          "source": "待ち道は",
+          "reference": "マチュピチュは1976年の時点で30%ま",
+          "text": "等待道",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1764,
+          "source": "参列車",
+          "reference": "参列者の数が多すぎて、全員がサンピエトロ",
+          "text": "列车",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1800,
+          "source": "橋の全面回数は",
+          "reference": "橋の全面開通は2017年9月の予定で、ブ",
+          "text": "桥的总通行量是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1845,
+          "source": "馬車",
+          "reference": "馬車に乗った彼らは、国王と王妃に向かって",
+          "text": "马车",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1901,
+          "source": "エアイは",
+          "reference": "AIはSF的な意味合いが強いものの、コン",
+          "text": "艾莉丝",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1857,
+          "source": "しかし",
+          "reference": "「しかし、発展段階、責任、能力を超えた義",
+          "text": "然而",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1949,
+          "source": "昆虫",
+          "reference": "昆虫学者は、この昆虫群について昆虫という",
+          "text": "昆虫",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1882,
+          "source": "科学",
+          "reference": "科学者たちは、はるか昔に彗星が地球と衝突",
+          "text": "科学",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1794,
+          "source": "文明",
+          "reference": "文明とは、共同で生活や仕事を営む人々の大",
+          "text": "文明",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1808,
+          "source": "修正",
+          "reference": "終戦から2年でかつての同盟国は敵国同士と",
+          "text": "修正",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1825,
+          "source": "実治に",
+          "reference": "実地に体験したければ、早めに到着して演奏",
+          "text": "实治",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1898,
+          "source": "彼ウェールスは",
+          "reference": "「彼（ウェールズ）は基本的に最初から嘘を",
+          "text": "彼威尔斯是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1671,
+          "source": "連邦",
+          "reference": "連邦議会は2005年度から猥褻物取締法へ",
+          "text": "联邦",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1910,
+          "source": "パリジャんは",
+          "reference": "パリジャンは、自己中心的で横柄で失礼な人",
+          "text": "巴黎的“巴黎”",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1801,
+          "source": "香港",
+          "reference": "香港の地平線を描いて立ち並ぶビル群は、ビ",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1669,
+          "source": "警察",
+          "reference": "警察のチャンドラ・シェカール・ソランキ総",
+          "text": "警察",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1930,
+          "source": "子供",
+          "reference": "子供と高齢者を含めた人質6名が早期に解放",
+          "text": "儿童",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1964,
+          "source": "現像",
+          "reference": "現存することが知られている25枚のダンラ",
+          "text": "现像",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1991,
+          "source": "ヨーロッパ",
+          "reference": "ヨーロッパ史において経済的に豊かで強大な",
+          "text": "欧洲",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2006,
+          "source": "カルシウムやカリウム",
+          "reference": "カルシウムやカリウムなどの元素は金属とさ",
+          "text": "钙和钾",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1662,
+          "source": "合計",
+          "reference": "合金とは、基本的には2種類以上の金属の混",
+          "text": "合计",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1695,
+          "source": "特に夏場",
+          "reference": "特に夏場には、オリーブオイルを塗ったパン",
+          "text": "特别是夏天",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1760,
+          "source": "モササウルス",
+          "reference": "モササウルスはその時代の頂点捕食者であっ",
+          "text": "莫萨苏尔斯",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1762,
+          "source": "この病気",
+          "reference": "この病気は豚によって運ばれ、その後、蚊を",
+          "text": "此病",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1933,
+          "source": "最後に",
+          "reference": "最後に、昆虫、げっ歯類、トカゲ、鳥といっ",
+          "text": "最后",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1823,
+          "source": "交水流研究",
+          "reference": "交通流研究とは、2点間にいる個々の運転手",
+          "text": "水流研究",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1767,
+          "source": "この原因",
+          "reference": "この現象によってほぼ24時間空が暗くなる",
+          "text": "此原因",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1770,
+          "source": "地球",
+          "reference": "地球が動いていようには感じないので、これ",
+          "text": "地球",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1851,
+          "source": "離顔流",
+          "reference": "離岸流とは、砕けて浜辺に戻ってくる引き波",
+          "text": "离颜流",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1835,
+          "source": "津波",
+          "reference": "津波警報は発令されませんでした。ジャカル",
+          "text": "海啸",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1692,
+          "source": "日本",
+          "reference": "日本の原子力庁によれば、原発内で放射性セ",
+          "text": "日本",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1883,
+          "source": "橋下",
+          "reference": "橋下の上方空間は15メートルです。201",
+          "text": "桥下",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "pilot10": {
+      "matched": 21,
+      "cues": 2,
+      "matchingNonCue": 20,
+      "details": [
+        {
+          "id": 1928,
+          "source": "待ち道は",
+          "reference": "マチュピチュは1976年の時点で30%ま",
+          "text": "等待道",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1764,
+          "source": "参列車",
+          "reference": "参列者の数が多すぎて、全員がサンピエトロ",
+          "text": "列车",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1800,
+          "source": "橋の",
+          "reference": "橋の全面開通は2017年9月の予定で、ブ",
+          "text": "桥的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1845,
+          "source": "馬車に",
+          "reference": "馬車に乗った彼らは、国王と王妃に向かって",
+          "text": "马车",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1901,
+          "source": "エアイは",
+          "reference": "AIはSF的な意味合いが強いものの、コン",
+          "text": "艾莉丝",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1857,
+          "source": "しかし",
+          "reference": "「しかし、発展段階、責任、能力を超えた義",
+          "text": "但是",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1949,
+          "source": "昆虫",
+          "reference": "昆虫学者は、この昆虫群について昆虫という",
+          "text": "昆虫",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1882,
+          "source": "科学",
+          "reference": "科学者たちは、はるか昔に彗星が地球と衝突",
+          "text": "科学",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1794,
+          "source": "文明",
+          "reference": "文明とは、共同で生活や仕事を営む人々の大",
+          "text": "文明",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1808,
+          "source": "終戦",
+          "reference": "終戦から2年でかつての同盟国は敵国同士と",
+          "text": "第二次世界大战",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1825,
+          "source": "実治に",
+          "reference": "実地に体験したければ、早めに到着して演奏",
+          "text": "实治",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1898,
+          "source": "彼ウェールスは",
+          "reference": "「彼（ウェールズ）は基本的に最初から嘘を",
+          "text": "彼威尔斯是",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1671,
+          "source": "連邦",
+          "reference": "連邦議会は2005年度から猥褻物取締法へ",
+          "text": "联邦",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1910,
+          "source": "パリジ",
+          "reference": "パリジャンは、自己中心的で横柄で失礼な人",
+          "text": "巴黎",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1801,
+          "source": "香港",
+          "reference": "香港の地平線を描いて立ち並ぶビル群は、ビ",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1669,
+          "source": "警察",
+          "reference": "警察のチャンドラ・シェカール・ソランキ総",
+          "text": "警察",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1930,
+          "source": "これ",
+          "reference": "子供と高齢者を含めた人質6名が早期に解放",
+          "text": "这个",
+          "match": false,
+          "cue": true
+        },
+        {
+          "id": 1964,
+          "source": "現在",
+          "reference": "現存することが知られている25枚のダンラ",
+          "text": "目前",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1991,
+          "source": "ヨーロッパ",
+          "reference": "ヨーロッパ史において経済的に豊かで強大な",
+          "text": "欧洲",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2006,
+          "source": "彼氏",
+          "reference": "カルシウムやカリウムなどの元素は金属とさ",
+          "text": "她的男朋友",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1662,
+          "source": "合金",
+          "reference": "合金とは、基本的には2種類以上の金属の混",
+          "text": "合金",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1695,
+          "source": "得意",
+          "reference": "特に夏場には、オリーブオイルを塗ったパン",
+          "text": "得意",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1760,
+          "source": "モササウルスは",
+          "reference": "モササウルスはその時代の頂点捕食者であっ",
+          "text": "莫萨苏尔是",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1762,
+          "source": "この病気",
+          "reference": "この病気は豚によって運ばれ、その後、蚊を",
+          "text": "此病",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1933,
+          "source": "最後",
+          "reference": "最後に、昆虫、げっ歯類、トカゲ、鳥といっ",
+          "text": "最后",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1823,
+          "source": "交通",
+          "reference": "交通流研究とは、2点間にいる個々の運転手",
+          "text": "交通",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1767,
+          "source": "この原因",
+          "reference": "この現象によってほぼ24時間空が暗くなる",
+          "text": "此原因",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1770,
+          "source": "地球",
+          "reference": "地球が動いていようには感じないので、これ",
+          "text": "地球",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1851,
+          "source": "離顔料",
+          "reference": "離岸流とは、砕けて浜辺に戻ってくる引き波",
+          "text": "离颜料",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1835,
+          "source": "津波",
+          "reference": "津波警報は発令されませんでした。ジャカル",
+          "text": "海啸",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1692,
+          "source": "日本",
+          "reference": "日本の原子力庁によれば、原発内で放射性セ",
+          "text": "日本",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1883,
+          "source": "橋下",
+          "reference": "橋下の上方空間は15メートルです。201",
+          "text": "桥下",
+          "match": true,
+          "cue": false
+        }
+      ]
+    }
+  },
+  "2B": {
+    "seven": {
+      "matched": 22,
+      "cues": 1,
+      "matchingNonCue": 21,
+      "details": [
+        {
+          "id": 1928,
+          "source": "待ち道は",
+          "reference": "マチュピチュは1976年の時点で30%ま",
+          "text": "等待的街道",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1764,
+          "source": "散列",
+          "reference": "参列者の数が多すぎて、全員がサンピエトロ",
+          "text": "散列",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1800,
+          "source": "橋の全面回数は",
+          "reference": "橋の全面開通は2017年9月の予定で、ブ",
+          "text": "桥的全面回测",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1845,
+          "source": "馬車に",
+          "reference": "馬車に乗った彼らは、国王と王妃に向かって",
+          "text": "马车",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1901,
+          "source": "エアイは",
+          "reference": "AIはSF的な意味合いが強いものの、コン",
+          "text": "艾伊",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1857,
+          "source": "しかし",
+          "reference": "「しかし、発展段階、責任、能力を超えた義",
+          "text": "但是",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1949,
+          "source": "昆虫",
+          "reference": "昆虫学者は、この昆虫群について昆虫という",
+          "text": "昆虫",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1882,
+          "source": "科学",
+          "reference": "科学者たちは、はるか昔に彗星が地球と衝突",
+          "text": "科学",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1794,
+          "source": "文明",
+          "reference": "文明とは、共同で生活や仕事を営む人々の大",
+          "text": "文明",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1808,
+          "source": "終戦",
+          "reference": "終戦から2年でかつての同盟国は敵国同士と",
+          "text": "抗日战争",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1825,
+          "source": "実治に",
+          "reference": "実地に体験したければ、早めに到着して演奏",
+          "text": "实治",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1898,
+          "source": "彼ウェールスは基本的に最初から嘘をついていました",
+          "reference": "「彼（ウェールズ）は基本的に最初から嘘を",
+          "text": "他威尔斯基本上从一开始就一直在",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1671,
+          "source": "連邦",
+          "reference": "連邦議会は2005年度から猥褻物取締法へ",
+          "text": "联邦",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1910,
+          "source": "パリジャンは",
+          "reference": "パリジャンは、自己中心的で横柄で失礼な人",
+          "text": "巴黎让",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1801,
+          "source": "香港",
+          "reference": "香港の地平線を描いて立ち並ぶビル群は、ビ",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1669,
+          "source": "警察",
+          "reference": "警察のチャンドラ・シェカール・ソランキ総",
+          "text": "警察",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1930,
+          "source": "子どもと高齢者を",
+          "reference": "子供と高齢者を含めた人質6名が早期に解放",
+          "text": "儿童与老年人",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1964,
+          "source": "現存",
+          "reference": "現存することが知られている25枚のダンラ",
+          "text": "现存",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1991,
+          "source": "ヨーロッパ",
+          "reference": "ヨーロッパ史において経済的に豊かで強大な",
+          "text": "欧洲",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2006,
+          "source": "カルシウムやカリウムなどの原素は",
+          "reference": "カルシウムやカリウムなどの元素は金属とさ",
+          "text": "钙和钾等元素",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1662,
+          "source": "合金",
+          "reference": "合金とは、基本的には2種類以上の金属の混",
+          "text": "合金",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1695,
+          "source": "特に夏場",
+          "reference": "特に夏場には、オリーブオイルを塗ったパン",
+          "text": "特别是夏季",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1760,
+          "source": "モササウルスは",
+          "reference": "モササウルスはその時代の頂点捕食者であっ",
+          "text": "莫索维龙",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1762,
+          "source": "この病気",
+          "reference": "この病気は豚によって運ばれ、その後、蚊を",
+          "text": "这个病",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1933,
+          "source": "最後に",
+          "reference": "最後に、昆虫、げっ歯類、トカゲ、鳥といっ",
+          "text": "最后",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1823,
+          "source": "交水流",
+          "reference": "交通流研究とは、2点間にいる個々の運転手",
+          "text": "交水流",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1767,
+          "source": "この現象",
+          "reference": "この現象によってほぼ24時間空が暗くなる",
+          "text": "这个现象",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1770,
+          "source": "地球",
+          "reference": "地球が動いていようには感じないので、これ",
+          "text": "地球",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1851,
+          "source": "離顔流とは砕けてハメペに",
+          "reference": "離岸流とは、砕けて浜辺に戻ってくる引き波",
+          "text": "离颜流是碎掉后拼合的",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1835,
+          "source": "津波",
+          "reference": "津波警報は発令されませんでした。ジャカル",
+          "text": "海啸",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1692,
+          "source": "日本",
+          "reference": "日本の原子力庁によれば、原発内で放射性セ",
+          "text": "日本",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1883,
+          "source": "橋下",
+          "reference": "橋下の上方空間は15メートルです。201",
+          "text": "桥下",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "eight": {
+      "matched": 23,
+      "cues": 1,
+      "matchingNonCue": 22,
+      "details": [
+        {
+          "id": 1928,
+          "source": "待ちピは",
+          "reference": "マチュピチュは1976年の時点で30%ま",
+          "text": "等待的\"P\"",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1764,
+          "source": "参列車",
+          "reference": "参列者の数が多すぎて、全員がサンピエトロ",
+          "text": "参车列",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1800,
+          "source": "橋の全面回数は",
+          "reference": "橋の全面開通は2017年9月の予定で、ブ",
+          "text": "桥的全面回测",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1845,
+          "source": "馬車",
+          "reference": "馬車に乗った彼らは、国王と王妃に向かって",
+          "text": "马车",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1901,
+          "source": "エアイは",
+          "reference": "AIはSF的な意味合いが強いものの、コン",
+          "text": "艾伊",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1857,
+          "source": "しかし",
+          "reference": "「しかし、発展段階、責任、能力を超えた義",
+          "text": "但是",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1949,
+          "source": "昆虫",
+          "reference": "昆虫学者は、この昆虫群について昆虫という",
+          "text": "昆虫",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1882,
+          "source": "科学",
+          "reference": "科学者たちは、はるか昔に彗星が地球と衝突",
+          "text": "科学",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1794,
+          "source": "文明",
+          "reference": "文明とは、共同で生活や仕事を営む人々の大",
+          "text": "文明",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1808,
+          "source": "終戦",
+          "reference": "終戦から2年でかつての同盟国は敵国同士と",
+          "text": "抗日战争",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1825,
+          "source": "実治に",
+          "reference": "実地に体験したければ、早めに到着して演奏",
+          "text": "实治",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1898,
+          "source": "彼ウェールスは基本的に最初から嘘をついていました",
+          "reference": "「彼（ウェールズ）は基本的に最初から嘘を",
+          "text": "他威尔斯基本上从一开始就一直在",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1671,
+          "source": "連邦",
+          "reference": "連邦議会は2005年度から猥褻物取締法へ",
+          "text": "联邦",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1910,
+          "source": "パリジャんは",
+          "reference": "パリジャンは、自己中心的で横柄で失礼な人",
+          "text": "巴黎丸",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1801,
+          "source": "香港",
+          "reference": "香港の地平線を描いて立ち並ぶビル群は、ビ",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1669,
+          "source": "警察",
+          "reference": "警察のチャンドラ・シェカール・ソランキ総",
+          "text": "警察",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1930,
+          "source": "子供",
+          "reference": "子供と高齢者を含めた人質6名が早期に解放",
+          "text": "孩子",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1964,
+          "source": "現存",
+          "reference": "現存することが知られている25枚のダンラ",
+          "text": "现存",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1991,
+          "source": "ヨーロッパ",
+          "reference": "ヨーロッパ史において経済的に豊かで強大な",
+          "text": "欧洲",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2006,
+          "source": "カルシウムやカリウム",
+          "reference": "カルシウムやカリウムなどの元素は金属とさ",
+          "text": "钙和钾",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1662,
+          "source": "合金",
+          "reference": "合金とは、基本的には2種類以上の金属の混",
+          "text": "合金",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1695,
+          "source": "特に夏場",
+          "reference": "特に夏場には、オリーブオイルを塗ったパン",
+          "text": "特别是夏季",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1760,
+          "source": "モササウルス",
+          "reference": "モササウルスはその時代の頂点捕食者であっ",
+          "text": "莫索维龙",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1762,
+          "source": "この病気",
+          "reference": "この病気は豚によって運ばれ、その後、蚊を",
+          "text": "这个病",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1933,
+          "source": "最後に",
+          "reference": "最後に、昆虫、げっ歯類、トカゲ、鳥といっ",
+          "text": "最后",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1823,
+          "source": "交水流研究",
+          "reference": "交通流研究とは、2点間にいる個々の運転手",
+          "text": "交水流研究",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1767,
+          "source": "この現象",
+          "reference": "この現象によってほぼ24時間空が暗くなる",
+          "text": "这个现象",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1770,
+          "source": "地球",
+          "reference": "地球が動いていようには感じないので、これ",
+          "text": "地球",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1851,
+          "source": "離顔流",
+          "reference": "離岸流とは、砕けて浜辺に戻ってくる引き波",
+          "text": "离颜流",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1835,
+          "source": "津波",
+          "reference": "津波警報は発令されませんでした。ジャカル",
+          "text": "海啸",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1692,
+          "source": "日本",
+          "reference": "日本の原子力庁によれば、原発内で放射性セ",
+          "text": "日本",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1883,
+          "source": "橋下",
+          "reference": "橋下の上方空間は15メートルです。201",
+          "text": "桥下",
+          "match": true,
+          "cue": false
+        }
+      ]
+    },
+    "pilot10": {
+      "matched": 23,
+      "cues": 1,
+      "matchingNonCue": 22,
+      "details": [
+        {
+          "id": 1928,
+          "source": "マチピチは",
+          "reference": "マチュピチュは1976年の時点で30%ま",
+          "text": "马丘比丘",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1764,
+          "source": "参列車",
+          "reference": "参列者の数が多すぎて、全員がサンピエトロ",
+          "text": "参车列",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1800,
+          "source": "橋の",
+          "reference": "橋の全面開通は2017年9月の予定で、ブ",
+          "text": "桥的",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1845,
+          "source": "馬車に",
+          "reference": "馬車に乗った彼らは、国王と王妃に向かって",
+          "text": "马车",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1901,
+          "source": "エアイは",
+          "reference": "AIはSF的な意味合いが強いものの、コン",
+          "text": "艾伊",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1857,
+          "source": "しかし",
+          "reference": "「しかし、発展段階、責任、能力を超えた義",
+          "text": "但是",
+          "match": true,
+          "cue": true
+        },
+        {
+          "id": 1949,
+          "source": "昆虫",
+          "reference": "昆虫学者は、この昆虫群について昆虫という",
+          "text": "昆虫",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1882,
+          "source": "科学",
+          "reference": "科学者たちは、はるか昔に彗星が地球と衝突",
+          "text": "科学",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1794,
+          "source": "文明",
+          "reference": "文明とは、共同で生活や仕事を営む人々の大",
+          "text": "文明",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1808,
+          "source": "終戦",
+          "reference": "終戦から2年でかつての同盟国は敵国同士と",
+          "text": "抗日战争",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1825,
+          "source": "実治に",
+          "reference": "実地に体験したければ、早めに到着して演奏",
+          "text": "实治",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1898,
+          "source": "彼ウェールスは基本的に最初から嘘をついていました",
+          "reference": "「彼（ウェールズ）は基本的に最初から嘘を",
+          "text": "他威尔斯基本上从一开始就一直在",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1671,
+          "source": "連邦",
+          "reference": "連邦議会は2005年度から猥褻物取締法へ",
+          "text": "联邦",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1910,
+          "source": "パリジ",
+          "reference": "パリジャンは、自己中心的で横柄で失礼な人",
+          "text": "巴黎",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1801,
+          "source": "香港",
+          "reference": "香港の地平線を描いて立ち並ぶビル群は、ビ",
+          "text": "香港",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1669,
+          "source": "警察",
+          "reference": "警察のチャンドラ・シェカール・ソランキ総",
+          "text": "警察",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1930,
+          "source": "子供",
+          "reference": "子供と高齢者を含めた人質6名が早期に解放",
+          "text": "孩子",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1964,
+          "source": "現在",
+          "reference": "現存することが知られている25枚のダンラ",
+          "text": "目前",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1991,
+          "source": "ヨーロッパ",
+          "reference": "ヨーロッパ史において経済的に豊かで強大な",
+          "text": "欧洲",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 2006,
+          "source": "彼氏",
+          "reference": "カルシウムやカリウムなどの元素は金属とさ",
+          "text": "未婚夫",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1662,
+          "source": "合金",
+          "reference": "合金とは、基本的には2種類以上の金属の混",
+          "text": "合金",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1695,
+          "source": "特に夏場",
+          "reference": "特に夏場には、オリーブオイルを塗ったパン",
+          "text": "特别是夏季",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1760,
+          "source": "モササウルスは",
+          "reference": "モササウルスはその時代の頂点捕食者であっ",
+          "text": "莫索维龙",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1762,
+          "source": "この病気",
+          "reference": "この病気は豚によって運ばれ、その後、蚊を",
+          "text": "这个病",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1933,
+          "source": "最後",
+          "reference": "最後に、昆虫、げっ歯類、トカゲ、鳥といっ",
+          "text": "最后",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1823,
+          "source": "交通",
+          "reference": "交通流研究とは、2点間にいる個々の運転手",
+          "text": "交通",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1767,
+          "source": "この原因",
+          "reference": "この現象によってほぼ24時間空が暗くなる",
+          "text": "此原因",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1770,
+          "source": "地球",
+          "reference": "地球が動いていようには感じないので、これ",
+          "text": "地球",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1851,
+          "source": "離顔料",
+          "reference": "離岸流とは、砕けて浜辺に戻ってくる引き波",
+          "text": "离颜",
+          "match": false,
+          "cue": false
+        },
+        {
+          "id": 1835,
+          "source": "津波",
+          "reference": "津波警報は発令されませんでした。ジャカル",
+          "text": "海啸",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1692,
+          "source": "日本",
+          "reference": "日本の原子力庁によれば、原発内で放射性セ",
+          "text": "日本",
+          "match": true,
+          "cue": false
+        },
+        {
+          "id": 1883,
+          "source": "橋下",
+          "reference": "橋下の上方空間は15メートルです。201",
+          "text": "桥下",
+          "match": true,
+          "cue": false
+        }
+      ]
+    }
+  }
+}

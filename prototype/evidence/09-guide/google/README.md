@@ -1,0 +1,22 @@
+# Google 实时翻译与字幕的公开证据
+
+检索日期为 2026-12-29。Chromium 链接固定在当时 `main` 的 `ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd`。
+
+## 重译研究
+
+- Arivazhagan 等人的论文 §4.1 对每次 ASR 文本更新提取最后一句（可能未完）交给普通 NMT 重译，并替换同一句的既有译文。原文为 “On every such update, we take the last, potentially incomplete sentence”. 长篇转写可持续增长，每次请求的翻译范围由实质变化的句子决定。[论文 PDF，§4.1](https://arxiv.org/pdf/1912.03393#page=3)
+- §4.2 给仍沿用旧译文前缀的 beam 加上一轮输出的概率偏置，首次分歧后停止施加偏置。§4.3 的 `mask-k` 只对未完成句隐藏译文末尾 `k` 个模型 token，句完则放开。“After the first point of divergence, no bias is applied” 和 “The masking is only applied if the current source (and therefore the target) are prefixes and not yet completed sentences.”. [论文 PDF，§4.2–4.3](https://arxiv.org/pdf/1912.03393#page=3)
+- 英→德 TED 实验的基线 BLEU 20.40、稳定译文滞后 4.13 s、归一化擦除 NE 2.11。两种策略组合后是 20.17、4.11 s、0.12。单用 `mask-k` 时滞后 5.98 s、NE 0.53。NE 按最长公共前缀计算每次移除的尾部 token 总数，再除以最终译文 token 数。TL 衡量稳定结果相对口语的滞后。这些数据适用于论文实验设置，产品字幕首显延迟仍需实测。[论文 PDF，§3.2–3.3](https://arxiv.org/pdf/1912.03393#page=2) · [表 2](https://arxiv.org/pdf/1912.03393#page=4)
+
+## Chromium Live Translate 源码
+
+- 同一字幕宿主同时只处理一笔在途翻译。等待响应时，以新 ASR 结果覆盖队尾 partial，保留已排队的 final。“Replace partial result with the latest or queue if final.” 回调按队列取下一项并绕过节流。翻译缓存按句分割，复用连续命中的译文头部，对首个未命中起的剩余文本发起翻译。仅当源译两侧句数相同且多于一句时缓存末句之前的对应译文，部分文字系统组合另有缓存例外。[排队](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/chrome/browser/accessibility/live_caption/live_caption_speech_recognition_host.cc#L267-L292) · [回调与例外](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/chrome/browser/accessibility/live_caption/live_caption_speech_recognition_host.cc#L392-L430) · [按句缓存](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/components/live_caption/translation_util.cc#L98-L159)
+- 显示前的 `GreedyTextStabilizer` 在主干默认启用。它按文本位置累计历史 token 频数，取每位置达到门槛且属于众数的连续前缀。partial 下保留的前缀 token 数不会回退，等长文本仍可能修正。final 原样显示并清空历史。另有用空白向前数并裁去尾词的 `WaitK` 实现，主干默认关闭。[显示入口](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/chrome/browser/accessibility/live_caption/live_caption_speech_recognition_host.cc#L468-L509) · [稳定器](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/components/live_caption/greedy_text_stabilizer.cc#L30-L105) · [默认开关](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/media/base/media_switches.cc#L752-L759)
+- 可选时间门控在主干默认关闭。开启时对未完句防抖，参数预设为 500 ms 防抖、首条累计至多 800 ms 等待。final、空文本（可用缓存直接显示）或指定句尾标点即时通过。符合语言及服务条件时可走端侧路径，端侧失败可回退 Google API。主干源码体现实现及编译默认，当前 Chrome 稳定版的发布配置、实测耗时以及两个翻译后端的内部解码策略仍待验证。[即时规则](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/chrome/browser/accessibility/live_caption/live_caption_speech_recognition_host.cc#L102-L121) · [防抖调度](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/chrome/browser/accessibility/live_caption/live_caption_speech_recognition_host.cc#L210-L256) · [时间参数](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/components/live_caption/features.h#L21-L31) · [默认开关](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/components/live_caption/features.cc#L11-L20) · [端云路由](https://github.com/chromium/chromium/blob/ccf9ac0fe2e83ee318d029c75ae53f9f5f6c66dd/components/live_caption/live_translate_controller.cc#L89-L140)
+
+## Google Translate 产品
+
+- 2020-03-17 Android Transcribe 发布博文确认外语语音在讲话过程中显示译文，当时推荐安静环境、单人讲话。2025-08-26 Live Translate 公告确认双向会话支持 “audio and on-screen translations”。两份产品公告没有披露显示稳定策略，现有材料不足以确认 Google Translate 客户端沿用该论文的解码偏置或 Chromium 的显示逻辑。[2020 Transcribe](https://blog.google/products-and-platforms/products/translate/transcribe-speech/) · [2025 Live Translate](https://blog.google/products-and-platforms/products/translate/language-learning-live-translate/)
+- 2025-12-12 耳机 Live Translate 公告披露原生语音到语音翻译。2026-12-02 Gemini 4 Live Translate 工程公告披露跨 12 个语言对、1500 个片段的自动评测，称音频译文初次启动等待从超过 3 秒降到 2 秒以内，并区分起播 `Start Offset` 和持续词级滞后 `S2S YAAL`。该数字对应官方语音到语音评测。该公告另述 0.39 秒启动延迟，适用于 Gemini 4 Live 会话模型。Google Translate 字幕首显与反复改写仍无公开实测数字可据此引用。[2025 耳机翻译](https://blog.google/products-and-platforms/products/search/gemini-capabilities-translation-upgrades/) · [2026 模型工程公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)
+
+Google Research 域名与 Chrome 帮助中心请求 `curl` 退出码 28，改以作者的 arXiv 原文与固定版本的 Chromium 源码为依据。产品公告可从 Google Translate 的官方主题 RSS 核对。[官方 RSS](https://blog.google/products-and-platforms/products/translate/rss/)

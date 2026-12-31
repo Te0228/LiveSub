@@ -1,0 +1,3610 @@
+{
+  "1/1": {
+    "first": {
+      "n": 48,
+      "p50": 296,
+      "p95": 456
+    },
+    "stable": {
+      "n": 39,
+      "p50": 408,
+      "p95": 1864
+    },
+    "early": 4,
+    "correct": 65928,
+    "wrong": 15992,
+    "hides": 0,
+    "changes": 111,
+    "details": [
+      {
+        "id": 1889,
+        "first": 344,
+        "stable": 664,
+        "correct": 1336,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1784,
+        "first": 360,
+        "stable": 360,
+        "correct": 1640,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": -1240,
+        "stable": 840,
+        "correct": 1320,
+        "wrong": 680,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1978,
+        "first": 280,
+        "stable": 760,
+        "correct": 1320,
+        "wrong": 400,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1803,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 168,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1817,
+        "first": 264,
+        "stable": 264,
+        "correct": 1736,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 264,
+        "stable": 264,
+        "correct": 1736,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": -248,
+        "stable": 152,
+        "correct": 1848,
+        "wrong": 152,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1664,
+        "first": -1240,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 440,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1766,
+        "first": 360,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1956,
+        "first": 328,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 80,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1820,
+        "first": 360,
+        "stable": 360,
+        "correct": 1640,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 440,
+        "stable": null,
+        "correct": 1360,
+        "wrong": 200,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1792,
+        "first": 120,
+        "stable": 120,
+        "correct": 1880,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 120,
+        "stable": 120,
+        "correct": 1880,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 168,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1809,
+        "first": 456,
+        "stable": 616,
+        "correct": 1464,
+        "wrong": 80,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1844,
+        "first": 376,
+        "stable": 856,
+        "correct": 1304,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1904,
+        "first": 248,
+        "stable": 248,
+        "correct": 1752,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 328,
+        "stable": 888,
+        "correct": 1512,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1665,
+        "first": 456,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1544,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1690,
+        "first": -1816,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 424,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1941,
+        "first": 216,
+        "stable": 216,
+        "correct": 1784,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 632,
+        "stable": null,
+        "correct": 720,
+        "wrong": 648,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1707,
+        "first": 232,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 248,
+        "stable": 248,
+        "correct": 1752,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 280,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1720,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1782,
+        "first": 216,
+        "stable": 216,
+        "correct": 1784,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 424,
+        "stable": null,
+        "correct": 1120,
+        "wrong": 456,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1972,
+        "first": 296,
+        "stable": null,
+        "correct": 400,
+        "wrong": 1304,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1920,
+        "first": 296,
+        "stable": 1576,
+        "correct": 984,
+        "wrong": 720,
+        "hides": 0,
+        "changes": 11
+      },
+      {
+        "id": 1799,
+        "first": 264,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 80,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1838,
+        "first": 280,
+        "stable": null,
+        "correct": 640,
+        "wrong": 1080,
+        "hides": 0,
+        "changes": 16
+      },
+      {
+        "id": 1954,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 376,
+        "stable": 616,
+        "correct": 1384,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1953,
+        "first": 152,
+        "stable": 1992,
+        "correct": 808,
+        "wrong": 1040,
+        "hides": 0,
+        "changes": 12
+      },
+      {
+        "id": 1871,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 376,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1624,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1854,
+        "first": 440,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1903,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 424,
+        "stable": 1864,
+        "correct": 1416,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1993,
+        "first": 216,
+        "stable": 616,
+        "correct": 1384,
+        "wrong": 400,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1735,
+        "first": 264,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1680,
+        "first": 408,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 600,
+        "stable": null,
+        "correct": 640,
+        "wrong": 760,
+        "hides": 0,
+        "changes": 5
+      }
+    ]
+  },
+  "2/2": {
+    "first": {
+      "n": 48,
+      "p50": 456,
+      "p95": 840
+    },
+    "stable": {
+      "n": 41,
+      "p50": 488,
+      "p95": 936
+    },
+    "early": 1,
+    "correct": 63208,
+    "wrong": 10576,
+    "hides": 0,
+    "changes": 26,
+    "details": [
+      {
+        "id": 1889,
+        "first": 424,
+        "stable": 744,
+        "correct": 1256,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1784,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": -1160,
+        "stable": 920,
+        "correct": 1240,
+        "wrong": 760,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1978,
+        "first": 840,
+        "stable": 840,
+        "correct": 1160,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1803,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 248,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1817,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": 232,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1664,
+        "first": 280,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1766,
+        "first": 600,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1956,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1820,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 520,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1792,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 248,
+        "stable": 568,
+        "correct": 1432,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1809,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1844,
+        "first": 616,
+        "stable": 936,
+        "correct": 1064,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1904,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1665,
+        "first": 536,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1464,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1690,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1941,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 520,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 872,
+        "stable": null,
+        "correct": 880,
+        "wrong": 248,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1707,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 520,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1480,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1782,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 664,
+        "stable": null,
+        "correct": 1040,
+        "wrong": 296,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1972,
+        "first": 376,
+        "stable": null,
+        "correct": 240,
+        "wrong": 1384,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1920,
+        "first": 856,
+        "stable": 856,
+        "correct": 1144,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1799,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1838,
+        "first": 520,
+        "stable": 1880,
+        "correct": 920,
+        "wrong": 560,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1954,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1953,
+        "first": 552,
+        "stable": 1592,
+        "correct": 808,
+        "wrong": 640,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1871,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 456,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1544,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1854,
+        "first": 680,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1903,
+        "first": 280,
+        "stable": 280,
+        "correct": 1720,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1993,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1735,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1680,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 680,
+        "stable": null,
+        "correct": 640,
+        "wrong": 680,
+        "hides": 0,
+        "changes": 2
+      }
+    ]
+  },
+  "3/3": {
+    "first": {
+      "n": 47,
+      "p50": 584,
+      "p95": 1016
+    },
+    "stable": {
+      "n": 39,
+      "p50": 568,
+      "p95": 1000
+    },
+    "early": 0,
+    "correct": 57960,
+    "wrong": 7024,
+    "hides": 0,
+    "changes": 5,
+    "details": [
+      {
+        "id": 1889,
+        "first": 824,
+        "stable": 824,
+        "correct": 1176,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1784,
+        "first": 520,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": 1000,
+        "stable": 1000,
+        "correct": 1000,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1978,
+        "first": 920,
+        "stable": 920,
+        "correct": 1080,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1803,
+        "first": 472,
+        "stable": 472,
+        "correct": 1528,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1817,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1664,
+        "first": 600,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1766,
+        "first": 680,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1956,
+        "first": 568,
+        "stable": 568,
+        "correct": 1432,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1820,
+        "first": 520,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 760,
+        "stable": 760,
+        "correct": 1240,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1792,
+        "first": 280,
+        "stable": 280,
+        "correct": 1720,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 280,
+        "stable": 280,
+        "correct": 1720,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 584,
+        "stable": 584,
+        "correct": 1416,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 648,
+        "stable": 648,
+        "correct": 1352,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1809,
+        "first": 776,
+        "stable": 776,
+        "correct": 1224,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1844,
+        "first": 1016,
+        "stable": 1016,
+        "correct": 984,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1904,
+        "first": 408,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 568,
+        "stable": 568,
+        "correct": 1432,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1665,
+        "first": 776,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1224,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1690,
+        "first": 584,
+        "stable": 584,
+        "correct": 1416,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1941,
+        "first": 376,
+        "stable": 376,
+        "correct": 1624,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 600,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 1112,
+        "stable": null,
+        "correct": 880,
+        "wrong": 8,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1707,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 408,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 600,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1400,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1782,
+        "first": 376,
+        "stable": 376,
+        "correct": 1624,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 984,
+        "stable": null,
+        "correct": 800,
+        "wrong": 216,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1972,
+        "first": 696,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1304,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1920,
+        "first": 936,
+        "stable": 936,
+        "correct": 1064,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1799,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1838,
+        "first": null,
+        "stable": null,
+        "correct": 0,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1954,
+        "first": 472,
+        "stable": 472,
+        "correct": 1528,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 776,
+        "stable": 776,
+        "correct": 1224,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1953,
+        "first": 632,
+        "stable": null,
+        "correct": 240,
+        "wrong": 1128,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1871,
+        "first": 472,
+        "stable": 472,
+        "correct": 1528,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 536,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1464,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1854,
+        "first": 760,
+        "stable": 760,
+        "correct": 1240,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1903,
+        "first": 360,
+        "stable": 360,
+        "correct": 1640,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 584,
+        "stable": 584,
+        "correct": 1416,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1993,
+        "first": 776,
+        "stable": 776,
+        "correct": 1224,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1735,
+        "first": 584,
+        "stable": 584,
+        "correct": 1416,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1680,
+        "first": 568,
+        "stable": 568,
+        "correct": 1432,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 1080,
+        "stable": null,
+        "correct": 640,
+        "wrong": 280,
+        "hides": 0,
+        "changes": 1
+      }
+    ]
+  },
+  "2/1": {
+    "first": {
+      "n": 48,
+      "p50": 456,
+      "p95": 840
+    },
+    "stable": {
+      "n": 39,
+      "p50": 488,
+      "p95": 1864
+    },
+    "early": 1,
+    "correct": 62728,
+    "wrong": 11056,
+    "hides": 0,
+    "changes": 72,
+    "details": [
+      {
+        "id": 1889,
+        "first": 424,
+        "stable": 664,
+        "correct": 1336,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1784,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": -1160,
+        "stable": 840,
+        "correct": 1320,
+        "wrong": 680,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1978,
+        "first": 840,
+        "stable": 840,
+        "correct": 1160,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1803,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 248,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 80,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1817,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": 232,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1664,
+        "first": 280,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1766,
+        "first": 600,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1956,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1820,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 520,
+        "stable": null,
+        "correct": 1360,
+        "wrong": 120,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1792,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 248,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1809,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1844,
+        "first": 616,
+        "stable": 856,
+        "correct": 1224,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1904,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 488,
+        "stable": 888,
+        "correct": 1432,
+        "wrong": 80,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1665,
+        "first": 536,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1464,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1690,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1941,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 520,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 872,
+        "stable": null,
+        "correct": 720,
+        "wrong": 408,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1707,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 520,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1480,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1782,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 664,
+        "stable": null,
+        "correct": 880,
+        "wrong": 456,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1972,
+        "first": 376,
+        "stable": null,
+        "correct": 320,
+        "wrong": 1304,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1920,
+        "first": 856,
+        "stable": 1576,
+        "correct": 904,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1799,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1838,
+        "first": 520,
+        "stable": null,
+        "correct": 640,
+        "wrong": 840,
+        "hides": 0,
+        "changes": 14
+      },
+      {
+        "id": 1954,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1953,
+        "first": 552,
+        "stable": 1992,
+        "correct": 728,
+        "wrong": 720,
+        "hides": 0,
+        "changes": 10
+      },
+      {
+        "id": 1871,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 456,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1544,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1854,
+        "first": 680,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1903,
+        "first": 280,
+        "stable": 280,
+        "correct": 1720,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 504,
+        "stable": 1864,
+        "correct": 1336,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1993,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1735,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1680,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 680,
+        "stable": null,
+        "correct": 640,
+        "wrong": 680,
+        "hides": 0,
+        "changes": 5
+      }
+    ]
+  },
+  "1/2": {
+    "first": {
+      "n": 48,
+      "p50": 296,
+      "p95": 456
+    },
+    "stable": {
+      "n": 41,
+      "p50": 424,
+      "p95": 936
+    },
+    "early": 4,
+    "correct": 65288,
+    "wrong": 16632,
+    "hides": 0,
+    "changes": 42,
+    "details": [
+      {
+        "id": 1889,
+        "first": 344,
+        "stable": 744,
+        "correct": 1256,
+        "wrong": 400,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1784,
+        "first": 360,
+        "stable": 360,
+        "correct": 1640,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": -1240,
+        "stable": 920,
+        "correct": 1240,
+        "wrong": 760,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1978,
+        "first": 280,
+        "stable": 840,
+        "correct": 1160,
+        "wrong": 560,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1803,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 168,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1817,
+        "first": 264,
+        "stable": 264,
+        "correct": 1736,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 264,
+        "stable": 264,
+        "correct": 1736,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": -248,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 232,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1664,
+        "first": -1240,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 520,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1766,
+        "first": 360,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1956,
+        "first": 328,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1820,
+        "first": 360,
+        "stable": 360,
+        "correct": 1640,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 440,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1792,
+        "first": 120,
+        "stable": 120,
+        "correct": 1880,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 120,
+        "stable": 120,
+        "correct": 1880,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 168,
+        "stable": 568,
+        "correct": 1432,
+        "wrong": 400,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1809,
+        "first": 456,
+        "stable": 456,
+        "correct": 1544,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1844,
+        "first": 376,
+        "stable": 936,
+        "correct": 1064,
+        "wrong": 560,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1904,
+        "first": 248,
+        "stable": 248,
+        "correct": 1752,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 328,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1665,
+        "first": 456,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1544,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1690,
+        "first": -1816,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 504,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1941,
+        "first": 216,
+        "stable": 216,
+        "correct": 1784,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 632,
+        "stable": null,
+        "correct": 880,
+        "wrong": 488,
+        "hides": 0,
+        "changes": 3
+      },
+      {
+        "id": 1707,
+        "first": 232,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 248,
+        "stable": 248,
+        "correct": 1752,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 280,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1720,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1782,
+        "first": 216,
+        "stable": 216,
+        "correct": 1784,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 424,
+        "stable": null,
+        "correct": 1280,
+        "wrong": 296,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1972,
+        "first": 296,
+        "stable": null,
+        "correct": 320,
+        "wrong": 1384,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1920,
+        "first": 296,
+        "stable": 856,
+        "correct": 1144,
+        "wrong": 560,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1799,
+        "first": 264,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1838,
+        "first": 280,
+        "stable": 1880,
+        "correct": 920,
+        "wrong": 800,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1954,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 376,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1953,
+        "first": 152,
+        "stable": 1592,
+        "correct": 808,
+        "wrong": 1040,
+        "hides": 0,
+        "changes": 5
+      },
+      {
+        "id": 1871,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 376,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1624,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1854,
+        "first": 440,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1903,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1993,
+        "first": 216,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 480,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1735,
+        "first": 264,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 240,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1680,
+        "first": 408,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 600,
+        "stable": null,
+        "correct": 640,
+        "wrong": 760,
+        "hides": 0,
+        "changes": 2
+      }
+    ]
+  },
+  "2/锁定": {
+    "first": {
+      "n": 48,
+      "p50": 456,
+      "p95": 840
+    },
+    "stable": {
+      "n": 35,
+      "p50": 440,
+      "p95": 840
+    },
+    "early": 1,
+    "correct": 53704,
+    "wrong": 20080,
+    "hides": 0,
+    "changes": 0,
+    "details": [
+      {
+        "id": 1889,
+        "first": 424,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1576,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1784,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": -1160,
+        "stable": null,
+        "correct": 0,
+        "wrong": 2000,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1978,
+        "first": 840,
+        "stable": 840,
+        "correct": 1160,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1803,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 248,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1752,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1817,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": 232,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1664,
+        "first": 280,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1720,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1766,
+        "first": 600,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1956,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1820,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 520,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1480,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1792,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 248,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1752,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1809,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1844,
+        "first": 616,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1384,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1904,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1665,
+        "first": 536,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1464,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1690,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1941,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 520,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 872,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1128,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1707,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 520,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1480,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1782,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 664,
+        "stable": 664,
+        "correct": 1336,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1972,
+        "first": 376,
+        "stable": 376,
+        "correct": 1624,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1920,
+        "first": 856,
+        "stable": 856,
+        "correct": 1144,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1799,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1838,
+        "first": 520,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1480,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1954,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1953,
+        "first": 552,
+        "stable": 552,
+        "correct": 1448,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1871,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 456,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1544,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1854,
+        "first": 680,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1903,
+        "first": 280,
+        "stable": 280,
+        "correct": 1720,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1993,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1735,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1680,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 680,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1320,
+        "hides": 0,
+        "changes": 0
+      }
+    ]
+  },
+  "2/2 · 一次冲突撤回": {
+    "first": {
+      "n": 48,
+      "p50": 456,
+      "p95": 840
+    },
+    "stable": {
+      "n": 38,
+      "p50": 488,
+      "p95": 1656
+    },
+    "early": 1,
+    "correct": 60240,
+    "wrong": 7496,
+    "hides": 39,
+    "changes": 75,
+    "details": [
+      {
+        "id": 1889,
+        "first": 424,
+        "stable": 744,
+        "correct": 1256,
+        "wrong": 80,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1784,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": -1160,
+        "stable": 920,
+        "correct": 1160,
+        "wrong": 80,
+        "hides": 3,
+        "changes": 6
+      },
+      {
+        "id": 1978,
+        "first": 840,
+        "stable": 840,
+        "correct": 1160,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1803,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 248,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 80,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1817,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": 232,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1664,
+        "first": 280,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 80,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1766,
+        "first": 600,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1956,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1820,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 520,
+        "stable": null,
+        "correct": 1280,
+        "wrong": 80,
+        "hides": 2,
+        "changes": 3
+      },
+      {
+        "id": 1792,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 248,
+        "stable": 568,
+        "correct": 1432,
+        "wrong": 160,
+        "hides": 2,
+        "changes": 4
+      },
+      {
+        "id": 1809,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1844,
+        "first": 616,
+        "stable": 936,
+        "correct": 1064,
+        "wrong": 80,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1904,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 488,
+        "stable": 968,
+        "correct": 1352,
+        "wrong": 0,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1665,
+        "first": 536,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1384,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1690,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1941,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 520,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 872,
+        "stable": null,
+        "correct": 640,
+        "wrong": 168,
+        "hides": 2,
+        "changes": 4
+      },
+      {
+        "id": 1707,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 520,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1480,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1782,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 664,
+        "stable": null,
+        "correct": 800,
+        "wrong": 296,
+        "hides": 2,
+        "changes": 4
+      },
+      {
+        "id": 1972,
+        "first": 376,
+        "stable": null,
+        "correct": 80,
+        "wrong": 1064,
+        "hides": 3,
+        "changes": 6
+      },
+      {
+        "id": 1920,
+        "first": 856,
+        "stable": 1656,
+        "correct": 744,
+        "wrong": 0,
+        "hides": 2,
+        "changes": 4
+      },
+      {
+        "id": 1799,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1838,
+        "first": 520,
+        "stable": null,
+        "correct": 160,
+        "wrong": 240,
+        "hides": 5,
+        "changes": 9
+      },
+      {
+        "id": 1954,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1953,
+        "first": 552,
+        "stable": null,
+        "correct": 400,
+        "wrong": 320,
+        "hides": 7,
+        "changes": 13
+      },
+      {
+        "id": 1871,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 456,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1464,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1854,
+        "first": 680,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1903,
+        "first": 280,
+        "stable": 280,
+        "correct": 1720,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 504,
+        "stable": 1944,
+        "correct": 1176,
+        "wrong": 0,
+        "hides": 2,
+        "changes": 4
+      },
+      {
+        "id": 1993,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1735,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1680,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 680,
+        "stable": null,
+        "correct": 480,
+        "wrong": 440,
+        "hides": 2,
+        "changes": 4
+      }
+    ]
+  },
+  "2/2 · 两次冲突撤回": {
+    "first": {
+      "n": 48,
+      "p50": 456,
+      "p95": 840
+    },
+    "stable": {
+      "n": 41,
+      "p50": 488,
+      "p95": 1416
+    },
+    "early": 1,
+    "correct": 62248,
+    "wrong": 9496,
+    "hides": 10,
+    "changes": 37,
+    "details": [
+      {
+        "id": 1889,
+        "first": 424,
+        "stable": 744,
+        "correct": 1256,
+        "wrong": 160,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1784,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1986,
+        "first": -1160,
+        "stable": 920,
+        "correct": 1240,
+        "wrong": 160,
+        "hides": 1,
+        "changes": 4
+      },
+      {
+        "id": 1978,
+        "first": 840,
+        "stable": 840,
+        "correct": 1160,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1803,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1739,
+        "first": 248,
+        "stable": 408,
+        "correct": 1592,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1817,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1775,
+        "first": 344,
+        "stable": 344,
+        "correct": 1656,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1686,
+        "first": 232,
+        "stable": 232,
+        "correct": 1768,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1664,
+        "first": 280,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 160,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1766,
+        "first": 600,
+        "stable": 600,
+        "correct": 1400,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1956,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1820,
+        "first": 440,
+        "stable": 440,
+        "correct": 1560,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1914,
+        "first": 520,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 160,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1792,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1973,
+        "first": 200,
+        "stable": 200,
+        "correct": 1800,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1875,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1985,
+        "first": 248,
+        "stable": 568,
+        "correct": 1432,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 2
+      },
+      {
+        "id": 1809,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1844,
+        "first": 616,
+        "stable": 936,
+        "correct": 1064,
+        "wrong": 320,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1904,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1779,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1665,
+        "first": 536,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1464,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1690,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1941,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1829,
+        "first": 520,
+        "stable": 520,
+        "correct": 1480,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1795,
+        "first": 872,
+        "stable": null,
+        "correct": 720,
+        "wrong": 248,
+        "hides": 1,
+        "changes": 3
+      },
+      {
+        "id": 1707,
+        "first": 312,
+        "stable": 312,
+        "correct": 1688,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1776,
+        "first": 328,
+        "stable": 328,
+        "correct": 1672,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1749,
+        "first": 520,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1480,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1782,
+        "first": 296,
+        "stable": 296,
+        "correct": 1704,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1765,
+        "first": 664,
+        "stable": null,
+        "correct": 1040,
+        "wrong": 296,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1972,
+        "first": 376,
+        "stable": null,
+        "correct": 160,
+        "wrong": 1384,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1920,
+        "first": 856,
+        "stable": 1416,
+        "correct": 984,
+        "wrong": 0,
+        "hides": 1,
+        "changes": 2
+      },
+      {
+        "id": 1799,
+        "first": 424,
+        "stable": 424,
+        "correct": 1576,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1838,
+        "first": 520,
+        "stable": 1880,
+        "correct": 440,
+        "wrong": 480,
+        "hides": 2,
+        "changes": 6
+      },
+      {
+        "id": 1954,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1967,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1953,
+        "first": 552,
+        "stable": 1592,
+        "correct": 808,
+        "wrong": 640,
+        "hides": 0,
+        "changes": 4
+      },
+      {
+        "id": 1871,
+        "first": 392,
+        "stable": 392,
+        "correct": 1608,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1976,
+        "first": 456,
+        "stable": null,
+        "correct": 0,
+        "wrong": 1544,
+        "hides": 0,
+        "changes": 1
+      },
+      {
+        "id": 1854,
+        "first": 680,
+        "stable": 680,
+        "correct": 1320,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1903,
+        "first": 280,
+        "stable": 280,
+        "correct": 1720,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1877,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1993,
+        "first": 696,
+        "stable": 696,
+        "correct": 1304,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1735,
+        "first": 504,
+        "stable": 504,
+        "correct": 1496,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1680,
+        "first": 488,
+        "stable": 488,
+        "correct": 1512,
+        "wrong": 0,
+        "hides": 0,
+        "changes": 0
+      },
+      {
+        "id": 1705,
+        "first": 680,
+        "stable": null,
+        "correct": 560,
+        "wrong": 520,
+        "hides": 2,
+        "changes": 4
+      }
+    ]
+  }
+}

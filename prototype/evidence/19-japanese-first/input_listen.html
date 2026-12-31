@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LiveSub · 日语原稿和识别稿对照</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f7f6f2;color:#182c2a;margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+main{max-width:1080px;margin:auto;padding:28px 28px 44px}
+header,.bar,.examples,.side h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid #ccd4cc;padding-bottom:16px}
+header strong{display:flex;gap:10px;align-items:center;font-size:20px;letter-spacing:-.4px}
+svg{color:#187963} small,footer,.meta,#status{color:#536765;font-size:14px}
+h1{letter-spacing:-1px;line-height:1.28;margin:24px 0 10px;font-size:clamp(25px,4.2vw,38px)}
+p,h2{margin:0}
+.bar{margin:22px 0 14px}
+button,select{min-width:0;border:1px solid #c5d1ca;background:white;color:inherit;cursor:pointer;border-radius:8px;padding:9px 12px;font:inherit;line-height:1.5}
+button:hover,button[aria-pressed=true]{border-color:#187963;background:#e5f3eb;color:#095745}
+button:focus-visible,select:focus-visible{outline:3px solid #cb8732;outline-offset:2px}
+#pick{flex:1;max-width:100%;text-overflow:ellipsis}
+.examples{gap:8px;font-size:14px}.examples button{padding:5px 12px;border-radius:20px}
+audio{display:block;width:100%;height:44px;margin:14px 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.side{min-width:0;background:white;border:1px solid #d8ded7;border-radius:14px;padding:19px 22px;overflow-wrap:anywhere}
+.side h2{font-size:17px;justify-content:space-between}
+.ja{font-size:16px;color:#455653;line-height:1.74;padding:12px 0 16px}
+mark{background:#ffe4ad;color:inherit;border-radius:3px}
+.out{border-top:1px solid #e2e7e2;padding-top:14px;font-size:20px;font-weight:500;line-height:1.65}
+.none{color:#9c4120}
+#reference{padding:18px 4px;font-size:17px}
+footer{border-top:1px solid #ccd4cc;padding-top:12px}
+a{color:#16654e}
+@media(max-width:660px){main{padding:16px}.grid{grid-template-columns:1fr}.bar{gap:6px}.bar button{padding:9px}.side{padding:16px}#status{width:100%}.out{font-size:18px}}
+</style>
+<main>
+<header><strong><svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-linecap="round" stroke-width="3.5" d="M3 12v5m5-9v13m6-17v20m6-16v12m5-8v5"/></svg>LiveSub</strong><small>日语 → 简中　/　离线整段对照　/　pilot13</small></header>
+<h1>同一段话，换成日文原稿会怎样？</h1>
+<p>听完原声，对照两份日文和同一模型的译文。<mark>黄色</mark>标出输入差异，包含标点和不同写法。</p>
+<div class="bar"><button id="back" aria-label="上一条">←</button><select id="pick" aria-label="录音"></select><button id="next" aria-label="下一条">→</button>
+<select id="profile" aria-label="本地翻译模型"><option value="2B">Qwen3.5 · 2B</option><option value="0.8B">Qwen3.5 · 0.8B</option></select></div>
+<div class="examples"><span id="status"></span><button data-id="1928">地名与比例</button><button data-id="1901">人工智能</button><button data-id="1898">人名与地名</button><button data-id="1825">译文被拦截</button></div>
+<audio controls preload="auto"></audio>
+<section class="grid" aria-live="polite">
+<article class="side"><h2>听完整段后识别 <small></small></h2><p class="ja" lang="ja"></p><p class="out"></p></article>
+<article class="side"><h2>提供日文原稿 <small></small></h2><p class="ja" lang="ja"></p><p class="out"></p></article>
+</section>
+<div id="reference"><small>简中参考 · 只用于评测</small><p></p></div>
+<footer>用时只含翻译和校验。两侧都提前拿到整段日文，不能据此判断实时延迟。译文保留原始错误，空白标明原因。<br>日语原声、日文与简中参考来自 <a href="https://huggingface.co/datasets/google/fleurs">Google FLEURS</a>（Alexis Conneau 等，<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>）。试听副本调整音量，音频在本地播放。</footer>
+</main>
+<script>
+const corpus=/*CORPUS*/
+const pick=document.querySelector('#pick'), profile=document.querySelector('#profile'), audio=document.querySelector('audio')
+corpus.forEach((c,i)=>pick.add(new Option(c.id+'　'+c.zh.slice(0,21)+(c.zh.length>21?'…':''),i)))
+function show(n,change=true){
+ pick.selectedIndex=(n+corpus.length)%corpus.length
+ const c=corpus[pick.selectedIndex]
+ if(change){audio.pause();audio.src='data:audio/wav;base64,'+c.audio}
+ document.querySelector('#status').textContent=(pick.selectedIndex+1)+' / '+corpus.length+'　·　'+(c.duration/1000).toFixed(1)+' 秒'
+ document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.id)===c.id))
+ document.querySelectorAll('.side').forEach((side,i)=>{
+   const y=c.outputs[profile.value][i]
+   side.querySelector('small').textContent=y.ms+' ms'+(y.attempts.length>1?' · 有重试':'')
+   side.querySelector('.ja').replaceChildren(...c.sources[i].map(([s,d])=>{
+     const el=document.createElement(d?'mark':'span');el.textContent=s;return el
+   }))
+   const out=side.querySelector('.out')
+   out.classList.toggle('none',!y.text)
+   out.textContent=y.text||'未显示中文，译文未通过校验。'
+ })
+ document.querySelector('#reference p').textContent=c.zh
+}
+document.querySelector('#back').onclick=()=>show(pick.selectedIndex-1)
+document.querySelector('#next').onclick=()=>show(pick.selectedIndex+1)
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>show(corpus.findIndex(c=>c.id===Number(b.dataset.id))))
+pick.onchange=()=>show(pick.selectedIndex)
+profile.onchange=()=>show(pick.selectedIndex,false)
+show(0)
+</script>
+</html>
