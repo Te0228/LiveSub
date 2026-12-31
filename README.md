@@ -2,11 +2,13 @@
 
 **在 Mac 上看英语视频时，边听边看一句短中文。** LiveSub 从系统声音识别英语，在本机完成翻译。浏览器、播放器和会议软件都可以作为音源，无需先导出音频或准备字幕文件。
 
-[![LiveSub 真人英语回放，点击播放有声 MP4](prototype/evidence/13-ready/media/livesub.gif)](prototype/evidence/13-ready/media/livesub.mp4)
+[![宇航员在龙飞船中演示失重翻转，LiveSub 随着英语讲解更新中文字幕。点击查看有声实录。](prototype/evidence/15-player/media/livesub-player.webp)](prototype/evidence/15-player/media/livesub-player.mp4?raw=true)
 
-[播放有声实录 · 18 秒](prototype/evidence/13-ready/media/livesub.mp4)　·　[快速开始](#在-mac-上运行)　·　[架构图](#架构与设计思路)　·　[评测](#评测)
+[观看有声实录 · 19 秒](prototype/evidence/15-player/media/livesub-player.mp4?raw=true)　·　[快速开始](#在-mac-上运行)　·　[架构图](#架构与设计思路)　·　[评测](#评测)
 
-上方是实录的静音预览。两条 [Google FLEURS 真人英语录音](prototype/evidence/13-ready/README.md#实录范围与许可)按原速送入应用，字幕由本机 Qwen3.5-0.8B 生成。波形和时钟用于对照原声。录制从音频帧输入开始，不含 macOS 系统采音。
+播放器正在原速播放 [NASA 的龙飞船舱内讲解](https://images.nasa.gov/details/Dragon%20Downlink)。LiveSub 从 Mac 采集系统声音，用本机 Qwen3.5-0.8B 翻译。留意宇航员翻身时，“侧翻”怎样改成了“侧转”。
+
+上方动图从第一条中文出现后开始。有声版保留了开头的等待和实时修订，第一条中文出现在视频第 3.30 秒。字幕没有后期改写或提前。[录制与逐帧核查](prototype/evidence/15-player/README.md)
 
 ## 在 Mac 上运行
 
@@ -23,6 +25,7 @@
 
 - **macOS 无法验证开发者**　预览版只有本地签名，尚未经过 Apple 公证。只在确认安装包来源可信时，按 [Apple 的说明](https://support.apple.com/zh-cn/102445)处理「隐私与安全性」里的提示。
 - **能试播，视频没有字幕**　点菜单栏「字幕 → 打开系统录音权限设置」，在「屏幕与系统录音」中允许 LiveSub。若系统要求重新打开应用，请按提示操作，再点「开始字幕」。请确认视频里有清晰的英语人声。
+- **换版后开关已打开，仍然无法采音**　本地签名可能随版本变化。先退出旧版 LiveSub Preview 和 LiveSub，在「屏幕与系统录音」中移除旧的 LiveSub 条目，再从「应用程序」启动新版，选择「开始字幕」并重新授权。注意区分 LiveSub 与 LiveSub Preview。
 - **只看到菜单栏**　LiveSub 是菜单栏应用。点屏幕顶部「字幕」选择「开始字幕」，或选择「恢复字幕位置」。
 - **拿到两个文件**　0.8B 和 2B 是两个独立安装包，选一个即可。切换版本时先退出 LiveSub，再用另一版替换「应用程序」里的同名应用。
 </details>
@@ -107,4 +110,8 @@
 
 ## License
 
-代码采用 MIT 许可。模型和数据集遵循各自许可。演示使用 Alexis Conneau 等人的 [Google FLEURS](https://huggingface.co/datasets/google/fleurs) 英语测试音频，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权，已拼接、补静音、调整播放响度、转码并叠加字幕和波形。
+代码采用 MIT 许可。模型和数据集遵循各自许可。
+
+播放器演示节选自 NASA 的 [Tour from Space](https://images.nasa.gov/details/Dragon%20Downlink)，用于展示字幕运行过程。见[素材来源与录制说明](prototype/evidence/15-player/README.md#素材来源)。
+
+应用内试播和历史回放使用 Alexis Conneau 等人的 [Google FLEURS](https://huggingface.co/datasets/google/fleurs) 英语测试音频，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权。试播取自英语测试集第 1746 号录音。[历史回放](prototype/evidence/13-ready/README.md#实录范围与许可)包含两段录音，经过拼接、补静音、响度调整、转码及字幕和波形叠加。
