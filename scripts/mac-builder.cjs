@@ -19,7 +19,7 @@ if (
 
 const run = (program, args, options = {}) =>
   execFileSync(program, args, { cwd: root, stdio: 'inherit', ...options })
-const output = 'dist/mac-' + profile
+const output = 'dist/mac-en-ja-' + profile
 const name = 'LiveSub-' + profile + '-arm64.dmg'
 const cli = 'Contents/MacOS/LiveSub'
 const file = (from, to) => ({ from: join(root, from), to })
@@ -84,12 +84,17 @@ async function main() {
               'tokens.txt'
             ]
           },
+          {
+            ...file('resources/models/sensevoice-ja', 'models/sensevoice-ja'),
+            filter: ['model.int8.onnx', 'tokens.txt']
+          },
           file('resources/bin/mac-audio-capture', 'bin/mac-audio-capture'),
           {
             from: resolve(root, process.env.LIVESUB_MAC_SERVER || 'resources/bin/llama-server'),
             to: 'bin/llama-server'
           },
           file('build/example.wav', 'example.wav'),
+          file('build/example-ja.wav', 'example-ja.wav'),
           file('build/licenses', 'licenses'),
           file(output + '/profile.txt', 'licenses/profile.txt'),
           file('dist/licenses/onnxruntime-notices.txt', 'licenses/onnxruntime-notices.txt'),
@@ -115,6 +120,7 @@ async function main() {
           const env = { ...process.env }
           delete env.ELECTRON_RUN_AS_NODE
           run(join(app, cli), ['--livesub-self-test'], { env, timeout: 120000 })
+          run(join(app, cli), ['--livesub-self-test', '--japanese'], { env, timeout: 120000 })
         }
       }
     })

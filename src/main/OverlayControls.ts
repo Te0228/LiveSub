@@ -8,9 +8,12 @@ import {
 } from 'electron'
 import { readFileSync, writeFileSync } from 'node:fs'
 
+export type SourceLanguage = 'en' | 'ja'
+
 interface Preferences {
   position?: Point
   english?: boolean
+  sourceLanguage?: SourceLanguage
 }
 
 function point(p: Point | undefined): p is Point {
@@ -46,7 +49,11 @@ export function attachOverlay(win: BrowserWindow, file: string) {
   let prefs: Preferences = {}
   try {
     const saved = JSON.parse(readFileSync(file, 'utf8'))
-    prefs = { english: saved.english === true, position: point(saved.position) ? saved.position : undefined }
+    prefs = {
+      english: saved.english === true,
+      position: point(saved.position) ? saved.position : undefined,
+      sourceLanguage: saved.sourceLanguage === 'ja' ? 'ja' : 'en'
+    }
   } catch {
     /* First launch or an invalid preference file. */
   }
@@ -107,26 +114,37 @@ export function attachOverlay(win: BrowserWindow, file: string) {
     screen.removeListener('display-removed', restore)
     screen.removeListener('display-metrics-changed', restore)
   })
-  return (): MenuItemConstructorOptions[] => [
-    {
-      label: '显示英文原文',
-      type: 'checkbox',
-      checked: !!prefs.english,
-      click: (item) => {
-        prefs.english = item.checked
-        save()
-        wc.send('overlay:english', item.checked)
-      }
+  return {
+    get sourceLanguage(): SourceLanguage {
+      return prefs.sourceLanguage ?? 'en'
     },
-    {
-      label: '恢复字幕位置',
-      click: () => {
-        drag = undefined
-        prefs.position = undefined
-        save()
-        restore()
-        ignore(true)
-      }
+    setSourceLanguage(language: SourceLanguage) {
+      prefs.sourceLanguage = language
+      save()
+    },
+    menu(writing: string): MenuItemConstructorOptions[] {
+      return [
+        {
+          label: `显示${writing}原文`,
+          type: 'checkbox',
+          checked: !!prefs.english,
+          click: (item) => {
+            prefs.english = item.checked
+            save()
+            wc.send('overlay:english', item.checked)
+          }
+        },
+        {
+          label: '恢复字幕位置',
+          click: () => {
+            drag = undefined
+            prefs.position = undefined
+            save()
+            restore()
+            ignore(true)
+          }
+        }
+      ]
     }
-  ]
+  }
 }
