@@ -4,7 +4,7 @@
   "description": "Real-time system audio transcription and Chinese subtitle overlay",
   "main": "./out/main/index.js",
   "scripts": {
-    "test": "node --test scripts/start-local.test.mjs prototype/evidence/11-optimize/pipeline.test.cjs prototype/evidence/11-optimize/llama/LlamaTranslator.test.mjs prototype/evidence/14-metrics/metrics.test.mjs",
+    "test": "node --test scripts/start-local.test.mjs scripts/bundled-engine.test.cjs scripts/mac-startup.test.cjs prototype/evidence/11-optimize/pipeline.test.cjs prototype/evidence/11-optimize/llama/LlamaTranslator.test.mjs prototype/evidence/14-metrics/metrics.test.mjs",
     "metrics": "node prototype/evidence/14-metrics/report.mjs",
     "metrics:table": "node prototype/evidence/14-metrics/scorecard.mjs",
     "metrics:check": "node prototype/evidence/14-metrics/scorecard.mjs --check",
@@ -16,8 +16,8 @@
     "build": "electron-vite build",
     "preview": "ELECTRON_RUN_AS_NODE= electron-vite preview",
     "postinstall": "electron-builder install-app-deps",
-    "package": "electron-vite build && electron-builder --config electron-builder.yml",
-    "package:mac": "electron-vite build && electron-builder --mac --config electron-builder.yml",
+    "package": "node scripts/package.cjs",
+    "package:mac": "node scripts/mac-builder.cjs",
     "package:win": "electron-vite build && electron-builder --win --config electron-builder.yml"
   },
   "dependencies": {

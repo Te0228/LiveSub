@@ -8,11 +8,30 @@
 
 上方是实录的静音预览。两条 [Google FLEURS 真人英语录音](prototype/evidence/13-ready/README.md#实录范围与许可)按原速送入应用，字幕由本机 Qwen3.5-0.8B 生成。波形和时钟用于对照原声。录制从音频帧输入开始，不含 macOS 系统采音。
 
+## 在 Mac 上运行
+
+**Apple 芯片的 Mac · macOS 15 或更高版本**　首次使用推荐 **0.8B 版**。安装包内含英语识别和中文翻译模型，装好即可离线使用。
+
+1. **安装**　双击 `LiveSub-0.8B-arm64.dmg`，将 **LiveSub** 拖到 **Applications（应用程序）**，然后从「应用程序」打开。
+2. **试一试**　选择「先听示例」，等待本地模型加载，就能听到一段英语并看到实时生成的中文。首次加载可能需要十几秒。试播无需录音权限，也可以直接选「开始字幕」。
+3. **看自己的视频**　选择「开始字幕」，按 macOS 提示允许录制系统声音。播放英语视频，中文字幕会出现在屏幕下方。屏幕顶部的 **字幕 ●** 表示正在采音。
+
+> 当前为本地预览版，暂未公开发布安装包。拿到 DMG 的用户无需安装开发工具或下载模型。想从源码构建，请看[开发者指南](docs/mac-build.md)。
+
+<details>
+<summary>首次打开受阻，或能试播却看不到视频字幕？</summary>
+
+- **macOS 无法验证开发者**　预览版只有本地签名，尚未经过 Apple 公证。只在确认安装包来源可信时，按 [Apple 的说明](https://support.apple.com/zh-cn/102445)处理「隐私与安全性」里的提示。
+- **能试播，视频没有字幕**　点菜单栏「字幕 → 打开系统录音权限设置」，在「屏幕与系统录音」中允许 LiveSub。若系统要求重新打开应用，请按提示操作，再点「开始字幕」。请确认视频里有清晰的英语人声。
+- **只看到菜单栏**　LiveSub 是菜单栏应用。点屏幕顶部「字幕」选择「开始字幕」，或选择「恢复字幕位置」。
+- **拿到两个文件**　0.8B 和 2B 是两个独立安装包，选一个即可。切换版本时先退出 LiveSub，再用另一版替换「应用程序」里的同名应用。
+</details>
+
 ## 使用体验
 
 - **看当前一句**　默认只留一条中文。长句优先在标点和词组处分屏，目标约 16 个汉字宽。需要对照时，在菜单栏勾选「显示英文原文」。
 - **直接拖动**　按住字幕移到空白处，松手保存。菜单里的「恢复字幕位置」可回到底部居中。字幕外的透明区域保留播放器操作。
-- **随时暂停**　菜单栏可暂停、恢复或退出。翻译服务不可用时，识别定稿先显示英文。首次开启需要系统录音权限。
+- **随时暂停**　点菜单栏「字幕 → 暂停字幕」，应用会停止采集系统声音并关闭本地翻译进程。需要时再点「开始字幕」。
 
 ## 架构与设计思路
 
@@ -80,36 +99,9 @@
 
 [历史 72 条首段计时](prototype/evidence/13-ready/README.md) · [逐条时间](prototype/evidence/13-ready/results/latency.csv) · [349 条质量评测与置信区间](prototype/evidence/11-optimize/README.md)
 
-## 在 Mac 上运行
-
-已验证环境为 Apple M4、32 GiB、macOS 15.7.3、Node.js 24、Python 3.12。仓库中的采音程序面向 macOS 15+ arm64。准备支持 Qwen3.5、`--reasoning off` 和 `--chat-template-kwargs` 的 [llama-server](https://github.com/ggml-org/llama.cpp/releases)，本次使用构建 `f74e2fa`。
-
-```sh
-npm ci
-python3 scripts/download-english-model.py
-mkdir -p resources/models/qwen
-```
-
-按需下载下面任一 GGUF 到 `resources/models/qwen/`，保留下表的文件名。下载脚本仅安装英语识别器，支持设置 `HF_ENDPOINT`，并校验固定版本的 SHA-256。
-
-| 用途 | GGUF 文件 | 启动命令 |
-| --- | --- | --- |
-| 较快出字 | [Qwen3.5-0.8B-Q8_0.gguf](https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/blob/807dfd9a6fadbf703207aac3bfb0b2b3040d077c/Qwen3.5-0.8B-Q8_0.gguf) | `npm run dev:local -- 0.8B` |
-| 较高翻译分数 | [Qwen3.5-2B.Q3_K_M.gguf](https://huggingface.co/mradermacher/Qwen3.5-2B-GGUF/blob/064259e76b8b1f0ab1b0f5d948f58cf911507933/Qwen3.5-2B.Q3_K_M.gguf) | `npm run dev:local -- 2B` |
-
-启动器依次查找 `LLAMA_SERVER`、`resources/bin/llama-server`、PATH。已有权重可用 `QWEN_0_8B` 或 `QWEN_2B` 指定路径，`LIVESUB_ASR_DIR` 可指定识别目录。开发启动时服务只监听本机随机端口，健康检查通过后启动 Electron。退出时清理启动器创建的进程。
-
-首次启动需在 macOS 的「隐私与安全性 → 屏幕与系统录音」中允许系统音频采集。应用启动后会开始采音。若已有兼容的本机服务，可用 `LIVESUB_LLAMA_URL=http://127.0.0.1:8080 npm run dev`。本地服务端口没有鉴权，勿向网络转发。打包不附带 GGUF 和 llama-server。
-
 ## 开发与验证
 
-```sh
-npm test
-npm run build
-npm run test:overlay
-```
-
-浮窗测试在隐藏的 Electron 窗口中验证草稿修订、单条显示、长句翻页、英文开关、拖动、保存、位置恢复和清屏。测试不采集系统音频。
+[从源码运行、制作离线安装包并校验](docs/mac-build.md) · [重跑量化评测](prototype/evidence/14-metrics/README.md) · [随应用附带的第三方许可](build/licenses/THIRD_PARTY_NOTICES.txt)
 
 [早期交互原型](prototype/LiveSub.html) · [历史字幕回放](prototype/LiveSub-实测回放.html)。两份 HTML 都可离线打开，使用预设或历史数据。
 

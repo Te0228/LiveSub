@@ -4,6 +4,7 @@ class RepeatedTranslation extends Error {}
 const THINK_TAGS = ['<think>', '</think>']
 
 interface LlamaOptions {
+  apiKey?: string
   system?: string
   maxTokens?: number
   timeoutMs?: number
@@ -102,12 +103,14 @@ function decodeChunk(data: string): StreamChunk {
 
 export class LlamaTranslator {
   private readonly endpoint: URL
+  private readonly apiKey?: string
   private readonly system: string
   private readonly maxTokens: number
   private readonly timeoutMs: number
 
   constructor(url: string, options: LlamaOptions = {}) {
     this.endpoint = localEndpoint(url)
+    this.apiKey = options.apiKey
     this.system = options.system ?? DEFAULT_SYSTEM
     this.maxTokens = options.maxTokens ?? 96
     this.timeoutMs = options.timeoutMs ?? 35_000
@@ -141,7 +144,11 @@ export class LlamaTranslator {
       method: 'POST',
       redirect: 'error',
       signal: requestSignal,
-      headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'text/event-stream',
+        ...(this.apiKey ? { Authorization: 'Bearer ' + this.apiKey } : {})
+      },
       body: JSON.stringify({
         messages: [
           { role: 'system', content: this.system },

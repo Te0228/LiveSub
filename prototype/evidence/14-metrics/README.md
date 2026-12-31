@@ -19,7 +19,7 @@
 
 ## 怎样跑新版本
 
-按[项目安装](../../../README.md#在-mac-上运行)准备两档权重、英语识别器和 llama-server。按[语料说明](../10-bench/fleurs/README.md)准备 FLEURS，按[双句说明](../11-optimize/README.md#复现)准备合成音频。生成音频的 macOS 语音版本需与[固定时钟和哈希](../11-optimize/results/fixtures.json)一致。首次生成新的定稿分数需要 Python 环境。
+按[开发者指南](../../../docs/mac-build.md)准备两档权重、英语识别器和 llama-server。按[语料说明](../10-bench/fleurs/README.md)准备 FLEURS，按[双句说明](../11-optimize/README.md#复现)准备合成音频。生成音频的 macOS 语音版本需与[固定时钟和哈希](../11-optimize/results/fixtures.json)一致。首次生成新的定稿分数需要 Python 环境。
 
 ```sh
 cd prototype/evidence/11-optimize
@@ -60,7 +60,7 @@ npm run metrics:check
 
 ## 计算口径
 
-**延迟。** [离线标注](results/alignment.json)对每条合成 WAV 使用本地 mlx-whisper 0.4.3 和固定版本 Whisper large-v3-turbo 生成词级时间，不参与在线识别或翻译。三个取点依次为 year、budget、百分号对应语音的结束时刻。中文须连续满足[词组规则](references.json)至少 100 ms，同页撤回时重计，显式冲突触发重计并单列。稳定时刻减取点得到带符号延迟，分位数只取成功命中的非负延迟，提前量按 0 计。报告命中数、标注总数和 500 ms 内完成数。P95 在 3 条时等于最大值。词尾与词组匹配均为估计，不能当作人工语义时间。独立验证可在安装了[固定依赖](../11-optimize/refiner/requirements.txt)并缓存对应模型的环境运行 `python align.py`，与 [alignment.json](results/alignment.json) 比对。
+**延迟。** [离线标注](results/alignment.json)对每条合成 WAV 使用本地 mlx-whisper 0.4.3 和固定版本 Whisper large-v3-turbo 生成词级时间，不参与在线识别或翻译。三个取点依次为 year、budget、百分号对应语音的结束时刻。中文须连续满足[词组规则](references.json)至少 100 ms，同页撤回时重计，显式冲突触发重计并单列。稳定时刻减取点得到带符号延迟，分位数只取成功命中的非负延迟，提前量按 0 计。报告命中数、标注总数和 500 ms 内完成数。P95 在 3 条时等于最大值。词尾与词组匹配均为估计，不能当作人工语义时间。独立验证可在安装了 `mlx-whisper==0.4.3`、`mlx==0.33.0`、`mlx-metal==0.33.0` 和 `numpy==2.5.5` 并缓存对应模型的环境运行 `python align.py`，与 [alignment.json](results/alignment.json) 比对。
 
 **跟句。** 基本意思为海洋变暖、未批准、销售增长。关键细节再要求每年、预算、15%。完整限定再要求新预算、去年。判定同一页上是否命中这些必要词组，要求命中起点严格早于下一句。平均迟到只累计正的迟到量，提前不抵扣，任何细节未命中则平均迟到留空。漏译仍在上屏率和读完率的分母中。
 
